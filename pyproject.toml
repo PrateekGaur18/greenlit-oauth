@@ -7,7 +7,6 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "jinja2",
-    "anthropic>=1.5",
     "httpx",
     "markdown-it-py",
     "pydantic>=2",

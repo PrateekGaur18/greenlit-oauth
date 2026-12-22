@@ -21,7 +21,7 @@ from . import agent, db, directory
 ROOT = Path(__file__).parent
 LIB = ROOT.parent / "library"
 PER_PERSON_HOURLY = int(os.environ.get("RUNS_PER_HOUR", 6))
-DAILY_USD = float(os.environ.get("DAILY_USD", 10))
+RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY", 25))
 MAX_AT_ONCE = int(os.environ.get("MAX_AT_ONCE", 2))
 SALT = secrets.token_hex(8)
 start_lock = threading.Lock()
@@ -152,11 +152,10 @@ def new(request: Request, q: str = Form(""), again: str = Form("")):
     who, now = person(request), time.time()
     with start_lock:
         if db.q("SELECT count(*) n FROM runs WHERE who=? AND started>?", who, now - 3600)[0]["n"] >= PER_PERSON_HOURLY:
-            return page(request, "message.html", 429, title="You've reached the hourly limit", text=f"Each person can start {PER_PERSON_HOURLY} live guides an hour, to keep costs in check. The library guides are always open.")
-        spent = db.q("SELECT coalesce(sum(cost),0) s FROM runs WHERE started>?", now - 86400)[0]["s"]
+            return page(request, "message.html", 429, title="You've reached the hourly limit", text=f"Each person can start {PER_PERSON_HOURLY} live guides an hour, so the free allowance is shared fairly. The library guides are always open.")
         busy = db.q("SELECT count(*) n FROM runs WHERE status='running'")[0]["n"]
-        if spent + busy * agent.MAX_RUN_USD >= DAILY_USD:
-            return page(request, "message.html", 429, title="Today's budget is used up", text="Live guides cost money to write, so there is a daily limit. Please try again tomorrow, or use the library guides.")
+        if db.q("SELECT count(*) n FROM runs WHERE started>?", now - 86400)[0]["n"] >= RUNS_PER_DAY:
+            return page(request, "message.html", 429, title="Today's live guides are used up", text="The agent runs on free services with a daily allowance. Please try again tomorrow, or use the library guides.")
         if busy >= MAX_AT_ONCE:
             return page(request, "message.html", 429, title="The agent is busy", text="Two guides are being written right now. Please try again in about three minutes.")
         run = secrets.token_hex(6)

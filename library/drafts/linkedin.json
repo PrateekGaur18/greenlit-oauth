@@ -1,0 +1,251 @@
+{
+  "headline": "Sign-in and member posting are self-serve (launch: Medium). Company Page management and ads need approval. Settle LinkedIn's ban on automated posting before building.",
+  "biggest_blocker": "LinkedIn's API terms forbid using its APIs to automate posting. You can get the posting permission without approval, but that does not make an agent that posts by itself allowed. Get a written answer from LinkedIn or your lawyer before you build posting.",
+  "biggest_blocker_evidence": ["linkedin-27", "linkedin-06"],
+  "own_app_advice": "Use Composio's managed LinkedIn app to build and test: it is already set up, and its default scopes cover sign-in and posting for a member. Set up your own app before real users connect, as Composio recommends for production. You also need your own if you want company Page management or ads, because LinkedIn approves those app by app. Neither choice gets you around the ban on automated posting.",
+  "test": {
+    "difficulty": "Easy",
+    "rule": "Easy, because sign-in and member posting are added self-service with no review; you do need a LinkedIn Page, a privacy policy URL and a logo to create the app.",
+    "hands_on_min_minutes": 30,
+    "hands_on_max_minutes": 60,
+    "hands_on_basis": "Our estimate: one app form, one Page verification link, two products to add, one redirect URL, two keys to copy and one test connection. Assumes you already have the Page, privacy policy and logo.",
+    "wait_min_days": 0,
+    "wait_max_days": 0,
+    "wait_text": "No LinkedIn review for sign-in and member posting. You may wait on a colleague if someone else is the Page super admin.",
+    "wait_source": "no_review",
+    "evidence": ["linkedin-02", "linkedin-04", "linkedin-05", "linkedin-06"]
+  },
+  "launch": {
+    "difficulty": "Medium",
+    "rule": "Medium, for sign-in and member posting only: those are self-serve, but other permissions need review; if you need company Page management or ads, treat launch as Hard, because approval comes first.",
+    "hands_on_min_minutes": 60,
+    "hands_on_max_minutes": 180,
+    "hands_on_basis": "Our estimate for sign-in and member posting: one question to LinkedIn, a reconnect flow for expired tokens, a post approval screen and one outside test user. A Page management or ads application is extra.",
+    "wait_min_days": 0,
+    "wait_max_days": 0,
+    "wait_text": "No LinkedIn review for sign-in and member posting. This does not cover company Page management or ads, which need approval; LinkedIn publishes no wait for Page management. Time for a reply about automated posting is also not included.",
+    "wait_source": "no_review",
+    "evidence": ["linkedin-05", "linkedin-06", "linkedin-09", "linkedin-17"]
+  },
+  "prerequisites": [
+    {
+      "item": "A LinkedIn Page to attach to the app",
+      "why": "The app form asks for one. LinkedIn also has a default page for individual developers, but only for some products, and the help page does not list which.",
+      "needed_for": "test",
+      "evidence": ["linkedin-02", "linkedin-03"]
+    },
+    {
+      "item": "A privacy policy URL and a logo",
+      "why": "The app creation form asks for both.",
+      "needed_for": "test",
+      "evidence": ["linkedin-02"]
+    },
+    {
+      "item": "A super admin of that Page who can open a link",
+      "why": "Only a Page super admin can approve the app's verification link.",
+      "needed_for": "test",
+      "evidence": ["linkedin-04"]
+    },
+    {
+      "item": "A clear answer on automated posting, if your agent will post",
+      "why": "The API terms forbid using the APIs to automate posting, even though the posting permission is self-serve.",
+      "needed_for": "launch",
+      "evidence": ["linkedin-27", "linkedin-06"]
+    },
+    {
+      "item": "Only for company Page management: a registered legal organisation and a verified business email",
+      "why": "The Community Management API is only for registered legal organisations with commercial use cases, and personal email addresses fail vetting.",
+      "needed_for": "launch",
+      "evidence": ["linkedin-10", "linkedin-11"]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Settle the automated posting question",
+      "detail": "Skip this if your agent will not post. Read section 3.1 of the API terms, which forbids using the APIs to automate posting. Then send the message in this guide through LinkedIn's developer contact form (sign-in required) and show the clause to your lawyer. Do not build unattended or scheduled posting while you wait.",
+      "stage": "test",
+      "who": "prepare",
+      "link": "https://www.linkedin.com/legal/l/api-terms-of-use",
+      "evidence": ["linkedin-27", "linkedin-23"]
+    },
+    {
+      "title": "Gather the Page, privacy policy and logo",
+      "detail": "Have three things ready: the exact name of your company's LinkedIn Page, a public privacy policy URL and a logo file. An agent can draft the policy; you must check and publish it. Say in it what LinkedIn data you read and how long you keep it.",
+      "stage": "test",
+      "who": "prepare",
+      "link": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+      "evidence": ["linkedin-02"]
+    },
+    {
+      "title": "Create the app",
+      "detail": "Start from the linked LinkedIn help page. Enter an app name, put your company Page name in the LinkedIn Page box, enter the privacy policy URL, upload the logo and accept the terms. Keep the words LinkedIn and Microsoft out of the app name: that is a listed rejection reason if you apply for approval later.",
+      "stage": "test",
+      "who": "you",
+      "link": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+      "evidence": ["linkedin-02", "linkedin-20"]
+    },
+    {
+      "title": "Verify the app with your Page",
+      "detail": "In the app, open the Settings tab, click Verify, then Generate URL. Send the link to a super admin of the Page, who must approve it within 30 days. That is the time limit on the link, not a LinkedIn review. We could not confirm that this is required for the two self-serve products, but do it now to be safe.",
+      "stage": "test",
+      "who": "you",
+      "link": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+      "evidence": ["linkedin-04"]
+    },
+    {
+      "title": "Add the two self-serve products",
+      "detail": "Open the app's Products tab. Add Sign In with LinkedIn using OpenID Connect, which gives profile and email. If your agent will post for the member, also add Share on LinkedIn, which gives w_member_social. Skip Share on LinkedIn if you only need sign-in.",
+      "stage": "test",
+      "who": "you",
+      "link": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "evidence": ["linkedin-05", "linkedin-06"]
+    },
+    {
+      "title": "Add the redirect URL and copy the keys",
+      "detail": "Copy the redirect URL shown in the Composio dashboard for LinkedIn, since the published ones differ. Paste it unchanged into the redirect URL setting of your LinkedIn app and save. Then copy the app's client ID and client secret. Keep the secret out of your code and chat.",
+      "stage": "test",
+      "who": "you",
+      "link": null,
+      "evidence": []
+    },
+    {
+      "title": "Put your app into Composio",
+      "detail": "In the Composio dashboard, set up LinkedIn with your own app instead of the managed one. Paste the client ID and secret. Request openid, profile and email, plus w_member_social only if you added Share on LinkedIn.",
+      "stage": "test",
+      "who": "you",
+      "link": "https://docs.composio.dev/toolkits/linkedin",
+      "evidence": ["linkedin-01", "linkedin-05", "linkedin-06"]
+    },
+    {
+      "title": "Connect your own account",
+      "detail": "Start a LinkedIn connection from Composio, sign in and approve the permissions. Check that your name and email come back. If posting is cleared, write one test post, approve it yourself, publish it, then delete it on LinkedIn.",
+      "stage": "test",
+      "who": "you",
+      "link": null,
+      "evidence": []
+    },
+    {
+      "title": "Plan for reconnecting every 60 days",
+      "detail": "Access tokens last 60 days, and refresh tokens by API are only for approved Marketing Developer Platform partners. So expect self-serve users to connect again about every 60 days. Save the connection date, ask the user to reconnect about a week early, and pause LinkedIn actions once the token expires.",
+      "stage": "launch",
+      "who": "agent",
+      "link": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+      "evidence": ["linkedin-07", "linkedin-08"]
+    },
+    {
+      "title": "Add a post approval screen and test with an outsider",
+      "detail": "Show the member the full draft and publish only when they click. This lowers the risk, but we found nothing from LinkedIn saying it satisfies the terms, so wait for your answer from step 1. Then have one person outside your company connect and use it from start to finish.",
+      "stage": "launch",
+      "who": "agent",
+      "link": null,
+      "evidence": []
+    },
+    {
+      "title": "Only for company Pages: apply on a separate app",
+      "detail": "Create a second app and verify it with your Page. Add no other product, because Community Management must be the only product on its app. Request it from the Products tab and complete the access form with your legal name, registered address, website, privacy policy and business email. If approved, you start on the Development tier: 500 calls per app and 100 per member in 24 hours.",
+      "stage": "launch",
+      "who": "prepare",
+      "link": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "evidence": ["linkedin-09", "linkedin-11", "linkedin-13", "linkedin-14"]
+    },
+    {
+      "title": "Only for company Pages: apply for the Standard tier",
+      "detail": "Build and test on the Development tier; LinkedIn expects you to finish within twelve months. Then apply separately for the Standard tier. Send a downloadable, high-resolution screencast that shows the OAuth flow and every use case, plus test credentials for the reviewers.",
+      "stage": "launch",
+      "who": "prepare",
+      "link": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+      "evidence": ["linkedin-09", "linkedin-12", "linkedin-15"]
+    }
+  ],
+  "approval_trigger": {
+    "text": "Asking for company Page access (Community Management API, such as w_organization_social) or ads access (Advertising API, such as r_ads or rw_ads) triggers approval. Sign-in and posting for a member do not.",
+    "evidence": ["linkedin-05", "linkedin-09"]
+  },
+  "approval_submit": [
+    {
+      "text": "Company Pages, first request: legal name, registered address, website, privacy policy, a verified business email, and an app verified by your Page super admin.",
+      "evidence": ["linkedin-11"]
+    },
+    {
+      "text": "Company Pages, Standard tier: a screencast of each use case that shows the OAuth flow, plus test credentials. Narration is recommended.",
+      "evidence": ["linkedin-12"]
+    },
+    {
+      "text": "Company Pages, wait: LinkedIn publishes no review time for either tier.",
+      "evidence": ["linkedin-17"]
+    },
+    {
+      "text": "Company Pages, community reports only: a vendor that sells approval help says one to four weeks, and one developer waited two weeks before being rejected. Neither is confirmed by LinkedIn.",
+      "evidence": ["linkedin-18", "linkedin-19"]
+    },
+    {
+      "text": "Ads, Standard tier upgrade: a support ticket with a demo video. LinkedIn says this review can take up to 30 business days, about 42 calendar days. That figure is for this ads upgrade only.",
+      "evidence": ["linkedin-16"]
+    }
+  ],
+  "approval_rejections": [
+    {
+      "text": "LinkedIn cannot confirm that your organisation is legally registered and active.",
+      "evidence": ["linkedin-20"]
+    },
+    {
+      "text": "You used a personal email address instead of a verified business one.",
+      "evidence": ["linkedin-11"]
+    },
+    {
+      "text": "Your website, privacy policy, screencast or use case fails the check.",
+      "evidence": ["linkedin-20"]
+    },
+    {
+      "text": "The form is incomplete, names the wrong company Page, or the app name contains LinkedIn or Microsoft.",
+      "evidence": ["linkedin-20"]
+    }
+  ],
+  "blockers": [
+    {
+      "see": "Your plan has the agent posting on a schedule or without the member's click.",
+      "do": "Stop and get a written answer first. The API terms forbid automating posting, and having w_member_social does not change that.",
+      "contact": "https://www.linkedin.com/help/linkedin/ask/dsapi",
+      "evidence": ["linkedin-27", "linkedin-06"]
+    },
+    {
+      "see": "The request button for Community Management API is greyed out.",
+      "do": "Create a new app with no other products and request it there. Keep your sign-in and posting app as it is.",
+      "contact": null,
+      "evidence": ["linkedin-13"]
+    },
+    {
+      "see": "Your Community Management request is closed or rejected.",
+      "do": "Read the reason. If it says Insufficient Details, use Reapply on the same app. If identity vetting failed, appeal through the contact form. For other rejections, fix the cause and apply with a new app, because the old one cannot re-apply.",
+      "contact": "https://www.linkedin.com/help/linkedin/ask/dsapi",
+      "evidence": ["linkedin-21", "linkedin-22", "linkedin-23"]
+    },
+    {
+      "see": "Your agent needs to read a member's connections or past posts, or send messages.",
+      "do": "Drop these from your first version. Connections and messages are only for developers or partners LinkedIn has approved. The permission to read a member's posts, r_member_social, is closed to new requests.",
+      "contact": null,
+      "evidence": ["linkedin-24", "linkedin-25", "linkedin-26"]
+    },
+    {
+      "see": "Your agent uses LinkedIn's Marketing APIs and saves member data in its memory.",
+      "do": "Delete it on time: most member profile data within 24 hours and member activity data within 48 hours. Do not use member data for sales, recruiting or advertising.",
+      "contact": null,
+      "evidence": ["linkedin-28"]
+    }
+  ],
+  "message": {
+    "send_to": "LinkedIn Developer Support, through the contact form (sign-in required): https://www.linkedin.com/help/linkedin/ask/dsapi",
+    "subject": "Is member-approved posting from an AI assistant allowed under API Terms section 3.1?",
+    "body": "Hello,\n\nI am building [product name], an AI assistant made by [company name]. Members connect their LinkedIn account through our app, [app name] (client ID [client ID]), which uses Sign In with LinkedIn and Share on LinkedIn (w_member_social).\n\nSection 3.1 of the API Terms does not allow using the APIs to automate posting. Before we build this, could you tell us which of these is allowed?\n\n1. The assistant drafts a post, the member reads it and clicks to publish each one.\n2. The member approves a post in advance and the assistant publishes it at a time the member chose.\n3. The assistant writes and publishes posts without the member approving each one.\n\nWe will not build any option you tell us is not allowed. If one of them needs a different product or an approval, please tell us which one and how to apply.\n\nThank you,\n[your name]\n[role, company name]\n[business email]"
+  },
+  "next_action": "If your agent will post, fill in the brackets and send the message to LinkedIn today. If you only need sign-in, create the app today.",
+  "unknowns": [
+    "Whether posts that a member approves one by one count as automated posting under LinkedIn's API terms.",
+    "How long review takes for Community Management (Development or Standard tier) or the Advertising Development tier. LinkedIn publishes no figure.",
+    "Whether Page super admin verification is required for the two self-serve products.",
+    "Whether there is ever a delay after adding a self-serve product. LinkedIn publishes no time for it.",
+    "What happens if you are still on the Development tier after twelve months.",
+    "Whether LinkedIn charges any fee for API access. We found none stated.",
+    "Whether app creation or product requests can be automated. We found no official way."
+  ]
+}

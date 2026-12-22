@@ -1,5 +1,5 @@
-import copy, os, tempfile
-os.environ["DATA_DIR"] = tempfile.mkdtemp()
+import copy
+
 import pytest
 from fastapi.testclient import TestClient
 from app import agent, check, directory, main
@@ -42,7 +42,7 @@ def test_pages_and_limits(monkeypatch):
 def test_no_key_gives_a_clear_message(monkeypatch):
     import json
     from app import db
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     db.init()
     db.x("INSERT INTO runs(id,query,who,status,started) VALUES('t1','granola','x','running',0)")
     agent.run_job("t1", "granola")

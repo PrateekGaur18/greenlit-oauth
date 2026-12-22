@@ -61,6 +61,13 @@ def _squash(s: str) -> str:
     return re.sub(r"[\W_]+", "", html.unescape(s).lower())
 
 
+def page_text(raw: str) -> str:
+    body = re.sub(r"<(script|style|svg|noscript)\b[\s\S]*?</\1>", " ", raw, flags=re.I)
+    body = re.sub(r"</?(p|div|li|tr|h[1-6]|br|section|table|ul|ol|pre)\b[^>]*>", "\n", body, flags=re.I)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    return re.sub(r"\s*\n\s*", "\n", re.sub(r"[ \t\xa0]+", " ", text)).strip()
+
+
 def quote_status(raw: str, quote: str) -> str:
     """found | not_found | unreadable"""
     body = re.sub(r"<(script|style)\b[\s\S]*?</\1>", " ", raw, flags=re.I)
@@ -75,8 +82,9 @@ def quote_status(raw: str, quote: str) -> str:
     return "unreadable" if len(visible) < 600 else "not_found"
 
 
-def check_claims(claims: list[dict]) -> list[dict]:
-    """Adds `check` to each claim and removes the source label when the quote is not on the page."""
+def check_claims(claims: list[dict], reader=None) -> list[dict]:
+    """Adds `check` to each claim and removes the source label when the quote is not on the page.
+    `reader` gets a second try at pages that come back empty because scripts build them."""
     from concurrent.futures import ThreadPoolExecutor
 
     def get(u):
@@ -97,6 +105,13 @@ def check_claims(claims: list[dict]) -> list[dict]:
             c["check"] = "unreadable"
         else:
             c["check"] = quote_status(pages[c["url"]], c["quote"])
-            if c["check"] == "not_found":
-                c["label"] = "unconfirmed"
+    if reader:
+        again = {u: reader(u) for u in {c["url"] for c in claims if c["check"] == "unreadable"}}
+        for c in claims:
+            if c["check"] == "unreadable" and again[c["url"]]:
+                s = quote_status(again[c["url"]], c["quote"])
+                c["check"] = "found_in_reader" if s == "found" else s
+    for c in claims:
+        if c["check"] == "not_found":
+            c["label"] = "unconfirmed"
     return claims

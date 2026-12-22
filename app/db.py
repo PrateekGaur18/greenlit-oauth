@@ -20,7 +20,7 @@ def init():
         c.execute("PRAGMA journal_mode=WAL")
         c.executescript("""
         CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, query TEXT, who TEXT, status TEXT, result TEXT,
-          cost REAL DEFAULT 0, started REAL, finished REAL);
+          tokens INTEGER DEFAULT 0, calls INTEGER DEFAULT 0, started REAL, finished REAL);
         CREATE TABLE IF NOT EXISTS events(n INTEGER PRIMARY KEY AUTOINCREMENT, run TEXT, at REAL, body TEXT);
         CREATE INDEX IF NOT EXISTS ev ON events(run, n);
         CREATE TABLE IF NOT EXISTS guides(slug TEXT PRIMARY KEY, body TEXT, created REAL);

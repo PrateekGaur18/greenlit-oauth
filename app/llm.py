@@ -40,7 +40,7 @@ def _post(url, headers, body, timeout, tries=3):
     raise err
 
 
-def gemini(model, system, history, tools=None, schema=None, thinking="low", timeout=90):
+def gemini(model, system, history, tools=None, schema=None, thinking="low", timeout=50):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise Unavailable("auth", "no Gemini key")

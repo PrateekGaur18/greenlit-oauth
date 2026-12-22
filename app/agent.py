@@ -81,7 +81,7 @@ class Run:
     """One run's model choice, counters and pages."""
 
     def __init__(self, run):
-        self.run, self.reader, self.writer = run, READERS[0], None
+        self.run, self.reader, self.writer, self.t0 = run, READERS[0], None, time.time()
         self.calls = self.tokens = self.searches = self.reads = 0
         self.pages, self.links, self.hits = {}, {}, {}
 
@@ -89,13 +89,18 @@ class Run:
         """Free models are often busy. Goes through them in order, then waits and tries again, leaving out any that are
         used up for today. `spare` models join from the second round. Returns the reply and the model used."""
         left, last = list(models), None
+        late = lambda: spare and time.time() - self.t0 > HURRY_AFTER
+        if late():
+            left = list(spare)
         for n, wait in enumerate(WAITS):
             if n == 1:
                 left += [m for m in spare if m not in left]
-            if wait:
+            if wait and not late():
                 db.event(self.run, kind="note", text=f"Google's free models are busy. Trying again in {wait} seconds.")
                 time.sleep(wait)
             for m in list(left):
+                if late() and m not in spare:
+                    continue
                 try:
                     r = llm.gemini(m, system, history, **kw)
                 except llm.Unavailable as e:
@@ -208,6 +213,7 @@ def said(text):
 OPENERS = ["{} developer docs create OAuth app client ID redirect URI", "{} OAuth app review verification approval production access requirements",
            "{} app review how long does approval take rejected", "{} API rate limits OAuth access token expiry refresh token"]
 MIN_PAGES, WANT_PAGES = 4, 7
+HURRY_AFTER = 80  # seconds into a run when we stop waiting for the strong models
 WAITS = (0, 8, 25)  # seconds before each round of asking the models
 
 
@@ -400,7 +406,26 @@ def tidy(g, claims):
             f.update(wait_source="estimate" if f["wait_max_days"] is not None else "not_stated")
         if f["wait_source"] == "not_stated":
             f.update(wait_min_days=None, wait_max_days=None, wait_text="Provider doesn't say")
+    if not any(c.get("topic", "").startswith("review_") and c["label"] != "unknown" for c in claims):
+        no_review_facts(g)
     return g
+
+
+def no_review_facts(g):
+    """We found nothing on review. That is a gap in our reading, not proof that there is no review."""
+    f = g["launch"]
+    if f["difficulty"] == "Easy":
+        f.update(difficulty="Medium", rule="Not rated Easy, because we could not find whether a review applies before launch.")
+    if f["hands_on_max_minutes"] < 15:
+        f.update(hands_on_min_minutes=15, hands_on_max_minutes=60,
+                 hands_on_basis="Our estimate: asking the provider whether a review applies, and preparing what it asks for.")
+    f.update(wait_min_days=None, wait_max_days=None, wait_text="Provider doesn't say", wait_source="not_stated",
+             wait_note="We could not find whether a review applies.")
+    g["approval_trigger"] = {"text": "We could not find whether a review applies. Ask the provider before you launch to customers.", "evidence": []}
+    g["approval_submit"] = g["approval_rejections"] = []
+    gap = "Whether the provider reviews an app before customers can use it."
+    if gap not in g["unknowns"]:
+        g["unknowns"].insert(0, gap)
 
 
 def build(app, website, guide, claims, listing, kind, **extra):
@@ -451,7 +476,7 @@ def run_job(run, query):
         guide, listing = compose(r, who, claims)
         slug = f"{slugify(who['name'])}-{secrets.token_hex(3)}"
         body = build(who["name"], who["website"], guide, claims, listing, "live", model=f"{r.reader} (finding pages), {r.writer} (reading and writing)",
-                     seconds=round(time.time() - t0), calls=r.calls, tokens=r.tokens, searches=min(r.searches, MAX_SEARCHES))
+                     light=r.writer in READERS, seconds=round(time.time() - t0), calls=r.calls, tokens=r.tokens, searches=min(r.searches, MAX_SEARCHES))
         db.x("INSERT INTO guides(slug, body, created) VALUES(?,?,?)", slug, json.dumps(body), time.time())
         finish(run, "done", {"slug": slug, "app": who["name"]})
     except Stop as s:

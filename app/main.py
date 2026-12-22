@@ -107,7 +107,7 @@ def md(g):
     def ev(l):
         return " " + "".join(f"[{i}]" for i in l) if l else " (our estimate)"
     o = [f"# {g['app']}: setting up your own OAuth app", "", G["headline"], "",
-         f"Checked {g['checked']}. " + ("Library guide." if g["kind"] == "library" else "Agent-generated, not reviewed by a person."), "",
+         f"Checked {g['checked']}. " + ("Library guide." if g["kind"] == "library" else "Agent-generated, not reviewed by a person." + (" Written by a lighter model because the stronger ones were busy." if g.get("light") else "")), "",
          "## Verdict", "", "| | Difficulty | Your work | Provider's wait |", "|---|---|---|---|"]
     for k, n in (("test", "Test with your own account"), ("launch", "Launch to real users")):
         f = G[k]
@@ -136,7 +136,11 @@ def md(g):
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
-    recent = [json.loads(r["result"]) for r in db.q("SELECT result FROM runs WHERE status='done' ORDER BY finished DESC LIMIT 6")]
+    newest = {}
+    for r in db.q("SELECT result FROM runs WHERE status='done' ORDER BY finished DESC LIMIT 40"):
+        g = json.loads(r["result"])
+        newest.setdefault(g["app"], g)
+    recent = list(newest.values())[:6]
     return page(request, "home.html", guides=library(), recent=recent)
 
 

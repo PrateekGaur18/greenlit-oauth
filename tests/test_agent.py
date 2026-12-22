@@ -149,3 +149,14 @@ def test_busy_models_are_tried_again_and_spent_ones_dropped(monkeypatch):
     monkeypatch.setattr(agent.db, "event", lambda *a, **k: None)
     assert agent.Run("r").ask(["spent", "busy"], "", [])[1] == "busy"
     assert asked == ["spent", "busy", "busy", "busy"]
+
+
+def test_no_review_facts_never_becomes_easy():
+    from app import agent
+    f = dict(difficulty="Easy", rule="", hands_on_min_minutes=0, hands_on_max_minutes=0, hands_on_basis="", wait_min_days=0,
+             wait_max_days=0, wait_text="None", wait_note=None, wait_source="no_review", evidence=[])
+    g = {"test": dict(f), "launch": dict(f), "steps": [], "unknowns": [], "approval_trigger": {"text": "No review", "evidence": []},
+         "approval_submit": [{"text": "Nothing", "evidence": []}], "approval_rejections": []}
+    out = agent.tidy(g, [{"id": "e1", "topic": "review_trigger", "label": "unknown", "claim": "We did not find one"}])
+    assert out["launch"]["difficulty"] == "Medium" and out["launch"]["wait_source"] == "not_stated"
+    assert out["launch"]["hands_on_max_minutes"] >= 15 and out["unknowns"] and out["test"]["difficulty"] == "Easy"

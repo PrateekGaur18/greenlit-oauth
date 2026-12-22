@@ -246,10 +246,12 @@ def md(g):
         o += [f"Before your users can connect: {GATE[gate['review_before_customers']]} {gate['what']}".replace("  ", " ") + (ev(gate["evidence"]) if gate["evidence"] else ""), ""]
         o += [f"Limits until then: {gate['unlisted_limits']}", ""] if gate["unlisted_limits"] else []
         o += [f"Separate, for a marketplace or store listing: {gate['listing_review']}", ""] if gate["listing_review"] else []
-    o += [G["approval_trigger"]["text"] + ev(G["approval_trigger"]["evidence"]), "", "What to submit:", ""]
-    o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_submit"]] or ["- Nothing found"]
-    o += ["", "Common reasons for rejection:", ""]
-    o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_rejections"]] or ["- None published that we found"]
+    trig, free = G["approval_trigger"], bool(gate) and gate["review_before_customers"] == "no"
+    o += ["What triggers a review: " + trig["text"] + (ev(trig["evidence"]) if trig["evidence"] or not trig["text"].startswith("We ") else ""), "",
+          "What to prepare:" if free else "What to submit:", ""]
+    o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_submit"]] or ["- We found no submission rules."]
+    o += ["", "What can still block you:" if free else "Why apps get rejected:", ""]
+    o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_rejections"]] or ["- None published that we found."]
     o += ["", "## If you get stuck", ""]
     o += [f"- If you see: {b['see']} Do: {b['do']}{' Contact: ' + b['contact'] if b['contact'] else ''}{ev(b['evidence'])}" for b in G["blockers"]]
     o += ["", f"Message to send ({G['message']['send_to']}). Subject: {G['message']['subject']}", "", "```", G["message"]["body"], "```", "",

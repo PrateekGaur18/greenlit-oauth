@@ -324,3 +324,35 @@ def test_an_open_gate_uses_plain_headings_and_says_could_not_establish_once():
     g = gated("not_found", [])
     said = json.dumps(g)
     assert said.count("could not establish") == 1 and "See Approval below" in g["launch"]["wait_note"]
+
+
+# From the live runs of 23 December (Notion and Linear, written by the smaller model)
+def test_a_bare_scheme_inside_a_rule_is_not_a_planted_link():
+    g = {"steps": [], "biggest_blocker": "The name must not contain http:// or https://. See https://evil.test/x for more."}
+    agent.only_known_sites(g, {"https://linear.app/developers": "text"}, {"name": "Linear", "website": "https://linear.app"})
+    assert "must not contain http:// or https://." in g["biggest_blocker"] and "evil.test" not in g["biggest_blocker"]
+
+
+def test_storing_tokens_is_not_shown_as_the_developers_blocker():
+    by = {"e1": {"label": "official", "topic": "blocker"}}
+    g = {"steps": [], "unknowns": [], "prerequisites": [], "biggest_blocker": "A name rule.", "next_action": "x",
+         "blockers": [{"see": "Need to securely store tokens", "do": "Implement server-side storage for access and refresh tokens.", "contact": None, "evidence": ["e1"]},
+                      {"see": "Refresh token expired after 30 days", "do": "Ask the user to reconnect.", "contact": None, "evidence": ["e1"]}]}
+    agent.fail_safe(g, by)
+    assert [b["see"] for b in g["blockers"]] == ["Refresh token expired after 30 days"] and agent.NOT_YOURS in g["unknowns"]
+
+
+def test_a_rejection_reason_needs_a_fact_about_the_review():
+    by = {"e1": {"label": "official", "topic": "blocker"}, "e2": {"label": "official", "topic": "rejection"}}
+    g = {"steps": [], "unknowns": [], "prerequisites": [], "blockers": [], "approval_submit": [{"text": "A demo video.", "evidence": ["e1"]}],
+         "approval_rejections": [{"text": "Improper security.", "evidence": ["e1"]}, {"text": "Trademark problems.", "evidence": ["e2"]}]}
+    agent.sourced_only(g, by)
+    assert [r["text"] for r in g["approval_rejections"]] == ["Trademark problems."] and g["approval_submit"] == []
+
+
+def test_an_old_guide_lists_each_open_question_once_in_todays_words():
+    g = gated("not_found", [])
+    g["unknowns"] = ["What a developer must pass before customers can connect.", "Whether the provider reviews an app before customers can use it."]
+    agent.enforce(g, [])
+    assert sum("must pass before" in u for u in g["unknowns"]) == 1 and sum(u.startswith("Whether the provider reviews") for u in g["unknowns"]) <= 1
+    assert not any("customers" in u for u in g["unknowns"])

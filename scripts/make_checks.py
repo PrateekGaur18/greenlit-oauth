@@ -31,7 +31,7 @@ Guides like these go wrong quietly, so they were checked in five ways. This page
 | {len(rows)} key claims | A separate AI reviewer saw only the claim and its link, not our guide | {got['confirmed']} confirmed, {got['partly']} said too much and were fixed{nowrong(got['wrong'])} |
 | All {len(full)} claims, and every step | Before finishing, five more AI reviewers each took one guide and reopened its sources | {all_['confirmed']} confirmed, {all_['reword']} reworded{nowrong(all_['wrong'])} (the reviewers flagged two about GitHub's form and error message; we reopened the form and kept both, one with a second source added). {all_['cant_confirm']} can't be checked from outside: most are our own setup attempts. The steps had real errors, listed below |
 | Real setup attempts | An AI agent followed the guide in a real account. The account owner signed in and accepted the terms | """ + (ROOT / "checks/attempts_summary.txt").read_text().strip() + f""" |
-| The live agent, audited | Its guides for apps outside the library were judged against rules checked by hand, by checkers that had not seen the fixes | Before the fixes, none of 7 guides was safe to follow. After them, 4 of 6 pass. Details below |
+| The live agent, audited | For apps outside the library, an independent AI checker wrote down the facts from the provider's docs, then judged the agent's guide | Before the fixes, the own-app part of all 7 guides was unsafe to follow. After them, 4 of 6 reruns pass. Details below |
 
 **The main lesson: a matching quote is not enough.** All {len(rows)} reviewed claims have a quote that is on the cited page. The reviewer still found {got['partly']} that said too much, usually because we had dropped an exception. So a found quote shows where a claim came from, and it takes a second reader to show that the claim is right.
 
@@ -132,36 +132,37 @@ The separate reviewer then checked {len(live)} claims from the Front and Mercury
 out.append("""
 ## Audit of the live agent, 22 December 2026
 
-After the build, the live agent was audited. Seven apps were run on the public site and each guide was compared with rules checked by hand on the provider's own pages.
+After the build, the live agent was audited. It wrote guides for seven apps outside the library. For each app, an independent AI checker first wrote down the facts from the provider's own docs, and only then opened the guide.
 
-**Before the fixes: none of the 7 guides was safe to follow**, although every quote in them was real. What went wrong:
+**Before the fixes: the own-app part of all 7 guides was unsafe to follow**, although most of their facts were real (68 of 103 held fully, 2 were incorrect). What went wrong:
 
-- An optional marketplace-listing review was shown as the wait before users can connect (Notion, HubSpot).
+- A review for a marketplace listing was shown as the review before users can connect, in four of the seven (HubSpot, Notion, Intuit QuickBooks, Salesforce).
 - "Intuit QuickBooks" got a second, worse guide beside the library's QuickBooks guide.
-- A wait was shown that no source states. One was two figures added together.
+- A wait was shown that the source does not give as an approval wait. One was the model's own sum of two figures.
 - Steps told the developer to exchange codes and refresh tokens, which Composio does.
-- Facts about the provider's other products were counted as evidence.
+- 13 of the 103 facts were about the provider's other products.
 
 **What changed.** These decisions moved from the prompt into code: whether a review gates users, whether a wait is backed by a quote, which facts count, and which steps are the developer's. When the evidence is missing, the guide now says "We could not establish" and rates the stage Medium for now.
 
-**After the fixes: 4 of 6 pass.** Six apps were rerun and judged by a checker that had not seen the fixes.
+**After the fixes: 4 of 6 pass.** Six apps were rerun on a local copy of the site. Checkers that had not seen the fixes judged them: Granola in a first round, the other five in a final round.
 
-| App | Result | The checker's words |
+| App | Result | What the checker found |
 |---|---|---|
-| Notion | Pass | "Every step matches Notion's current pages, but the guide stops before choosing capabilities and copying the client ID and secret." |
-| Workday | Pass | "Nothing is false, but it never says each customer's admin must register their own client." |
-| Salesforce | Pass | "It tells the developer to set Distribution State to Local and never says a Local app cannot be used by any customer's org." |
-| Granola | Pass | "It correctly declines and names API keys and self-registering MCP sign-in." |
-| HubSpot | Fail | "The four numbered steps describe a way of creating a HubSpot app that HubSpot no longer offers." |
-| Calendly | Fail | "The guide's top blocker is a task the developer cannot perform." |
+| Notion | Pass | The steps match Notion's current pages. The guide stops before choosing capabilities and copying the client ID and secret |
+| Workday | Pass | Nothing is false. It never says that each customer's admin must register their own client |
+| Salesforce | Pass | It says to set Distribution State to Local, and never says that a Local app cannot be used by a customer's org |
+| Granola | Pass | It correctly says there is no OAuth app to register, and names API keys and MCP sign-in instead |
+| HubSpot | Fail | The numbered steps describe a way of creating a HubSpot app that HubSpot no longer offers |
+| Calendly | Fail | Its top blocker is PKCE, which is not the developer's task here. The checker called this a judgment call |
 
 What this does and does not show:
 
-- No rerun shows a listing review as the gate, and none has a step that is Composio's job.
+- No rerun shows a listing review as the gate, and none has a numbered step that is Composio's job.
 - Most guides pass the gate question by saying "could not establish", though the answer was on the provider's pages. They are honest, and still thin.
 - HubSpot and Calendly failed because the agent followed the route on Composio's own toolkit page, and the provider has since changed it. Such guides now say at the top that the route is not confirmed.
-- All reruns were written by the smaller free model, on a local copy of the site. Guides by the larger models were not tested.
-- A separate reader asked six "managed app or my own?" questions of the Gmail library guide. It answered 6 of 6 in full, up from 2 of 6 before the fixes. That was measured before the page was reordered on 23 December.
+- **The versions served now were not judged again.** Two more rules were added after the last check, and the page was reordered and reworded on 23 December. Those rules also changed the Workday and Salesforce guides after they had passed.
+- A smaller free model wrote every rerun. Guides by the larger models were not tested.
+- A separate reader asked six "managed app or my own?" questions of the Gmail library guide. It answered 6 of 6 in full, up from 2 of 6 before the fixes. That was measured before the page was reordered.
 """)
 out.append("\n## What we could not find out\n\nEach guide lists these too. We left the gap instead of guessing.")
 for k, name in NAMES.items():

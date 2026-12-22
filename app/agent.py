@@ -69,7 +69,7 @@ TOOLS = [
     }, ["status", "name", "website", "reason", "source_url", "alternatives"])]
 CLAIMS = {"type": "object", "properties": {"claims": {"type": "array", "items": flat(Claim.model_json_schema())}}, "required": ["claims"]}
 CLAIMS["properties"]["claims"]["items"]["required"] = ["topic", "claim", "label", "url", "quote", "about"]
-RULES = 4  # raised when the code rules below change, so guides written under older rules are not offered as current
+RULES = 5  # raised when the code rules below change, so guides written under older rules are not offered as current
 
 
 class Stop(Exception):
@@ -486,7 +486,10 @@ def only_known_sites(g, pages, who):
 
     def link(m):
         # An example address inside a rule ("http://localhost:1234/callback") is not a link anyone can plant harm in.
-        return m[0] if site(m[0]) in ok or EXAMPLE.match(urlparse(m[0]).hostname or "") else "[link removed: not a page we read]"
+        host = (urlparse(m[0]).hostname or "").strip(".")
+        if "." not in host and not EXAMPLE.match(host):  # a bare "https://" inside a rule names the scheme, it is not a link
+            return m[0]
+        return m[0] if site(m[0]) in ok or EXAMPLE.match(host) else "[link removed: not a page we read]"
 
     def go(o):
         if isinstance(o, str):
@@ -600,13 +603,19 @@ def sourced_only(g, by):
     g["steps"] = [s for s in g.get("steps", []) if backed(s) or ours(s)]
     for k in ("prerequisites", "blockers", "approval_submit", "approval_rejections"):
         g[k] = [x for x in g.get(k, []) if backed(x)]
+    # What to submit and why apps get rejected must rest on a fact about the review, not on a fact about something else.
+    about_review = lambda item: any(by[i].get("topic") in REVIEW_TOPICS for i in item.get("evidence", []) if i in by)
+    for k in ("approval_submit", "approval_rejections"):
+        g[k] = [x for x in g[k] if about_review(x)]
     if not any(MAKES.search(f"{s['title']} {s['detail']}") for s in g["steps"] if not ours(s)) and NO_PATH not in g["unknowns"]:
         g["unknowns"].append(NO_PATH)
 
 
-# Narrower than THEIR_JOB: a refresh token that expires is a real blocker, building the exchange is not the developer's work.
+REVIEW_TOPICS = ("review_trigger", "review_submission", "review_wait", "rejection")
+# Narrower than THEIR_JOB: a refresh token that expires is a real blocker, building the exchange or the token store is not the developer's work.
 BUILDS = re.compile(r"(implement|integrat|generat|build|send|us)\w* [^.]{0,30}(PKCE|code[ _](challenge|verifier))|PKCE[^.]{0,30}implement\w*"
-                    r"|exchang\w* (the |this |that |an? |your )?(temporary |authori[sz]ation )?code|base64|authori[sz]ation header", re.I)
+                    r"|exchang\w* (the |this |that |an? |your )?(temporary |authori[sz]ation )?code|base64|authori[sz]ation header"
+                    r"|(stor|sav|persist)\w* [^.]{0,40}\b(access|refresh|oauth)? ?tokens?\b|storage (for|of) [^.]{0,40}tokens?\b", re.I)
 NOT_YOURS = ("How the sign-in exchange (for example PKCE) is handled for this app. Composio sends the sign-in request and exchanges "
              "the code, so you do not build it. We did not confirm the details for this app.")
 OLD_ROUTE = "Whether the route on Composio's page is still current. The provider's pages we read did not confirm it."
@@ -649,11 +658,16 @@ def cited(g, claims):
     return [c for c in claims if c["id"] in used or c["label"] == "composio"]
 
 
+OLD_WORDS = {"Whether the provider reviews an app before customers can use it.": "Whether the provider reviews an app before your users can connect.",
+             "What a developer must pass before customers can connect.": "What you must pass before your users can connect."}
+
+
 def enforce(g, claims):
     """The customer gate, held to the evidence. A review for a marketplace listing is not a review before customers can
     connect, and a number is not a wait unless a claim about review time states it. When we can't tell, the page says so."""
     by = {c["id"]: c for c in claims}
-    g.setdefault("unknowns", [])
+    # A guide saved under older wording keeps one copy of each open question, in today's words.
+    g["unknowns"] = list(dict.fromkeys(OLD_WORDS.get(u, u) for u in g.get("unknowns", [])))
     sourced_only(g, by)
     fail_safe(g, by)
     real = lambda c: c["label"] in ("official", "tested", "community")

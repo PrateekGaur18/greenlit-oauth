@@ -23,7 +23,8 @@
    "evidence": [
     "github-03",
     "github-04",
-    "github-11"
+    "github-11",
+    "github-27"
    ]
   },
   "launch": {
@@ -119,26 +120,30 @@
    },
    {
     "title": "Register the OAuth app",
-    "detail": "In GitHub, click your profile picture, then Settings, Developer settings, OAuth apps, New OAuth App. For a first app the button reads 'Register a new application'. Fill in the application name, Homepage URL and, if you like, a description; the name and description are public. Paste the Composio URL as the callback URL, character for character. You can add up to 10 callback URLs. Leave Enable Device Flow off unless you need it. If you see 'Expire user access tokens', leave it on. Click Register application. We found no documented API for this, so a person has to do it.",
+    "detail": "In GitHub, click your profile picture, then Settings, Developer settings, OAuth apps, New OAuth App. For a first app the button reads 'Register a new application'. Fill in the application name, Homepage URL and, if you like, a description; the name and description are public. Paste the Composio URL into Redirect URI (GitHub's docs call it the callback URL), character for character. You can add up to 10. Leave 'Allow wildcard matching' and 'Enable Device Flow' off unless you need them, and leave 'Expire user access tokens' on. Click Register application. We found no documented API for this, but an agent that can use your signed-in browser can fill in the form. Check it before it is submitted.",
     "stage": "test",
-    "who": "you",
+    "who": "prepare",
     "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
     "evidence": [
      "github-03",
      "github-04",
      "github-05",
      "github-07",
-     "github-23"
+     "github-23",
+     "github-27",
+     "github-28",
+     "github-32"
     ]
    },
    {
     "title": "Put the client ID and secret into Composio",
-    "detail": "Open your new app in GitHub, copy the client ID, and get a client secret. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Choose only the scopes your agent needs.",
+    "detail": "Open your new app in GitHub, copy the client ID, then click 'Generate a new client secret'. The app doesn't come with one. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Choose only the scopes your agent needs.",
     "stage": "test",
     "who": "you",
     "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
     "evidence": [
-     "github-09"
+     "github-09",
+     "github-29"
     ]
    },
    {
@@ -148,7 +153,8 @@
     "who": "you",
     "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
     "evidence": [
-     "github-08"
+     "github-08",
+     "github-30"
     ]
    },
    {
@@ -267,11 +273,12 @@
     ]
    },
    {
-    "see": "GitHub shows a redirect or callback URL error.",
-    "do": "Copy the redirect URL from the Composio dashboard again and make the registered callback URL match it exactly.",
+    "see": "GitHub says 'Be careful! The redirect_uri is not associated with this application.'",
+    "do": "Copy the redirect URL from the Composio dashboard again and make the Redirect URI in your GitHub app match it exactly.",
     "contact": null,
     "evidence": [
-     "github-07"
+     "github-07",
+     "github-31"
     ]
    },
    {
@@ -567,6 +574,66 @@
    "quote": "Both options use Composio to store and refresh connected-account credentials",
    "note": "Composio's own statement. We did not test it with GitHub's expiring tokens.",
    "check": "found"
+  },
+  {
+   "id": "github-27",
+   "topic": "step",
+   "claim": "We registered an OAuth app from a personal account on 22 December 2026. It worked straight after we clicked Register application, with no review step.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "Tested as far as the sign-in screen. We did not approve the connection, create a client secret or fetch a token.",
+   "check": "not_applicable"
+  },
+  {
+   "id": "github-28",
+   "topic": "step",
+   "claim": "The registration form calls the callback URL a Redirect URI, and 'Expire user access tokens' was already ticked. 'Allow wildcard matching' was not.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "Seen on the live form.",
+   "check": "not_applicable"
+  },
+  {
+   "id": "github-29",
+   "topic": "step",
+   "claim": "A new app has a client ID but no client secret. You create the secret with the button 'Generate a new client secret'.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "Seen on the new app's page. We did not click the button.",
+   "check": "not_applicable"
+  },
+  {
+   "id": "github-30",
+   "topic": "step",
+   "claim": "With http://127.0.0.1/callback registered, GitHub accepted a sign-in request that used port 8799.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "The sign-in screen opened and named the address with that port.",
+   "check": "not_applicable"
+  },
+  {
+   "id": "github-31",
+   "topic": "blocker",
+   "claim": "A redirect address that isn't registered shows 'Be careful! The redirect_uri is not associated with this application.'",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "We sent an unregistered address on purpose.",
+   "check": "not_applicable"
+  },
+  {
+   "id": "github-32",
+   "topic": "step",
+   "claim": "An AI agent filled in and submitted the registration form in a browser where the account owner was already signed in.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "The owner signed in and approved creating the app first.",
+   "check": "not_applicable"
   }
  ],
  "directory": {
@@ -581,5 +648,5 @@
  "challenge": "Self-serve setup",
  "aliases": [],
  "model": "Claude Opus 5.6, in Claude Code",
- "attempt": null
+ "attempt": "On 22 December 2026 an AI agent followed this guide in a real, personal GitHub account, with the owner's permission. It registered an OAuth app and opened the sign-in screen, then tried a wrong redirect address to see the error. It stopped there. Approving the connection and creating the client secret are for the account owner. We have not tested the token exchange, the Composio connection or an organisation's approval."
 }

@@ -29,6 +29,21 @@ Guides like these go wrong quietly, so we checked them in three ways. This page 
 
 **The main lesson: a matching quote is not enough.** All {len(rows)} reviewed claims have a quote that is on the cited page. The reviewer still found {got['partly']} that said too much, usually because we had dropped an exception. So a found quote shows where a claim came from, and it takes a second reader to show that the claim is right.
 
+## Our real setup attempt: GitHub
+
+On 22 December 2026 an AI agent followed our GitHub guide in a real, personal account, with the owner's permission.
+
+| What the guide said | What happened | Result | What changed |
+|---|---|---|---|
+| You can register an app yourself, and we found no review | The app existed as soon as the form was submitted | **Confirmed** | Now marked Tested |
+| For local testing, the port can differ from the registered one | Registered without a port, then asked for port 8799. The sign-in screen opened | **Confirmed** | Now marked Tested |
+| Only a person can register the app | An agent filled in the form in a signed-in browser | **Corrected** | The step now says an agent can prepare it and you check it |
+| Paste the address as the "callback URL" | The form calls it "Redirect URI", and also offers wildcard matching | **Corrected** | The step uses the words on the form |
+| "Get a client secret" | A new app has none until you click "Generate a new client secret" | **Corrected** | The step names the button |
+| A wrong address shows "a redirect or callback URL error" | We caused it on purpose and read the exact message | **Improved** | The guide quotes the message, so you can search for it |
+
+**Where the agent stopped:** at the sign-in screen. The account owner has to approve the connection and create the secret. We have not tested the token exchange, the Composio connection or an organisation's approval.
+
 ## Things we learned that changed the guides
 
 - **Slack's biggest limit doesn't show up in your own test.** Your own workspace reads messages at normal speed. Other workspaces get 1 request a minute until the app is Marketplace-approved. The guide names it as the biggest blocker.

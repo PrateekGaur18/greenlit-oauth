@@ -6,9 +6,24 @@ Guides like these go wrong quietly, so we checked them in three ways. This page 
 |---|---|---|
 | Every quote | Our code reopened each cited page and searched for the exact words | 141 of 141 quotes found, 24 of them only after opening the page in a real browser |
 | 35 key claims | A separate AI reviewer saw only the claim and its link, not our guide | 26 confirmed, 9 corrected, 0 wrong |
-| Real setup attempts | We follow the guide ourselves | Not done yet. Until then, no guide claims a tested step |
+| Real setup attempts | We follow the guide ourselves | GitHub: we registered a real OAuth app and reached the sign-in screen. The main claims held, and we corrected three details. No other app tried yet |
 
 **The main lesson: a matching quote is not enough.** All 35 reviewed claims have a quote that is on the cited page. The reviewer still found 9 that said too much, usually because we had dropped an exception. So a found quote shows where a claim came from, and it takes a second reader to show that the claim is right.
+
+## Our real setup attempt: GitHub
+
+On 22 December 2026 an AI agent followed our GitHub guide in a real, personal account, with the owner's permission.
+
+| What the guide said | What happened | Result | What changed |
+|---|---|---|---|
+| You can register an app yourself, and we found no review | The app existed as soon as the form was submitted | **Confirmed** | Now marked Tested |
+| For local testing, the port can differ from the registered one | Registered without a port, then asked for port 8799. The sign-in screen opened | **Confirmed** | Now marked Tested |
+| Only a person can register the app | An agent filled in the form in a signed-in browser | **Corrected** | The step now says an agent can prepare it and you check it |
+| Paste the address as the "callback URL" | The form calls it "Redirect URI", and also offers wildcard matching | **Corrected** | The step uses the words on the form |
+| "Get a client secret" | A new app has none until you click "Generate a new client secret" | **Corrected** | The step names the button |
+| A wrong address shows "a redirect or callback URL error" | We caused it on purpose and read the exact message | **Improved** | The guide quotes the message, so you can search for it |
+
+**Where the agent stopped:** at the sign-in screen. The account owner has to approve the connection and create the secret. We have not tested the token exchange, the Composio connection or an organisation's approval.
 
 ## Things we learned that changed the guides
 

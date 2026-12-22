@@ -19,7 +19,8 @@
   "evidence": [
    "github-03",
    "github-04",
-   "github-11"
+   "github-11",
+   "github-27"
   ]
  },
  "launch": {
@@ -114,26 +115,30 @@
   },
   {
    "title": "Register the OAuth app",
-   "detail": "In GitHub, click your profile picture, then Settings, Developer settings, OAuth apps, New OAuth App. For a first app the button reads 'Register a new application'. Fill in the application name, Homepage URL and, if you like, a description; the name and description are public. Paste the Composio URL as the callback URL, character for character. You can add up to 10 callback URLs. Leave Enable Device Flow off unless you need it. If you see 'Expire user access tokens', leave it on. Click Register application. We found no documented API for this, so a person has to do it.",
+   "detail": "In GitHub, click your profile picture, then Settings, Developer settings, OAuth apps, New OAuth App. For a first app the button reads 'Register a new application'. Fill in the application name, Homepage URL and, if you like, a description; the name and description are public. Paste the Composio URL into Redirect URI (GitHub's docs call it the callback URL), character for character. You can add up to 10. Leave 'Allow wildcard matching' and 'Enable Device Flow' off unless you need them, and leave 'Expire user access tokens' on. Click Register application. We found no documented API for this, but an agent that can use your signed-in browser can fill in the form. Check it before it is submitted.",
    "stage": "test",
-   "who": "you",
+   "who": "prepare",
    "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
    "evidence": [
     "github-03",
     "github-04",
     "github-05",
     "github-07",
-    "github-23"
+    "github-23",
+    "github-27",
+    "github-28",
+    "github-32"
    ]
   },
   {
    "title": "Put the client ID and secret into Composio",
-   "detail": "Open your new app in GitHub, copy the client ID, and get a client secret. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Choose only the scopes your agent needs.",
+   "detail": "Open your new app in GitHub, copy the client ID, then click 'Generate a new client secret'. The app doesn't come with one. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Choose only the scopes your agent needs.",
    "stage": "test",
    "who": "you",
    "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
    "evidence": [
-    "github-09"
+    "github-09",
+    "github-29"
    ]
   },
   {
@@ -143,7 +148,8 @@
    "who": "you",
    "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
    "evidence": [
-    "github-08"
+    "github-08",
+    "github-30"
    ]
   },
   {
@@ -262,11 +268,12 @@
    ]
   },
   {
-   "see": "GitHub shows a redirect or callback URL error.",
-   "do": "Copy the redirect URL from the Composio dashboard again and make the registered callback URL match it exactly.",
+   "see": "GitHub says 'Be careful! The redirect_uri is not associated with this application.'",
+   "do": "Copy the redirect URL from the Composio dashboard again and make the Redirect URI in your GitHub app match it exactly.",
    "contact": null,
    "evidence": [
-    "github-07"
+    "github-07",
+    "github-31"
    ]
   },
   {

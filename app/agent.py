@@ -535,7 +535,7 @@ def no_review_facts(g):
 
 THEIR_JOB = re.compile(r"token exchange|exchang\w* (the |this |that |an? |your )?(temporary |authori[sz]ation )?code|refresh\w* (the |an? |your )?(access )?tokens?\b"
                        r"|(implement|integrat|generat|build|send|add|us)\w* [^.]{0,30}(PKCE|code[ _](challenge|verifier))|base64|authori[sz]ation header|basic auth"
-                       r"|/oauth/token|call\w* the token endpoint", re.I)
+                       r"|PKCE[^.]{0,30}implement\w*|/oauth/token|call\w* the token endpoint", re.I)
 MAKES = re.compile(r"\b(creat|regist|add|set up|new)\w*\b[^.]{0,40}\b(app|client|integration|connection)\b", re.I)
 
 
@@ -604,6 +604,36 @@ def sourced_only(g, by):
         g["unknowns"].append(NO_PATH)
 
 
+# Narrower than THEIR_JOB: a refresh token that expires is a real blocker, building the exchange is not the developer's work.
+BUILDS = re.compile(r"(implement|integrat|generat|build|send|us)\w* [^.]{0,30}(PKCE|code[ _](challenge|verifier))|PKCE[^.]{0,30}implement\w*"
+                    r"|exchang\w* (the |this |that |an? |your )?(temporary |authori[sz]ation )?code|base64|authori[sz]ation header", re.I)
+NOT_YOURS = ("How the sign-in exchange (for example PKCE) is handled for this app. Composio sends the sign-in request and exchanges "
+             "the code, so you do not build it. We did not confirm the details for this app.")
+OLD_ROUTE = "Whether the route on Composio's page is still current. The provider's pages we read did not confirm it."
+CHECK_FIRST = ("Check the provider's own docs for where apps are created today, then follow the steps below. "
+               "They come from Composio's page, and we could not confirm them on the provider's pages.")
+
+
+def fail_safe(g, by):
+    """Two things a live guide must not state as the developer's own: work Composio does, and a route only Composio's page gives."""
+    said = lambda x: " ".join(str(x.get(k) or "") for k in ("item", "why", "see", "do"))
+    theirs = False
+    for k in ("prerequisites", "blockers"):
+        kept = [x for x in g.get(k, []) if not BUILDS.search(said(x))]
+        theirs, g[k] = theirs or len(kept) < len(g.get(k, [])), kept
+    if BUILDS.search(g.get("biggest_blocker") or ""):
+        theirs = True
+        g.update(biggest_blocker="We could not establish the biggest blocker.", biggest_blocker_evidence=[])
+    if theirs and NOT_YOURS not in g["unknowns"]:
+        g["unknowns"].append(NOT_YOURS)
+    words = lambda s: f"{s['title']} {s['detail']}"
+    makes = [s for s in g["steps"] if MAKES.search(words(s)) and "composio" not in s["title"].lower()]
+    if makes and all({by[i]["label"] for i in s["evidence"] if i in by} == {"composio"} for s in makes):
+        g["next_action"] = CHECK_FIRST
+        if OLD_ROUTE not in g["unknowns"]:
+            g["unknowns"].append(OLD_ROUTE)
+
+
 def cited(g, claims):
     """The evidence list shows what the guide rests on: the facts it cites, and what Composio's own page says."""
     used = set()
@@ -625,6 +655,7 @@ def enforce(g, claims):
     by = {c["id"]: c for c in claims}
     g.setdefault("unknowns", [])
     sourced_only(g, by)
+    fail_safe(g, by)
     real = lambda c: c["label"] in ("official", "tested", "community")
     had = g.get("customer_gate") or {}
     gate = {"review_before_customers": had.get("review_before_customers", "not_found"), "what": had.get("what", ""),

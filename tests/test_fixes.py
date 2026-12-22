@@ -267,3 +267,26 @@ def test_evidence_list_holds_only_what_the_guide_cites():
 def test_stage_one_never_shows_a_missing_approval_time():
     g = gated("yes", ["e2"])
     assert g["test"]["wait_text"] == "No review found for this stage"
+
+
+# Fail safe, after two rounds: the two guides the second checker still failed
+def test_composios_work_is_not_a_requirement_or_the_biggest_blocker():
+    g = gated("not_found", [])
+    g.update(biggest_blocker="Required Proof Key for Code Exchange (PKCE) implementation.", biggest_blocker_evidence=["e1"],
+             prerequisites=[dict(item="PKCE (S256) implementation", why="Every OAuth app must use PKCE.", stage="test", evidence=["e1"]),
+                            dict(item="Developer account", why="Needed to register.", stage="test", evidence=["e1"])],
+             blockers=[dict(see="Token errors", do="Verify your app implements PKCE using the S256 method.", contact=None, evidence=["e1"])])
+    agent.enforce(g, CL)
+    assert [p["item"] for p in g["prerequisites"]] == ["Developer account"] and g["blockers"] == []
+    assert g["biggest_blocker"] == "We could not establish the biggest blocker." and agent.NOT_YOURS in g["unknowns"]
+
+
+def test_a_route_only_composio_gives_is_flagged_at_the_top():
+    claims = CL + [dict(id="e9", claim="Create a developer account and click Create App.", quote="q", url="https://docs.composio.dev/toolkits/x", topic="step", label="composio", status="found", about="oauth_app")]
+    step = lambda ev: dict(title="Create a new app", detail="Click Create App in the developer portal.", stage="test", who="you", link=None, evidence=ev)
+    g = gated("not_found", []); g["steps"] = [step(["e9"])]; g["next_action"] = "Create a developer account."
+    agent.enforce(g, claims)
+    assert g["next_action"] == agent.CHECK_FIRST and agent.OLD_ROUTE in g["unknowns"]
+    g = gated("not_found", []); g["steps"] = [step(["e9", "e1"])]; g["next_action"] = "Create a developer account."
+    agent.enforce(g, claims)
+    assert g["next_action"] == "Create a developer account." and agent.OLD_ROUTE not in g["unknowns"]   # the provider's own page backs it

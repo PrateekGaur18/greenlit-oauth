@@ -39,9 +39,11 @@ T = Jinja2Templates(directory=ROOT / "templates")
 
 LABELS = {"tested": "Tested", "official": "Official source", "community": "Community report",
           "estimate": "Our estimate", "unknown": "Unknown", "unconfirmed": "Unconfirmed"}
-WHO = {"agent": "Agent can do", "prepare": "Agent prepares, you submit", "you": "Only you"}
+WHO = {"agent": "Agent can do", "prepare": "Agent prepares, you check and submit", "you": "Only you"}
 WAIT = {"official": "Official source", "community": "Community report", "estimate": "Our estimate",
-        "not_stated": "Unknown", "no_review": "No review found"}
+        "not_stated": "Unknown", "no_review": "No review step in the sources we read"}
+VS = "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app"  # read 2026-12-22
+VERSION = str(int(max(p.stat().st_mtime for p in (Path(__file__).parent / "static").iterdir())))
 
 
 def library():
@@ -90,7 +92,7 @@ def track(f):
 
 
 TICKS = [("1 hour", pos(60)), ("1 day", pos(1440)), ("1 week", pos(10080)), ("1 month", pos(43200)), ("6 months", 100)]
-T.env.globals.update(LABELS=LABELS, WHO=WHO, WAIT=WAIT, mins=mins, track=track, TICKS=TICKS)
+T.env.globals.update(VS=VS, V=VERSION, LABELS=LABELS, WHO=WHO, WAIT=WAIT, mins=mins, track=track, TICKS=TICKS)
 T.env.filters["host"] = lambda u: re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0]
 T.env.filters["web"] = lambda u: u if u and re.match(r"https?://", u) else None
 
@@ -111,10 +113,14 @@ def md(g):
         f = G[k]
         o.append(f"| {n} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {f['wait_text']} ({WAIT[f['wait_source']]}){' ' + f['wait_note'] if f.get('wait_note') else ''} |")
     o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{ev(G['biggest_blocker_evidence'])}", "",
-          "## Do you need your own app?", "", G["own_app_advice"], "", "## Before you start", ""]
+          "## Do you need your own app?", "", G["own_app_advice"], ""]
+    if g["directory"]["status"] == "managed":
+        o += ["Fastest route, with Composio's managed app: create a Composio session, connect your test account, run one real action, then check the permissions cover what you need. No app to register and no review of your own. Composio says managed apps work in production, but provider rate limits are shared with its other customers, and users reconnect once if you move to your own app later. " + VS, ""]
+    o += ["**The times and steps on this page are for setting up your own app.**", "", "## Before you start", ""]
     o += [f"- {p['item']}: {p['why']} (needed to {p['needed_for']}){ev(p['evidence'])}" for p in G["prerequisites"]]
     o += ["", "## Steps", ""]
     o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; {s['stage']}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}" for n, s in enumerate(G["steps"], 1)]
+    o += ["", f"Easy to miss: after saving your app in Composio, copy the auth config ID and pass it when you create a session. Without it, Composio keeps using its managed app where one exists. {VS}"]
     o += ["", "## Approval", "", G["approval_trigger"]["text"] + ev(G["approval_trigger"]["evidence"]), "", "What to submit:", ""]
     o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_submit"]] or ["- Nothing found"]
     o += ["", "Common reasons for rejection:", ""]

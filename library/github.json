@@ -31,7 +31,7 @@
    "rule": "Medium, because organisations that restrict OAuth apps must approve yours before it can reach their private resources; no review requirement by GitHub itself was found in its docs.",
    "hands_on_min_minutes": 120,
    "hands_on_max_minutes": 360,
-   "hands_on_basis": "Our estimate: 1 to 3 hours to build and test token refresh and rate-limit handling, plus 1 to 3 hours to test a restricted organisation and write the approval instructions.",
+   "hands_on_basis": "Our estimate: 1 to 3 hours for rate-limit handling and a reconnect prompt, plus 1 to 3 hours to test a restricted organisation and write the approval instructions.",
    "wait_min_days": null,
    "wait_max_days": null,
    "wait_text": "Provider doesn't say",
@@ -152,14 +152,15 @@
     ]
    },
    {
-    "title": "Build for tokens that expire",
-    "detail": "Do this even if you register before 5 January 2027, when expiry becomes the only option for new OAuth apps on GitHub.com. Store the access token, refresh token and expiry time for each user. Refresh before the eight-hour access token runs out. Each refresh token works once, so save the new one in the same operation, and use a lock so two workers never refresh the same user together. If a refresh fails, mark the account as disconnected and ask the user to connect again. If Composio holds the tokens for you, confirm that it does this, and build only the reconnect prompt.",
+    "title": "Decide who refreshes tokens",
+    "detail": "From 5 January 2027, new OAuth apps on GitHub.com only support tokens that expire. If you connect through Composio, it says it stores and refreshes credentials, so you only build a prompt that asks users to reconnect when that fails. If you hold tokens yourself, save the access token, refresh token and expiry for each user, refresh before the eight hours run out, and save the new refresh token each time.",
     "stage": "launch",
     "who": "agent",
     "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
     "evidence": [
      "github-15",
-     "github-16"
+     "github-16",
+     "github-26"
     ]
    },
    {
@@ -303,7 +304,7 @@
    "Whether an OAuth app can be created through an API, a manifest or URL parameters. We found this documented only for GitHub Apps.",
    "How GitHub creates the client secret and whether it is shown only once. We found no official page, so save it as soon as you see it.",
    "Exactly when a refresh token lapses. One GitHub page says after six months without use; another says after six months.",
-   "Whether Composio renews expiring GitHub tokens for you, and whether it accepts GitHub App credentials. We did not check this; ask Composio before you build."
+   "Whether Composio accepts GitHub App credentials. We did not check this; ask Composio before you build."
   ]
  },
  "claims": [
@@ -555,6 +556,16 @@
    "url": "https://docs.github.com/en/support/contacting-github-support/creating-a-support-ticket",
    "quote": "If your account uses GitHub Free, you can speak to GitHub users",
    "note": "Paid plans can contact GitHub Support directly.",
+   "check": "found"
+  },
+  {
+   "id": "github-26",
+   "topic": "limits",
+   "claim": "Composio stores and refreshes connected-account credentials, whether you use its managed app or your own.",
+   "label": "official",
+   "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+   "quote": "Both options use Composio to store and refresh connected-account credentials",
+   "note": "Composio's own statement. We did not test it with GitHub's expiring tokens.",
    "check": "found"
   }
  ],

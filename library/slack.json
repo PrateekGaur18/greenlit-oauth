@@ -138,7 +138,7 @@
    },
    {
     "title": "Own workspace: create the app from the manifest",
-    "detail": "The agent calls apps.manifest.create with the token and the manifest. Slack returns the client ID and client secret. Store both as secrets. Leave Slack's token rotation off unless you know your connection refreshes tokens: when on, access tokens expire every 12 hours, and you cannot turn it off again.",
+    "detail": "The agent calls apps.manifest.create with the token and the manifest. Slack returns the client ID and client secret. Have the agent write both straight to your secret store, not into the chat. Leave Slack's token rotation off unless you know your connection refreshes tokens: when on, access tokens expire every 12 hours, and you cannot turn it off again.",
     "stage": "test",
     "who": "agent",
     "link": "https://docs.slack.dev/reference/methods/apps.manifest.create",
@@ -364,7 +364,7 @@
    "subject": "Unlisted pilots and Marketplace minimum for [app name]",
    "body": "Hello,\n\nI am building [app name], an AI agent that uses Slack to [one sentence on what it does]. Our app ID is [app ID]. It is installed in [number] workspaces and has [number] monthly active users. We plan to submit it to the Slack Marketplace.\n\nCould you please help with three questions?\n\n1. Before we are listed, may we run pilots through unlisted distribution with customers who [pay / may later pay] for our product? The API Terms require a separate agreement for commercial distribution, while the distribution page says unlisted distribution suits pilots with early customers.\n\n2. Which minimum applies to a new submission? The review guide asks for 10 active workspaces. The 2 November 2026 changelog describes low usage as fewer than 10 active workspaces and fewer than 20 monthly active users.\n\n3. How long does the security review usually take, and does it happen before the app is published?\n\nThank you,\n[Your name]\n[Company]\n[Email]"
   },
-  "next_action": "Decide whether your agent must react to new Slack messages. If not, connect your workspace with Composio's Standard managed app today and skip the rest of this page.",
+  "next_action": "Decide whether your agent must react to new Slack messages. If not, connect your workspace with Composio's Standard managed app today. If it must, try Composio's Legacy app first, and set up your own app if its lower limits are a problem.",
   "unknowns": [
    "Total time to Marketplace approval. Slack only gives \"up to\" figures for each stage. One team reports 4 rejection rounds over 4 months, which is a single case.",
    "How long the security review takes, and whether every app gets one. One Slack page says reviews may be performed; a May 2025 changelog says one happens before publishing.",

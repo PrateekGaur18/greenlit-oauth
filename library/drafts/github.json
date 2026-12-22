@@ -1,227 +1,304 @@
 {
-  "headline": "Testing takes under an hour by our estimate. At launch, the main delay is organisation owners approving your GitHub OAuth app.",
-  "biggest_blocker": "Organisation owners. New GitHub organisations restrict OAuth apps by default. Until an owner approves yours, it can only reach that organisation's public resources, even after a member has connected.",
-  "biggest_blocker_evidence": ["github-12", "github-13"],
-  "own_app_advice": "Start with Composio's managed GitHub app: it is a shared OAuth app that already exists, so you can test your agent without registering anything. Register your own when you launch to customers and want your own name on the consent screen, control over the scopes you ask for, or organisation owners to approve your app and not a shared one. Your own app does not remove the owner approval step. Moving later means users must connect again, so decide before you invite many of them.",
-  "test": {
-    "difficulty": "Easy",
-    "rule": "Easy, because you register the app yourself in GitHub's settings and the documented steps end when you click Register application; we found no review requirement, though GitHub does not state outright that there is none.",
-    "hands_on_min_minutes": 20,
-    "hands_on_max_minutes": 45,
-    "hands_on_basis": "Our estimate: one short registration form, copying the redirect URL, client ID and secret between GitHub and Composio, and one test connection.",
-    "wait_min_days": null,
-    "wait_max_days": null,
-    "wait_text": "Provider doesn't say",
-    "wait_source": "not_stated",
-    "evidence": ["github-03", "github-04", "github-11"]
-  },
-  "launch": {
-    "difficulty": "Medium",
-    "rule": "Medium, because organisations that restrict OAuth apps must approve yours before it can reach their private resources; no review requirement by GitHub itself was found in its docs.",
-    "hands_on_min_minutes": 120,
-    "hands_on_max_minutes": 360,
-    "hands_on_basis": "Our estimate: 1 to 3 hours to build and test token refresh and rate-limit handling, plus 1 to 3 hours to test a restricted organisation and write the approval instructions.",
-    "wait_min_days": null,
-    "wait_max_days": null,
-    "wait_text": "Provider doesn't say",
-    "wait_source": "not_stated",
-    "evidence": ["github-10", "github-11", "github-12", "github-13"]
-  },
-  "prerequisites": [
-    {
-      "item": "A GitHub account with a verified email address",
-      "why": "An account without a verified email cannot authorise OAuth apps. This applies to you and to every user who connects.",
-      "needed_for": "test",
-      "evidence": ["github-02"]
-    },
-    {
-      "item": "A decision on who owns the app: your personal account or an organisation you administer",
-      "why": "GitHub allows either. We suggest a company organisation, so the app does not depend on one person's account.",
-      "needed_for": "test",
-      "evidence": ["github-03"]
-    },
-    {
-      "item": "A homepage URL for your product",
-      "why": "The registration form asks for the full URL of your app's website.",
-      "needed_for": "test",
-      "evidence": ["github-04"]
-    },
-    {
-      "item": "A way to store and renew tokens safely",
-      "why": "OAuth apps registered from 5 January 2027 on GitHub.com will only support access tokens that expire, and those last eight hours.",
-      "needed_for": "launch",
-      "evidence": ["github-15", "github-16"]
-    },
-    {
-      "item": "An owner contact at each customer organisation that restricts OAuth apps",
-      "why": "Members can ask for approval, but only the organisation's side can grant it.",
-      "needed_for": "launch",
-      "evidence": ["github-13"]
-    }
-  ],
-  "steps": [
-    {
-      "title": "Choose between a GitHub App and an OAuth app",
-      "detail": "Do this first, because they are registered separately. GitHub generally prefers GitHub Apps: they have fine-grained permissions and access per repository. Pick one if your agent only needs chosen repositories, and set it to public before launch, because a private one can only be installed on the account that owns it. Pick an OAuth app if you need enterprise-level resources, or if your Composio setup asks for OAuth app credentials. The steps below are for an OAuth app.",
-      "stage": "test",
-      "who": "you",
-      "link": "https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app",
-      "evidence": ["github-01", "github-24"]
-    },
-    {
-      "title": "Verify your email address",
-      "detail": "Check that the email on the GitHub account you will test with is verified. Without that, the account cannot authorise an OAuth app.",
-      "stage": "test",
-      "who": "you",
-      "link": "https://docs.github.com/en/account-and-profile/reference/email-addresses-reference",
-      "evidence": ["github-02"]
-    },
-    {
-      "title": "Copy the redirect URL from Composio",
-      "detail": "Open the GitHub setup in the Composio dashboard and copy the redirect URL shown there. Do not take it from a guide or screenshot, since the published ones differ.",
-      "stage": "test",
-      "who": "you",
-      "link": null,
-      "evidence": []
-    },
-    {
-      "title": "Register the OAuth app",
-      "detail": "In GitHub, click your profile picture, then Settings, Developer settings, OAuth apps, New OAuth App. For a first app the button reads 'Register a new application'. Fill in the application name, Homepage URL and, if you like, a description; the name and description are public. Paste the Composio URL as the callback URL, character for character. You can add up to 10 callback URLs. Leave Enable Device Flow off unless you need it. If you see 'Expire user access tokens', leave it on. Click Register application. We found no documented API for this, so a person has to do it.",
-      "stage": "test",
-      "who": "you",
-      "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
-      "evidence": ["github-03", "github-04", "github-05", "github-07", "github-23"]
-    },
-    {
-      "title": "Put the client ID and secret into Composio",
-      "detail": "Open your new app in GitHub, copy the client ID, and get a client secret. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Choose only the scopes your agent needs.",
-      "stage": "test",
-      "who": "you",
-      "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
-      "evidence": ["github-09"]
-    },
-    {
-      "title": "Connect your own account",
-      "detail": "Start a connection from Composio, approve it in GitHub, then have your agent make one read call, such as listing your repositories. If you are testing your own sign-in code on your computer instead, register a callback on 127.0.0.1; the port you use can differ from the registered one.",
-      "stage": "test",
-      "who": "you",
-      "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
-      "evidence": ["github-08"]
-    },
-    {
-      "title": "Build for tokens that expire",
-      "detail": "Do this even if you register before 5 January 2027, when expiry becomes the only option for new OAuth apps on GitHub.com. Store the access token, refresh token and expiry time for each user. Refresh before the eight-hour access token runs out. Each refresh token works once, so save the new one in the same operation, and use a lock so two workers never refresh the same user together. If a refresh fails, mark the account as disconnected and ask the user to connect again. If Composio holds the tokens for you, confirm that it does this, and build only the reconnect prompt.",
-      "stage": "launch",
-      "who": "agent",
-      "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
-      "evidence": ["github-15", "github-16"]
-    },
-    {
-      "title": "Handle GitHub's limits",
-      "detail": "Have your coding agent slow down and retry when GitHub reports a rate limit. API calls count against each user's own 5,000 requests an hour, shared with their other apps and personal tokens. That rises to 15,000 for members of a GitHub Enterprise Cloud organisation that owns or approved your app. Your app can make 2,000 access token requests an hour. Reuse stored tokens: beyond ten for the same user, app and scopes, creating another revokes an existing one.",
-      "stage": "launch",
-      "who": "agent",
-      "link": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
-      "evidence": ["github-17", "github-18", "github-19"]
-    },
-    {
-      "title": "Test against a restricted organisation",
-      "detail": "Create a new GitHub organisation, where OAuth app restrictions are on by default, and add a private repository. Connect as a member and check that your agent cannot see that repository. Then request approval, approve it as an owner, and check that it can. Save screenshots for your user instructions.",
-      "stage": "launch",
-      "who": "you",
-      "link": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
-      "evidence": ["github-12", "github-13"]
-    },
-    {
-      "title": "Write the approval instructions",
-      "detail": "Have an agent draft two short texts for you to check. For users: connect your account first, then request approval from your organisation's owners. For owners: the app's name, what it does, each scope and why it is needed, and a contact. Show the user text inside your product whenever an organisation's private repositories are missing.",
-      "stage": "launch",
-      "who": "prepare",
-      "link": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
-      "evidence": ["github-13"]
-    },
-    {
-      "title": "Pilot with one outside customer",
-      "detail": "GitHub's docs say people outside your organisation can use an OAuth app. Pick one customer whose organisation restricts apps, and send the owner your approval text before the first session. Note how many days approval takes, because GitHub gives no figure. Then open it to everyone.",
-      "stage": "launch",
-      "who": "you",
-      "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
-      "evidence": ["github-10", "github-13"]
-    }
-  ],
-  "approval_trigger": {
-    "text": "Approval comes from the customer: it is needed when your app must reach private resources in an organisation that restricts OAuth apps. We found no documented GitHub review before outside users can connect, but GitHub does not state that there is none. GitHub does review publisher verification, which you need only for paid Marketplace plans or the Marketplace badge.",
-    "evidence": ["github-10", "github-11", "github-12", "github-13", "github-21"]
-  },
-  "approval_submit": [
-    {
-      "text": "For an organisation owner: a member first authorises the app for their own account, then requests approval from the owners.",
-      "evidence": ["github-13"]
-    },
-    {
-      "text": "Help the owner decide by sending your homepage, the list of scopes with a reason for each, how you store tokens, and a security contact.",
-      "evidence": []
-    },
-    {
-      "text": "Only if you want publisher verification: your organisation applies to GitHub. The checklist includes a verified domain and two-factor authentication.",
-      "evidence": ["github-21"]
-    }
-  ],
-  "approval_rejections": [
-    {
-      "text": "An owner may refuse if you ask for more scopes than your agent needs, or do not explain what it does with the data.",
-      "evidence": []
-    },
-    {
-      "text": "Only for a paid Marketplace plan: GitHub says an OAuth app should have at least 200 users.",
-      "evidence": ["github-20"]
-    }
-  ],
-  "blockers": [
-    {
-      "see": "A user has connected, but their organisation's private repositories are missing.",
-      "do": "The organisation has probably not approved your app. Ask the user to request approval from its owners, and send the owners your approval text.",
-      "contact": "The customer's GitHub organisation owner",
-      "evidence": ["github-12", "github-13"]
-    },
-    {
-      "see": "A user whose company uses SAML single sign-on cannot authorise the app for that organisation.",
-      "do": "Ask them to sign in through their company's single sign-on first, then connect again while that session is active.",
-      "contact": "The customer's IT administrator",
-      "evidence": ["github-14"]
-    },
-    {
-      "see": "GitHub shows a redirect or callback URL error.",
-      "do": "Copy the redirect URL from the Composio dashboard again and make the registered callback URL match it exactly.",
-      "contact": null,
-      "evidence": ["github-07"]
-    },
-    {
-      "see": "Connections work at first, then fail about eight hours later.",
-      "do": "The access token has expired. Check that the refresh runs, and that the new refresh token is saved each time, because each one works only once.",
-      "contact": null,
-      "evidence": ["github-16"]
-    },
-    {
-      "see": "An older connection stops working after the same user connects again several times.",
-      "do": "You may have passed ten tokens for that user, app and scopes, which revokes an existing one. Reuse the stored token and do not start a new sign-in each time.",
-      "contact": null,
-      "evidence": ["github-17"]
-    }
-  ],
-  "message": {
-    "send_to": "GitHub Support if your account is on a paid plan; GitHub Community discussions if it is on GitHub Free",
-    "subject": "Does an OAuth app need GitHub review before outside users connect?",
-    "body": "Hello,\n\nWe are building [product name], an AI agent that works with GitHub on behalf of its users. We plan to let people outside our company connect their GitHub accounts through our own OAuth app, [app name], owned by [GitHub account or organisation].\n\nYour docs say an OAuth app can be accessed by users outside our organisation, but we could not find a page that says whether GitHub reviews the app first. Could you please confirm:\n\n1. Does GitHub need to review or approve an OAuth app before outside users can authorise it, if we do not list it on GitHub Marketplace?\n2. Is there a number of users, or a scope, that would trigger a review? We plan to request: [list of scopes].\n3. If there is a review, how long does it usually take?\n\nWe expect about [number] users at launch on [date]. A link to the right docs page would be enough.\n\nThank you,\n[Your name]\n[Company and website]"
-  },
-  "next_action": "Connect your own GitHub account through Composio's managed app today, and list the repositories and scopes your agent really needs. That list settles whether you need your own app, and which type.",
-  "unknowns": [
-    "Whether GitHub ever reviews an OAuth app before other users can authorise it. We found no such requirement, and no statement that there is none.",
-    "How long organisation owners take to approve an app. GitHub gives no figure.",
-    "How long GitHub takes to review publisher verification or a Marketplace listing. We found no official figure and no first-hand report we could confirm.",
-    "Whether an OAuth app can be created through an API, a manifest or URL parameters. We found this documented only for GitHub Apps.",
-    "How GitHub creates the client secret and whether it is shown only once. We found no official page, so save it as soon as you see it.",
-    "Exactly when a refresh token lapses. One GitHub page says after six months without use; another says after six months.",
-    "Whether Composio renews expiring GitHub tokens for you, and whether it accepts GitHub App credentials. We did not check this; ask Composio before you build."
+ "headline": "Testing takes under an hour by our estimate. At launch, the main delay is organisation owners approving your GitHub OAuth app.",
+ "biggest_blocker": "Organisation owners. New GitHub organisations restrict OAuth apps by default. Until an owner approves yours, it can only reach that organisation's public resources, even after a member has connected.",
+ "biggest_blocker_evidence": [
+  "github-12",
+  "github-13"
+ ],
+ "own_app_advice": "Start with Composio's managed GitHub app: it is a shared OAuth app that already exists, so you can test your agent without registering anything. Register your own when you launch to customers and want your own name on the consent screen, control over the scopes you ask for, or organisation owners to approve your app and not a shared one. Your own app does not remove the owner approval step. Moving later means users must connect again, so decide before you invite many of them.",
+ "test": {
+  "difficulty": "Easy",
+  "rule": "Easy, because you register the app yourself in GitHub's settings and the documented steps end when you click Register application; we found no review requirement, though GitHub does not state outright that there is none.",
+  "hands_on_min_minutes": 20,
+  "hands_on_max_minutes": 45,
+  "hands_on_basis": "Our estimate: one short registration form, copying the redirect URL, client ID and secret between GitHub and Composio, and one test connection.",
+  "wait_min_days": null,
+  "wait_max_days": null,
+  "wait_text": "Provider doesn't say",
+  "wait_source": "not_stated",
+  "evidence": [
+   "github-03",
+   "github-04",
+   "github-11"
   ]
+ },
+ "launch": {
+  "difficulty": "Medium",
+  "rule": "Medium, because organisations that restrict OAuth apps must approve yours before it can reach their private resources; no review requirement by GitHub itself was found in its docs.",
+  "hands_on_min_minutes": 120,
+  "hands_on_max_minutes": 360,
+  "hands_on_basis": "Our estimate: 1 to 3 hours for rate-limit handling and a reconnect prompt, plus 1 to 3 hours to test a restricted organisation and write the approval instructions.",
+  "wait_min_days": null,
+  "wait_max_days": null,
+  "wait_text": "Provider doesn't say",
+  "wait_source": "not_stated",
+  "evidence": [
+   "github-10",
+   "github-11",
+   "github-12",
+   "github-13"
+  ]
+ },
+ "prerequisites": [
+  {
+   "item": "A GitHub account with a verified email address",
+   "why": "An account without a verified email cannot authorise OAuth apps. This applies to you and to every user who connects.",
+   "needed_for": "test",
+   "evidence": [
+    "github-02"
+   ]
+  },
+  {
+   "item": "A decision on who owns the app: your personal account or an organisation you administer",
+   "why": "GitHub allows either. We suggest a company organisation, so the app does not depend on one person's account.",
+   "needed_for": "test",
+   "evidence": [
+    "github-03"
+   ]
+  },
+  {
+   "item": "A homepage URL for your product",
+   "why": "The registration form asks for the full URL of your app's website.",
+   "needed_for": "test",
+   "evidence": [
+    "github-04"
+   ]
+  },
+  {
+   "item": "A way to store and renew tokens safely",
+   "why": "OAuth apps registered from 5 January 2027 on GitHub.com will only support access tokens that expire, and those last eight hours.",
+   "needed_for": "launch",
+   "evidence": [
+    "github-15",
+    "github-16"
+   ]
+  },
+  {
+   "item": "An owner contact at each customer organisation that restricts OAuth apps",
+   "why": "Members can ask for approval, but only the organisation's side can grant it.",
+   "needed_for": "launch",
+   "evidence": [
+    "github-13"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Choose between a GitHub App and an OAuth app",
+   "detail": "Do this first, because they are registered separately. GitHub generally prefers GitHub Apps: they have fine-grained permissions and access per repository. Pick one if your agent only needs chosen repositories, and set it to public before launch, because a private one can only be installed on the account that owns it. Pick an OAuth app if you need enterprise-level resources, or if your Composio setup asks for OAuth app credentials. The steps below are for an OAuth app.",
+   "stage": "test",
+   "who": "you",
+   "link": "https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app",
+   "evidence": [
+    "github-01",
+    "github-24"
+   ]
+  },
+  {
+   "title": "Verify your email address",
+   "detail": "Check that the email on the GitHub account you will test with is verified. Without that, the account cannot authorise an OAuth app.",
+   "stage": "test",
+   "who": "you",
+   "link": "https://docs.github.com/en/account-and-profile/reference/email-addresses-reference",
+   "evidence": [
+    "github-02"
+   ]
+  },
+  {
+   "title": "Copy the redirect URL from Composio",
+   "detail": "Open the GitHub setup in the Composio dashboard and copy the redirect URL shown there. Do not take it from a guide or screenshot, since the published ones differ.",
+   "stage": "test",
+   "who": "you",
+   "link": null,
+   "evidence": []
+  },
+  {
+   "title": "Register the OAuth app",
+   "detail": "In GitHub, click your profile picture, then Settings, Developer settings, OAuth apps, New OAuth App. For a first app the button reads 'Register a new application'. Fill in the application name, Homepage URL and, if you like, a description; the name and description are public. Paste the Composio URL as the callback URL, character for character. You can add up to 10 callback URLs. Leave Enable Device Flow off unless you need it. If you see 'Expire user access tokens', leave it on. Click Register application. We found no documented API for this, so a person has to do it.",
+   "stage": "test",
+   "who": "you",
+   "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+   "evidence": [
+    "github-03",
+    "github-04",
+    "github-05",
+    "github-07",
+    "github-23"
+   ]
+  },
+  {
+   "title": "Put the client ID and secret into Composio",
+   "detail": "Open your new app in GitHub, copy the client ID, and get a client secret. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Choose only the scopes your agent needs.",
+   "stage": "test",
+   "who": "you",
+   "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+   "evidence": [
+    "github-09"
+   ]
+  },
+  {
+   "title": "Connect your own account",
+   "detail": "Start a connection from Composio, approve it in GitHub, then have your agent make one read call, such as listing your repositories. If you are testing your own sign-in code on your computer instead, register a callback on 127.0.0.1; the port you use can differ from the registered one.",
+   "stage": "test",
+   "who": "you",
+   "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+   "evidence": [
+    "github-08"
+   ]
+  },
+  {
+   "title": "Decide who refreshes tokens",
+   "detail": "From 5 January 2027, new OAuth apps on GitHub.com only support tokens that expire. If you connect through Composio, it says it stores and refreshes credentials, so you only build a prompt that asks users to reconnect when that fails. If you hold tokens yourself, save the access token, refresh token and expiry for each user, refresh before the eight hours run out, and save the new refresh token each time.",
+   "stage": "launch",
+   "who": "agent",
+   "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+   "evidence": [
+    "github-15",
+    "github-16",
+    "github-26"
+   ]
+  },
+  {
+   "title": "Handle GitHub's limits",
+   "detail": "Have your coding agent slow down and retry when GitHub reports a rate limit. API calls count against each user's own 5,000 requests an hour, shared with their other apps and personal tokens. That rises to 15,000 for members of a GitHub Enterprise Cloud organisation that owns or approved your app. Your app can make 2,000 access token requests an hour. Reuse stored tokens: beyond ten for the same user, app and scopes, creating another revokes an existing one.",
+   "stage": "launch",
+   "who": "agent",
+   "link": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+   "evidence": [
+    "github-17",
+    "github-18",
+    "github-19"
+   ]
+  },
+  {
+   "title": "Test against a restricted organisation",
+   "detail": "Create a new GitHub organisation, where OAuth app restrictions are on by default, and add a private repository. Connect as a member and check that your agent cannot see that repository. Then request approval, approve it as an owner, and check that it can. Save screenshots for your user instructions.",
+   "stage": "launch",
+   "who": "you",
+   "link": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+   "evidence": [
+    "github-12",
+    "github-13"
+   ]
+  },
+  {
+   "title": "Write the approval instructions",
+   "detail": "Have an agent draft two short texts for you to check. For users: connect your account first, then request approval from your organisation's owners. For owners: the app's name, what it does, each scope and why it is needed, and a contact. Show the user text inside your product whenever an organisation's private repositories are missing.",
+   "stage": "launch",
+   "who": "prepare",
+   "link": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+   "evidence": [
+    "github-13"
+   ]
+  },
+  {
+   "title": "Pilot with one outside customer",
+   "detail": "GitHub's docs say people outside your organisation can use an OAuth app. Pick one customer whose organisation restricts apps, and send the owner your approval text before the first session. Note how many days approval takes, because GitHub gives no figure. Then open it to everyone.",
+   "stage": "launch",
+   "who": "you",
+   "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+   "evidence": [
+    "github-10",
+    "github-13"
+   ]
+  }
+ ],
+ "approval_trigger": {
+  "text": "Approval comes from the customer: it is needed when your app must reach private resources in an organisation that restricts OAuth apps. We found no documented GitHub review before outside users can connect, but GitHub does not state that there is none. GitHub does review publisher verification, which you need only for paid Marketplace plans or the Marketplace badge.",
+  "evidence": [
+   "github-10",
+   "github-11",
+   "github-12",
+   "github-13",
+   "github-21"
+  ]
+ },
+ "approval_submit": [
+  {
+   "text": "For an organisation owner: a member first authorises the app for their own account, then requests approval from the owners.",
+   "evidence": [
+    "github-13"
+   ]
+  },
+  {
+   "text": "Help the owner decide by sending your homepage, the list of scopes with a reason for each, how you store tokens, and a security contact.",
+   "evidence": []
+  },
+  {
+   "text": "Only if you want publisher verification: your organisation applies to GitHub. The checklist includes a verified domain and two-factor authentication.",
+   "evidence": [
+    "github-21"
+   ]
+  }
+ ],
+ "approval_rejections": [
+  {
+   "text": "An owner may refuse if you ask for more scopes than your agent needs, or do not explain what it does with the data.",
+   "evidence": []
+  },
+  {
+   "text": "Only for a paid Marketplace plan: GitHub says an OAuth app should have at least 200 users.",
+   "evidence": [
+    "github-20"
+   ]
+  }
+ ],
+ "blockers": [
+  {
+   "see": "A user has connected, but their organisation's private repositories are missing.",
+   "do": "The organisation has probably not approved your app. Ask the user to request approval from its owners, and send the owners your approval text.",
+   "contact": "The customer's GitHub organisation owner",
+   "evidence": [
+    "github-12",
+    "github-13"
+   ]
+  },
+  {
+   "see": "A user whose company uses SAML single sign-on cannot authorise the app for that organisation.",
+   "do": "Ask them to sign in through their company's single sign-on first, then connect again while that session is active.",
+   "contact": "The customer's IT administrator",
+   "evidence": [
+    "github-14"
+   ]
+  },
+  {
+   "see": "GitHub shows a redirect or callback URL error.",
+   "do": "Copy the redirect URL from the Composio dashboard again and make the registered callback URL match it exactly.",
+   "contact": null,
+   "evidence": [
+    "github-07"
+   ]
+  },
+  {
+   "see": "Connections work at first, then fail about eight hours later.",
+   "do": "The access token has expired. Check that the refresh runs, and that the new refresh token is saved each time, because each one works only once.",
+   "contact": null,
+   "evidence": [
+    "github-16"
+   ]
+  },
+  {
+   "see": "An older connection stops working after the same user connects again several times.",
+   "do": "You may have passed ten tokens for that user, app and scopes, which revokes an existing one. Reuse the stored token and do not start a new sign-in each time.",
+   "contact": null,
+   "evidence": [
+    "github-17"
+   ]
+  }
+ ],
+ "message": {
+  "send_to": "GitHub Support if your account is on a paid plan; GitHub Community discussions if it is on GitHub Free",
+  "subject": "Does an OAuth app need GitHub review before outside users connect?",
+  "body": "Hello,\n\nWe are building [product name], an AI agent that works with GitHub on behalf of its users. We plan to let people outside our company connect their GitHub accounts through our own OAuth app, [app name], owned by [GitHub account or organisation].\n\nYour docs say an OAuth app can be accessed by users outside our organisation, but we could not find a page that says whether GitHub reviews the app first. Could you please confirm:\n\n1. Does GitHub need to review or approve an OAuth app before outside users can authorise it, if we do not list it on GitHub Marketplace?\n2. Is there a number of users, or a scope, that would trigger a review? We plan to request: [list of scopes].\n3. If there is a review, how long does it usually take?\n\nWe expect about [number] users at launch on [date]. A link to the right docs page would be enough.\n\nThank you,\n[Your name]\n[Company and website]"
+ },
+ "next_action": "Connect your own GitHub account through Composio's managed app today, and list the repositories and scopes your agent really needs. That list settles whether you need your own app, and which type.",
+ "unknowns": [
+  "Whether GitHub ever reviews an OAuth app before other users can authorise it. We found no such requirement, and no statement that there is none.",
+  "How long organisation owners take to approve an app. GitHub gives no figure.",
+  "How long GitHub takes to review publisher verification or a Marketplace listing. We found no official figure and no first-hand report we could confirm.",
+  "Whether an OAuth app can be created through an API, a manifest or URL parameters. We found this documented only for GitHub Apps.",
+  "How GitHub creates the client secret and whether it is shown only once. We found no official page, so save it as soon as you see it.",
+  "Exactly when a refresh token lapses. One GitHub page says after six months without use; another says after six months.",
+  "Whether Composio accepts GitHub App credentials. We did not check this; ask Composio before you build."
+ ]
 }

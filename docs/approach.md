@@ -8,7 +8,8 @@ Composio already runs shared OAuth apps for many tools, which it calls managed a
 
 ## What we found
 
-- **Most toolkits need your own app.** On 22 December 2026, Composio's directory listed 1,089 toolkits, and 159 had a managed app.
+- **Most OAuth toolkits need your own app.** On 22 December 2026, Composio's directory of toolkits that support OAuth listed 1,089, and 159 had a managed app. For the other 930, you register one yourself.
+- **When a managed app exists, it is often enough.** Composio says managed apps work in production, so every guide shows that route first and says when your own app is worth it.
 - **None of the four Composio guides we read gives a setup time or a review wait.** They were GitHub, Gmail, LinkedIn and Slack. They explain the setup, and Gmail's also covers verification, but a developer still can't tell a product manager when they will launch.
 - **Each provider's hard part is different:**
 

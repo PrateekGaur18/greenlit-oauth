@@ -31,7 +31,7 @@
   },
   "launch": {
    "difficulty": "Hard",
-   "rule": "Hard: this verdict is for an agent that reads mail, which needs Google's restricted-permission review and usually a security assessment; an agent that only sends mail still needs a review, but a shorter one with no assessment.",
+   "rule": "Hard: an agent that reads mail needs Google's restricted-permission review, and usually a security assessment, before a real launch (the 100 new users allowed on an unverified app is a lifetime limit, not a launch path); an agent that only sends mail still needs a review, but a shorter one with no assessment.",
    "hands_on_min_minutes": 720,
    "hands_on_max_minutes": 2400,
    "hands_on_basis": "Our estimate, 12 to 40 hours for an agent that reads mail: homepage and privacy policy, domain checks, callback on your domain, demo video, written justification, then assessor questions and fixes. Sending only: roughly 4 to 10 hours.",
@@ -41,6 +41,7 @@
    "wait_note": "Google's estimate, not a guarantee. Google doesn't say if it includes the security assessment. For sending only, the estimate is 10 business days.",
    "wait_source": "official",
    "evidence": [
+    "gmail-06",
     "gmail-10",
     "gmail-11",
     "gmail-13",
@@ -60,9 +61,11 @@
    },
    {
     "item": "A Composio account",
-    "why": "It gives you the redirect URL to copy and holds your app's client ID and secret.",
+    "why": "It gives you the redirect URL to copy and holds your app's client ID and secret. Composio also lists a managed Gmail app you can try first.",
     "needed_for": "test",
-    "evidence": []
+    "evidence": [
+     "gmail-01"
+    ]
    },
    {
     "item": "A use case Google allows",
@@ -164,7 +167,7 @@
    },
    {
     "title": "Check the 1 February 2027 rule before you spend money",
-    "detail": "Google says that from 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. We could not establish how this applies to calls made through Composio. Read Google's page, then ask Composio which route its Gmail tools will use after that date. A six-week review started on 22 December 2026 would end around the day the rule begins, so settle this before you pay an assessor.",
+    "detail": "Google says that from 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli (its command-line tool). We could not establish how this applies to calls made through Composio. Read Google's page, then ask Composio which route its Gmail tools will use after that date. A six-week review started on 22 December 2026 would end around the day the rule begins, so settle this before you pay an assessor.",
     "stage": "launch",
     "who": "you",
     "link": "https://developers.google.com/workspace/guides/quota-usage-tiers",
@@ -187,7 +190,7 @@
    },
    {
     "title": "Move the redirect URL to your own domain",
-    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. You probably cannot prove ownership of a Composio domain; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. The usual fix is a small page on your domain that forwards the full request, unchanged, to the redirect URL from the Composio dashboard. Add your page's URL to the Google client and use the same URL in your Composio setup. Test a connection again before you submit.",
+    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. You probably cannot prove ownership of a Composio domain; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Our suggestion, not from Google's docs: host a small page on your domain that forwards the full request, unchanged, to the redirect URL from the Composio dashboard. Add your page's URL to the Google client, and ask Composio how to set your own redirect URL on its side. Test a connection again before you submit.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
@@ -335,7 +338,7 @@
    },
    {
     "see": "It is close to 1 February 2027 and your agent reaches Gmail through Composio.",
-    "do": "Google says external AI agents must use Google Workspace MCP servers or gwscli from that date. How that applies to calls made through Composio could not be established. Get an answer from Composio and Google before you rely on the current setup.",
+    "do": "Google says external AI agents must use Google Workspace MCP servers or gwscli from that date. How that applies to calls made through Composio could not be established. Ask Composio first. Once you have submitted, ask Google too by replying to its review email.",
     "contact": "Composio support, and Google's verification team by reply",
     "evidence": [
      "gmail-28"
@@ -343,12 +346,13 @@
    }
   ],
   "message": {
-   "send_to": "Google's OAuth verification team: reply to the last email they sent about your project (we found no direct address)",
+   "send_to": "Google's OAuth verification team: after you submit, reply to the first email they send about your project, before you pay an assessor (we found no direct address)",
    "subject": "Question about AI agent access and the security assessment for project [PROJECT ID]",
    "body": "Hello,\n\nI am the developer of [APP NAME], Google Cloud project [PROJECT ID]. It is an AI agent that [ONE SENTENCE: WHAT IT DOES WITH A USER'S GMAIL]. We are requesting [GMAIL PERMISSION, FOR EXAMPLE gmail.readonly]. Users connect with our own OAuth client, and the Gmail API calls are made through a third-party platform, Composio.\n\nCould you please help with three questions?\n\n1. Your developer guide says that from 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. Does this apply to our setup? If so, what do we need to change?\n2. Do we need a security assessment? If so, does your 6-week estimate for restricted scopes include it?\n3. If we need one, when should we expect the instructions, and is there anything we should send you first?\n\nWe would like to get this right before we pay for an assessment. Thank you for your help.\n\nKind regards,\n[YOUR NAME]\n[COMPANY]\n[CONTACT EMAIL]"
   },
-  "next_action": "Write down every Gmail action your agent needs and decide whether it can launch with gmail.send only. That one choice removes the security assessment and the longest review.",
+  "next_action": "List every Gmail action your agent needs. If it only sends mail, plan for the short review. If it must read mail, connect through Composio's managed app first and ask Composio how the 1 February 2027 rule affects it.",
   "unknowns": [
+   "The managed Composio app's permissions, user limits and review status with Google. We did not check them.",
    "How the 1 February 2027 rule for external AI agents applies to calls made through Composio.",
    "Whether Google's 6-week estimate for reading mail includes the security assessment.",
    "What the security assessment costs or how long it takes, according to Google. Only vendor prices and community reports were found.",

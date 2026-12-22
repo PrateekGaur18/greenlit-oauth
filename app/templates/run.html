@@ -10,4 +10,4 @@
 {% elif r.status == 'not_found' %}<h1>We couldn't find “{{ r.query }}”</h1><p>{{ result.reason }}</p>{% include "_search.html" %}
 {% else %}<h1>This guide didn't get finished</h1><p>{{ result.message }}</p>{% include "_search.html" %}{% endif %}
 <ol id="log" class="log"></ol></section>{% endblock %}
-{% block js %}<script src="/static/run.js"></script>{% endblock %}
+{% block js %}<script src="/static/run.js?v={{ V }}"></script>{% endblock %}

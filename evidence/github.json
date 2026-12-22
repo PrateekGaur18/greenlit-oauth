@@ -226,6 +226,15 @@
       "url": "https://docs.github.com/en/support/contacting-github-support/creating-a-support-ticket",
       "quote": "If your account uses GitHub Free, you can speak to GitHub users",
       "note": "Paid plans can contact GitHub Support directly."
+    },
+    {
+      "id": "github-26",
+      "topic": "limits",
+      "claim": "Composio stores and refreshes connected-account credentials, whether you use its managed app or your own.",
+      "label": "official",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "quote": "Both options use Composio to store and refresh connected-account credentials",
+      "note": "Composio's own statement. We did not test it with GitHub's expiring tokens."
     }
   ],
   "composio_guide": {

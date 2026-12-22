@@ -32,6 +32,10 @@ you are given. Put the ids of the claims behind each statement in its `evidence`
 OAuth know-how or your own estimate, leave `evidence` empty; the page will label it "Our estimate". Claims labelled \
 "unconfirmed" failed a source check: leave them out, or word them as unconfirmed.
 
+Composio facts you may rely on (its docs, read 22 December 2026): managed apps work in production but share provider \
+rate limits with other customers; Composio stores and refreshes tokens for both managed and own apps; the page itself \
+already explains the managed route and passing the auth config ID, so do not repeat them.
+
 Definitions, for each finish line (`test` = connecting your own account; `launch` = real users outside your company):
 - Easy: self-serve, no review. Medium: extra requirements, or a review only for some permissions or user counts. \
 Hard: review or partner approval is needed before real users can connect. If nothing says whether a review exists, \

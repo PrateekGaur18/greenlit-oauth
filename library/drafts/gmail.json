@@ -1,5 +1,5 @@
 {
- "headline": "Testing on your own Gmail is quick. Launching an agent that reads mail is hard: Google review, about six weeks, plus a yearly security assessment.",
+ "headline": "Testing on your own Gmail is quick. Launching an agent that reads mail is hard: about six weeks or more of Google review, plus a yearly security assessment.",
  "biggest_blocker": "Reading mail uses a restricted permission. Before launch, Google must verify the app. If mail data can be accessed from or through a third-party server, the app must also pass an independent security assessment, repeated at least every 12 months. Google makes exceptions, for example for personal, testing or internal use. An agent that only sends mail avoids the assessment.",
  "biggest_blocker_evidence": [
   "gmail-10",
@@ -34,8 +34,8 @@
   "hands_on_max_minutes": 2400,
   "hands_on_basis": "Our estimate, 12 to 40 hours for an agent that reads mail: homepage and privacy policy, domain checks, callback on your domain, demo video, written justification, then assessor questions and fixes. Sending only: roughly 4 to 10 hours.",
   "wait_min_days": 42,
-  "wait_max_days": 42,
-  "wait_text": "About 6 weeks to read mail",
+  "wait_max_days": null,
+  "wait_text": "About 6 weeks or longer to read mail",
   "wait_source": "official",
   "evidence": [
    "gmail-06",
@@ -44,9 +44,10 @@
    "gmail-13",
    "gmail-14",
    "gmail-17",
-   "gmail-41"
+   "gmail-41",
+   "gmail-15"
   ],
-  "wait_note": "Google's estimate, not a guarantee. Another Google page warns it might take several months. Google doesn't say if it includes the security assessment. For sending only, the estimate is 10 business days."
+  "wait_note": "Six weeks is Google's estimate, not a limit. Another Google page warns of several months. Google doesn't say whether it covers the security assessment, which Nango says takes longer. For sending only, the estimate is 10 business days."
  },
  "prerequisites": [
   {
@@ -154,7 +155,7 @@
   },
   {
    "title": "Create the OAuth client",
-   "detail": "In Google Auth platform, create an OAuth client of type Web application. In the Composio dashboard, start a Gmail setup that uses your own credentials and copy the redirect URL shown there. Paste it exactly into the client's authorized redirect URIs. Use the dashboard's URL, not one from an article, because the published ones differ. The form has a box, 'Use this client for an AI-powered agent'. Google says to use a client with this setting for agents and a separate one for ordinary features, and its Workspace MCP servers reject clients without it. We have not tested a ticked client with Composio, so if the connection in step 6 fails, ask Composio about this setting. Google shows the secret when you create the client, so save it somewhere safe straight away. We found no documented command-line way to do this step.",
+   "detail": "In Google Auth platform, create an OAuth client of type Web application. In the Composio dashboard, start a Gmail setup that uses your own credentials and copy the redirect URL shown there. Paste it exactly into the client's authorized redirect URIs. Use the dashboard's URL, not one from an article, because Composio's own pages show more than one. The form has a box, 'Use this client for an AI-powered agent'. Google says to use a client with this setting for agents and a separate one for ordinary features, and its Workspace MCP servers reject clients without it. We have not tested a ticked client with Composio, so if the connection in step 6 fails, ask Composio about this setting. Google shows the secret when you create the client, so save it somewhere safe straight away. We found no documented command-line way to do this step.",
    "stage": "test",
    "who": "prepare",
    "link": null,
@@ -167,48 +168,54 @@
   },
   {
    "title": "Connect your own Gmail through Composio",
-   "detail": "Paste the client ID and secret into the Composio Gmail setup. Check that its permission list matches step 1 and remove any extras. Connect your test Gmail account and run one real action, one your permissions allow: read a message if you chose reading, or send yourself an email if you chose sending. Expect to reconnect every seven days while the app is in Testing.",
+   "detail": "Paste the client ID and secret into the Composio Gmail setup. Then fix its permission list before you go on: Composio starts with full mailbox access and contacts, which would push a send-only app into Google's long review. Keep only what you picked in step 1. Create the auth config, copy its ID and use it to connect. Connect your test Gmail account and run one real action, one your permissions allow: read a message if you chose reading, or send yourself an email if you chose sending. Expect to reconnect every seven days while the app is in Testing.",
    "stage": "test",
    "who": "you",
    "link": null,
    "evidence": [
-    "gmail-05"
+    "gmail-05",
+    "gmail-42"
    ]
   },
   {
    "title": "Check the 1 February 2027 rule before you spend money",
-   "detail": "Google says that from 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli (its command-line tool). We could not establish how this applies to calls made through Composio. Read Google's page, then ask Composio which route its Gmail tools will use after that date. A six-week review started on 22 December 2026 would end around the day the rule begins, so settle this before you pay an assessor. If the answer is Google's MCP servers, your client needs the AI-powered agent setting from step 5.",
+   "detail": "Google says that from 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli (its command-line tool). We could not establish how this applies to calls made through Composio. Google also plans to charge for heavy use from 1 April 2027. Read Google's page, then ask Composio which route its Gmail tools will use after that date. A six-week review started on 22 December 2026 would end around the day the rule begins, so settle this before you pay an assessor. If the answer is Google's MCP servers, your client needs the AI-powered agent setting from step 5.",
    "stage": "launch",
    "who": "you",
    "link": "https://developers.google.com/workspace/guides/quota-usage-tiers",
    "evidence": [
     "gmail-14",
     "gmail-28",
-    "gmail-32"
+    "gmail-32",
+    "gmail-47"
    ]
   },
   {
-   "title": "Publish your homepage and privacy policy",
-   "detail": "Put a homepage on your own domain that says what the app does and links to the privacy policy. In the policy, say what Gmail data you read, why, where it is stored and that you do not use it to train general AI models. Then prove you own the domain in Google Search Console. An agent can draft the pages; you approve them and verify the domain.",
+   "title": "Set up a production project, homepage and privacy policy",
+   "detail": "Google wants production in its own Cloud project, so repeat steps 2, 3 and 5 in a new one. Put a homepage on your own domain that says what the app does and links to your terms of service and privacy policy. In the policy, say what Gmail data you read, why, where it is stored and that you do not use it to train general AI models. Add the sentence saying you follow Google's Limited Use rules. Then prove you own the domain in Google Search Console. An agent can draft the pages; you approve them and verify the domain.",
    "stage": "launch",
    "who": "prepare",
    "link": "https://support.google.com/cloud/answer/13464321",
    "evidence": [
     "gmail-21",
     "gmail-25",
-    "gmail-27"
+    "gmail-27",
+    "gmail-43",
+    "gmail-44",
+    "gmail-46"
    ]
   },
   {
    "title": "Move the redirect URL to your own domain",
-   "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect address, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Our suggestion, not from Google's docs: host a small page on your domain that forwards the full request, unchanged, to the redirect URL from the Composio dashboard. Ask Composio how to set your own redirect URL on its side. Then put your page's URL in the Google client, test a connection, and only after that works, remove the Composio URL and take composio.dev off the domain list. We have not tried this route.",
+   "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect address, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Composio documents a way round this: host a small page on your domain that forwards Google's reply, unchanged, to Composio's callback. Never log that request, because it carries the sign-in code. Put your page's URL in the Google client and in the redirect field of your Composio auth config, then test a connection. Only after that works, remove the Composio URL and take composio.dev off the domain list. We have not tried this route.",
    "stage": "launch",
    "who": "prepare",
-   "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "link": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
    "evidence": [
     "gmail-25",
     "gmail-26",
-    "gmail-37"
+    "gmail-37",
+    "gmail-45"
    ]
   },
   {
@@ -237,8 +244,8 @@
    ]
   },
   {
-   "title": "Pass the security assessment (reading mail only)",
-   "detail": "This is separate from Google's review. An independent assessor that Google has authorized checks your app, and you agree the price with them directly. It applies when your app can access restricted data from or through a third-party server, which is likely with Composio in the path (our reading). Nango, an integration vendor, says this usually takes longer than Google's own review. Put a reminder in your calendar: the app must be verified and assessed again at least every 12 months. Skip this step if your only Gmail permission is gmail.send.",
+   "title": "Pass the security assessment (any restricted permission)",
+   "detail": "This is separate from Google's review. An independent assessor that Google has authorized checks your app, and you agree the price with them directly. It applies when your app can access restricted data from or through a third-party server, which is likely with Composio in the path (our reading). Nango, an integration vendor, says this usually takes longer than Google's own review. Put a reminder in your calendar: the app must be verified and assessed again at least every 12 months. Skip this step only if you ask for no restricted permission, for example gmail.send alone.",
    "stage": "launch",
    "who": "you",
    "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
@@ -293,6 +300,18 @@
     "gmail-17",
     "gmail-18",
     "gmail-20"
+   ]
+  },
+  {
+   "text": "A homepage that links to your terms of service and privacy policy.",
+   "evidence": [
+    "gmail-43"
+   ]
+  },
+  {
+   "text": "A public statement that you follow Google's Limited Use rules.",
+   "evidence": [
+    "gmail-44"
    ]
   }
  ],
@@ -352,7 +371,7 @@
   },
   {
    "see": "A user at a company cannot connect, although personal Gmail accounts work.",
-   "do": "Their Google Workspace admin may restrict Gmail to apps marked as trusted. This can affect both sending and reading. Send the admin your app name and client ID and ask them to mark it as Trusted.",
+   "do": "Their Google Workspace admin may restrict Gmail to apps marked as trusted. This can affect both sending and reading. Send the admin your app name and client ID and ask them to mark it as Trusted, or to allow it for specific Google data.",
    "contact": "The customer's Google Workspace admin",
    "evidence": [
     "gmail-29"
@@ -360,7 +379,7 @@
   },
   {
    "see": "Weeks pass and no email arrives about the security assessment.",
-   "do": "Check spam, then reply to the last email from Google's verification team and ask for the status. One developer reported waiting over two months for this email. We found no direct contact address.",
+   "do": "Check spam, then reply to the last email from Google's verification team and ask for the status. That is our suggestion: Google describes replying only for permission questions. One developer reported waiting over two months for this email.",
    "contact": "Reply to the verification team's last email",
    "evidence": [
     "gmail-16",

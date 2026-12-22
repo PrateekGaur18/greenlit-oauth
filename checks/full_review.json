@@ -1,0 +1,734 @@
+[
+ {
+  "id": "github-01",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-02",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-03",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-04",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-05",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-06",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-07",
+  "result": "reword",
+  "before": "With wildcard matching off, the redirect_uri must exactly match a registered callback URL.",
+  "now": "With wildcard matching off, the redirect_uri must exactly match a registered callback URL, except that the port may differ for loopback addresses such as 127.0.0.1.",
+  "why": "Omits the loopback exception on the same page: the port may differ even with wildcard matching off.",
+  "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+ },
+ {
+  "id": "github-08",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-09",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-10",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-11",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "github-12",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-13",
+  "result": "reword",
+  "before": "When an organization with OAuth app access restrictions enabled has not approved the app, the app can only access that organization's public resources.",
+  "now": "Without the organisation's approval, the app can only reach that organisation's public resources.",
+  "why": "The restrictions page adds that unapproved apps also get no privileged create, update or delete actions on public organisation resources.",
+  "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+ },
+ {
+  "id": "github-14",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-15",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-16",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-17",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-18",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-19",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-20",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-21",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-22",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "github-23",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-24",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-25",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-26",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-27",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "github-28",
+  "result": "confirmed"
+ },
+ {
+  "id": "github-29",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "github-30",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "github-31",
+  "result": "reword",
+  "before": "A redirect address that isn't registered shows 'Be careful! The redirect_uri is not associated with this application.'",
+  "now": "On 22 December 2026 an unregistered redirect address showed 'Be careful! The redirect_uri is not associated with this application.' GitHub's docs describe a different result: a return to the registered callback with error=redirect_uri_mismatch.",
+  "why": "We saw this message, but GitHub's docs describe a different result. The guide now gives both.",
+  "url": null
+ },
+ {
+  "id": "github-32",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "gmail-01",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-02",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-03",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-04",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-05",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-06",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-07",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-08",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-09",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-10",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-11",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-12",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-13",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-14",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-15",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-16",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-17",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-18",
+  "result": "reword",
+  "before": "Google charges no fee and publishes no price; you negotiate cost with an authorized independent assessor.",
+  "now": "Google charges no fee for the security assessment itself and publishes no price for it. You agree the cost with an authorized independent assessor.",
+  "why": "Sentence omits that 'no fee' concerns only the security assessment.",
+  "url": "https://support.google.com/cloud/answer/13463817"
+ },
+ {
+  "id": "gmail-19",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-20",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-21",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-22",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-23",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-24",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-25",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-26",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-27",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-28",
+  "result": "reword",
+  "before": "From 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli.",
+  "now": "Google says that from 1 February 2027 external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. Internal use cases are exempt.",
+  "why": "Same page also says direct REST calls from such tools are limited to Standard Tier quotas; internal use cases are exempt.",
+  "url": "https://developers.google.com/workspace/guides/quota-usage-tiers"
+ },
+ {
+  "id": "gmail-29",
+  "result": "reword",
+  "before": "Workspace admins can restrict Gmail so that only apps they configured as trusted get restricted or high-risk scope access.",
+  "now": "Workspace admins can restrict Gmail so that only apps they have set to Trusted, or allowed for specific Google data, get restricted or high-risk access.",
+  "why": "Restricted access also admits apps set to 'Specific Google data', not only Trusted ones.",
+  "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data"
+ },
+ {
+  "id": "gmail-30",
+  "result": "reword",
+  "before": "For unapproved-scope problems, Google says to reply to the verification team's last email.",
+  "now": "For help finding which unapproved permissions your app requests, Google says to reply to the verification team's last email.",
+  "why": "Page offers this for help identifying which unapproved scopes the app requests, not for problems generally.",
+  "url": "https://support.google.com/cloud/answer/13463817"
+ },
+ {
+  "id": "gmail-31",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-32",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-33",
+  "result": "confirmed"
+ },
+ {
+  "id": "gmail-34",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "gmail-35",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "gmail-36",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "gmail-37",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "gmail-38",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "gmail-39",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "gmail-40",
+  "result": "cant_confirm"
+ },
+ {
+  "id": "gmail-41",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-01",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-02",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-03",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-04",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-05",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-06",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-07",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-08",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-09",
+  "result": "reword",
+  "before": "Advertising and Community Management APIs require approval, and every app starts on the Development tier.",
+  "now": "The Advertising and Community Management APIs require approval. Access to each starts on the Development tier, and the Standard tier needs a separate application.",
+  "why": "'Every app' is too broad. The sentence covers only Advertising and Community Management API access; sign-in and Share apps have no tiers.",
+  "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access"
+ },
+ {
+  "id": "linkedin-10",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-11",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-12",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-13",
+  "result": "reword",
+  "before": "Community Management API must be the only product on its app, so it needs a separate app.",
+  "now": "Community Management API must be the only product on an app when you request its Development tier, so you need a separate app for that request.",
+  "why": "Only true when requesting Development tier. Same page: afterwards Standard can be requested on the existing app; the new app can be discarded.",
+  "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide"
+ },
+ {
+  "id": "linkedin-14",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-15",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-16",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-17",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-18",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-19",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-20",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-21",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-22",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-23",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-24",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-25",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-26",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-27",
+  "result": "confirmed"
+ },
+ {
+  "id": "linkedin-28",
+  "result": "reword",
+  "before": "Marketing API member activity data may be stored 48 hours; most profile data 24 hours.",
+  "now": "For LinkedIn's Marketing APIs, member activity may be stored for 48 hours and most other members' profile data for 24 hours.",
+  "why": "Omits exceptions: the authenticated member's own profile has no storage limit; 24 hours covers other members (https://learn.microsoft.com/en-us/linkedin/marketing/data-storage-requirements).",
+  "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases"
+ },
+ {
+  "id": "quickbooks-01",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-02",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-03",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-04",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-05",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-06",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-07",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-08",
+  "result": "reword",
+  "before": "Intuit publishes no wait time for the manual review that follows a rejected assessment, during which the app cannot add new connections.",
+  "now": "Intuit publishes no wait time for the manual review that follows a rejected assessment. The app cannot add new connections until you send what Intuit asks for and it finishes the review.",
+  "why": "No published wait is right, but the block lasts until Intuit receives your requested information and reviews it; some non-approvals are simply resubmitted.",
+  "url": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ"
+ },
+ {
+  "id": "quickbooks-09",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-10",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-11",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-12",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-13",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-14",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-15",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-16",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-17",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-18",
+  "result": "reword",
+  "before": "Apps listed on the store, and any app with over 500 connections, are reviewed by Intuit annually.",
+  "now": "Intuit reviews the security of store-listed apps, and of any app with over 500 connections, every year. Another Intuit page says every app on the platform has a yearly security review.",
+  "why": "Misleads: platform requirements page says all apps undergo an annual security review, not only listed apps or those over 500 connections.",
+  "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/security-requirements"
+ },
+ {
+  "id": "quickbooks-19",
+  "result": "reword",
+  "before": "An app already listed while on the free Builder tier stays temporarily but is subject to removal unless the developer subscribes to Silver; the same FAQ also says listing is available to Gold and Platinum partners.",
+  "now": "An app already listed while on the free Builder tier stays temporarily, but must move to Silver to avoid being removed.",
+  "why": "Presents an open conflict; Intuit's Program Guide says Marketplace listing is Allowed for Silver, Gold and Platinum, and N/A for Builder.",
+  "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq"
+ },
+ {
+  "id": "quickbooks-20",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-21",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-22",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-23",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-24",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-25",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-26",
+  "result": "confirmed"
+ },
+ {
+  "id": "quickbooks-27",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-01",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-02",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-03",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-04",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-05",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-06",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-07",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-08",
+  "result": "reword",
+  "before": "OAuth redirect URLs must use HTTPS.",
+  "now": "Slack says OAuth redirect URLs must use HTTPS. Its PKCE page also accepts http://localhost while you develop.",
+  "why": "The installing page says HTTPS, but the PKCE page accepts http://localhost redirects, and a cited community test installed through one.",
+  "url": "https://docs.slack.dev/authentication/installing-with-oauth"
+ },
+ {
+  "id": "slack-09",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-10",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-11",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-12",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-13",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-14",
+  "result": "reword",
+  "before": "Unlisted apps get at most 15 messages per conversations.replies request.",
+  "now": "For apps created after 29 May 2025, and new installs of older apps, unlisted apps get at most 15 messages per conversations.replies request.",
+  "why": "Omits the date condition; installs made before 29 May 2025 keep the higher limits.",
+  "url": "https://docs.slack.dev/reference/methods/conversations.replies#non-marketplace-rate-limits"
+ },
+ {
+  "id": "slack-15",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-16",
+  "result": "reword",
+  "before": "The same app is internal, with normal limits, in its own workspace but unlisted in every other workspace.",
+  "now": "The same unlisted app is internal, with normal limits, in its own workspace or Enterprise organisation, but unlisted everywhere else.",
+  "why": "Internal is defined by workspace or Enterprise org, and Marketplace apps are not unlisted elsewhere.",
+  "url": "https://docs.slack.dev/app-management/distribution#app-types"
+ },
+ {
+  "id": "slack-17",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-18",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-19",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-20",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-21",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-22",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-23",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-24",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-25",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-26",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-27",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-28",
+  "result": "reword",
+  "before": "Using Slack data to train LLMs is prohibited for distributed apps.",
+  "now": "Slack lists apps that use its data to train large language models as unsuitable for the Marketplace.",
+  "why": "Cited section lists apps unsuitable for the Marketplace; the ban on all third-party distribution is in the API Terms.",
+  "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements#suitable"
+ },
+ {
+  "id": "slack-29",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-30",
+  "result": "reword",
+  "before": "Requests for history, search or file scopes trigger an enhanced Marketplace review.",
+  "now": "Requests for message history, search, files:read, canvases:read, admin permissions or some user write permissions trigger an enhanced Marketplace review.",
+  "why": "Only files:read is listed, not all file scopes.",
+  "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements#ai-components"
+ },
+ {
+  "id": "slack-31",
+  "result": "reword",
+  "before": "Workspace owners can require app approval, so members must request the app instead of installing it.",
+  "now": "Workspace owners can require app approval. Members then can't install an unapproved app, and can request it only if the owner allows requests.",
+  "why": "Requesting is a separate owner setting, and restricted apps can be neither installed nor requested.",
+  "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace"
+ },
+ {
+  "id": "slack-32",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-33",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-34",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-35",
+  "result": "confirmed"
+ },
+ {
+  "id": "slack-36",
+  "result": "confirmed"
+ }
+]

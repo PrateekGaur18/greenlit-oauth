@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}Greenlit: get your OAuth app approved{% endblock %}
 {% block main %}<section class="hero"><h1>How long until your users can connect&nbsp;it?</h1>
 <p>Look up an app to see how to set up your own OAuth app, how much work it takes, how long approval takes, and what could block you.</p>
-{% include "_search.html" %}<p class="hint">Not in the library? An agent reads the provider's docs and writes the guide while you watch. It usually takes one to two minutes.</p></section>
+{% include "_search.html" %}<p class="hint">Not in the library? An agent reads the provider's docs and writes the guide while you watch. It usually takes about two minutes.</p></section>
 <section id="library"><h2>Library</h2><div class="list">
 {% for g in guides %}<a class="row" href="/g/{{ g.slug }}"><span class="name">{{ g.app }}<small>{{ g.challenge }}</small></span>
 <span class="cell"><small>To launch</small><span class="diff {{ g.guide.launch.difficulty|lower }}">{{ g.guide.launch.difficulty }}</span></span>

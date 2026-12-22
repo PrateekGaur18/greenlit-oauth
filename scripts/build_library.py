@@ -20,7 +20,7 @@ APPS = {  # slug: (name, website, setup challenge, other names people type)
     "github": ("GitHub", "https://github.com", "Self-serve setup", []),
     "slack": ("Slack", "https://slack.com", "Marketplace and distribution rules", []),
     "quickbooks": ("QuickBooks", "https://quickbooks.intuit.com", "Production access gate", ["quickbooksonline", "intuit"]),
-    "gmail": ("Gmail", "https://mail.google.com", "Review for sensitive permissions", ["googlemail"]),
+    "gmail": ("Gmail", "https://mail.google.com", "Review for sensitive permissions", ["googlemail", "gmailcom", "googlemailcom"]),
     "linkedin": ("LinkedIn", "https://linkedin.com", "Partner and product approval", []),
 }
 

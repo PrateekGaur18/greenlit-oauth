@@ -1,10 +1,14 @@
 """Second look, with a real browser, at pages that come back empty to a plain fetch. Library only."""
 import hashlib
+import io
 import subprocess
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+import httpx
+from pypdf import PdfReader
 
 from app.check import assert_public_url, quote_status
 
@@ -32,7 +36,15 @@ def render(url, budget=8000):
             return url, ""
 
 
+def pdf(url):
+    assert_public_url(url)
+    return " ".join(p.extract_text() for p in PdfReader(io.BytesIO(httpx.get(url, timeout=30).content)).pages)
+
+
 def recheck(claims):
+    for c in claims:
+        if c["check"] == "unreadable" and c["url"].lower().endswith(".pdf"):
+            c["check"] = "found_in_reader" if quote_status(pdf(c["url"]), c["quote"]) == "found" else "not_found"
     todo = [c for c in claims if c["check"] == "unreadable"]
     with ThreadPoolExecutor(3) as ex:
         pages = dict(ex.map(render, {c["url"] for c in todo}))

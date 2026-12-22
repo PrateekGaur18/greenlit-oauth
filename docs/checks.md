@@ -1,14 +1,33 @@
 # What we checked
 
-Guides like these go wrong quietly, so we checked them in three ways. This page shows what held up, what we had to fix and what we still don't know.
+Guides like these go wrong quietly, so we checked them in four ways. This page shows what held up, what we had to fix and what we still don't know.
 
 | Check | How | Result |
 |---|---|---|
-| Every quote | Our code reopened each cited page and searched for the exact words | 145 of 145 quotes found, 24 of them only after opening the page in a real browser |
+| Every quote | Our code reopened each cited page and searched for the exact words | 168 of 168 quotes found, 26 of them only after opening the page in a real browser |
 | 35 key claims | A separate AI reviewer saw only the claim and its link, not our guide | 26 confirmed, 9 corrected, 0 wrong |
+| All 164 claims, and every step | Before finishing, five more AI reviewers each took one guide and reopened its sources | 132 confirmed, 19 reworded, 0 wrong. 13 can't be checked from outside: most are our own setup attempts. The steps had real errors, listed below |
 | Real setup attempts | We follow the guide ourselves | GitHub and Gmail: we created a real OAuth app for each and went as far as the sign-in screen. Most of what we checked held. We corrected several steps and found a Google setting for AI agents that we had missed |
 
 **The main lesson: a matching quote is not enough.** All 35 reviewed claims have a quote that is on the cited page. The reviewer still found 9 that said too much, usually because we had dropped an exception. So a found quote shows where a claim came from, and it takes a second reader to show that the claim is right.
+
+## The full review: the claims held up better than the steps
+
+We had checked claims closely and steps too little. No claim turned out to be false, but the reviewers found steps that were wrong or missing. We reopened the source for each one, then fixed it:
+
+| Guide | What was wrong or missing | What changed |
+|---|---|---|
+| All five | Passing the auth config ID sat in a note after the steps. All five first-time readers got stuck there, and a test could pass on Composio's app instead of yours | A box at the start of the steps, with the exact code |
+| QuickBooks | The sandbox address ended in /v3, and we said to enter it in the wrong place | Composio's address, entered when you connect |
+| QuickBooks | Nothing on the insurance Intuit's terms require, or its ban on using customer data for evaluation and analytics | Both are in the steps |
+| Slack | "Choose bot or user" didn't say that each needs a different Composio toolkit | The first step says which is which |
+| Slack | "2 to 12 weeks". Slack gives no minimum, and its figures are estimates | "Up to 2 weeks, then up to 10 weeks" |
+| Gmail | Composio's default setup asks for full mailbox access, which means Google's long review | The step says to remove it first |
+| Gmail | No separate production project, terms of service link or Limited Use statement | All three are in the steps |
+| LinkedIn | Step 1 used a form that asks for a client ID, before the step that creates the app | Moved to after you have the ID |
+| GitHub | The restricted-organisation test needs a second account and the "repo" scope | Both are in the step |
+
+These fixes added 23 new sourced claims. The live agent changed too: one refused search could end a whole run, and a web page could plant a link in a guide. Both are fixed and tested.
 
 ## Our real setup attempt: GitHub
 
@@ -112,6 +131,30 @@ The same day, an agent followed our Gmail guide in a real, personal Google accou
 | Listing needs a paid partner tier: a listed Builder (free) app is subject to removal unless the developer subscribes to Silver. | [developer.intuit.com](https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq) | **Corrected** | The removal warning is for apps already listed at Builder tier, and the same page says listing is available to Gold and Platinum partners, so it does not show that Silver is enough for a new listing. | An app already listed while on the free Builder tier stays temporarily but is subject to removal unless the developer subscribes to Silver; the same FAQ also says listing is available to Gold and Platinum partners. |
 | Intuit's terms forbid using, or letting third parties use, Intuit content or user data to train or fine-tune AI models. | [developer.intuit.com](https://developer.intuit.com/app/developer/qbo/docs/legal-agreements/intuit-terms-of-service-for-intuit-developer-services) | **Confirmed** | The developer terms (updated 12 November 2026, enforceable for existing developers from 12 December 2026) forbid this, including derived or aggregated data. | Nothing |
 
+### Reworded in the full review
+
+| Before | Why | Now |
+|---|---|---|
+| With wildcard matching off, the redirect_uri must exactly match a registered callback URL. | Omits the loopback exception on the same page: the port may differ even with wildcard matching off. | With wildcard matching off, the redirect_uri must exactly match a registered callback URL, except that the port may differ for loopback addresses such as 127.0.0.1. |
+| When an organization with OAuth app access restrictions enabled has not approved the app, the app can only access that organization's public resources. | The restrictions page adds that unapproved apps also get no privileged create, update or delete actions on public organisation resources. | Without the organisation's approval, the app can only reach that organisation's public resources. |
+| A redirect address that isn't registered shows 'Be careful! The redirect_uri is not associated with this application.' | We saw this message, but GitHub's docs describe a different result. The guide now gives both. | On 22 December 2026 an unregistered redirect address showed 'Be careful! The redirect_uri is not associated with this application.' GitHub's docs describe a different result: a return to the registered callback with error=redirect_uri_mismatch. |
+| Google charges no fee and publishes no price; you negotiate cost with an authorized independent assessor. | Sentence omits that 'no fee' concerns only the security assessment. | Google charges no fee for the security assessment itself and publishes no price for it. You agree the cost with an authorized independent assessor. |
+| From 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. | Same page also says direct REST calls from such tools are limited to Standard Tier quotas; internal use cases are exempt. | Google says that from 1 February 2027 external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. Internal use cases are exempt. |
+| Workspace admins can restrict Gmail so that only apps they configured as trusted get restricted or high-risk scope access. | Restricted access also admits apps set to 'Specific Google data', not only Trusted ones. | Workspace admins can restrict Gmail so that only apps they have set to Trusted, or allowed for specific Google data, get restricted or high-risk access. |
+| For unapproved-scope problems, Google says to reply to the verification team's last email. | Page offers this for help identifying which unapproved scopes the app requests, not for problems generally. | For help finding which unapproved permissions your app requests, Google says to reply to the verification team's last email. |
+| Advertising and Community Management APIs require approval, and every app starts on the Development tier. | 'Every app' is too broad. The sentence covers only Advertising and Community Management API access; sign-in and Share apps have no tiers. | The Advertising and Community Management APIs require approval. Access to each starts on the Development tier, and the Standard tier needs a separate application. |
+| Community Management API must be the only product on its app, so it needs a separate app. | Only true when requesting Development tier. Same page: afterwards Standard can be requested on the existing app; the new app can be discarded. | Community Management API must be the only product on an app when you request its Development tier, so you need a separate app for that request. |
+| Marketing API member activity data may be stored 48 hours; most profile data 24 hours. | Omits exceptions: the authenticated member's own profile has no storage limit; 24 hours covers other members (https://learn.microsoft.com/en-us/linkedin/marketing/data-storage-requirements). | For LinkedIn's Marketing APIs, member activity may be stored for 48 hours and most other members' profile data for 24 hours. |
+| Intuit publishes no wait time for the manual review that follows a rejected assessment, during which the app cannot add new connections. | No published wait is right, but the block lasts until Intuit receives your requested information and reviews it; some non-approvals are simply resubmitted. | Intuit publishes no wait time for the manual review that follows a rejected assessment. The app cannot add new connections until you send what Intuit asks for and it finishes the review. |
+| Apps listed on the store, and any app with over 500 connections, are reviewed by Intuit annually. | Misleads: platform requirements page says all apps undergo an annual security review, not only listed apps or those over 500 connections. | Intuit reviews the security of store-listed apps, and of any app with over 500 connections, every year. Another Intuit page says every app on the platform has a yearly security review. |
+| An app already listed while on the free Builder tier stays temporarily but is subject to removal unless the developer subscribes to Silver; the same FAQ also says listing is available to Gold and Platinum partners. | Presents an open conflict; Intuit's Program Guide says Marketplace listing is Allowed for Silver, Gold and Platinum, and N/A for Builder. | An app already listed while on the free Builder tier stays temporarily, but must move to Silver to avoid being removed. |
+| OAuth redirect URLs must use HTTPS. | The installing page says HTTPS, but the PKCE page accepts http://localhost redirects, and a cited community test installed through one. | Slack says OAuth redirect URLs must use HTTPS. Its PKCE page also accepts http://localhost while you develop. |
+| Unlisted apps get at most 15 messages per conversations.replies request. | Omits the date condition; installs made before 29 May 2025 keep the higher limits. | For apps created after 29 May 2025, and new installs of older apps, unlisted apps get at most 15 messages per conversations.replies request. |
+| The same app is internal, with normal limits, in its own workspace but unlisted in every other workspace. | Internal is defined by workspace or Enterprise org, and Marketplace apps are not unlisted elsewhere. | The same unlisted app is internal, with normal limits, in its own workspace or Enterprise organisation, but unlisted everywhere else. |
+| Using Slack data to train LLMs is prohibited for distributed apps. | Cited section lists apps unsuitable for the Marketplace; the ban on all third-party distribution is in the API Terms. | Slack lists apps that use its data to train large language models as unsuitable for the Marketplace. |
+| Requests for history, search or file scopes trigger an enhanced Marketplace review. | Only files:read is listed, not all file scopes. | Requests for message history, search, files:read, canvases:read, admin permissions or some user write permissions trigger an enhanced Marketplace review. |
+| Workspace owners can require app approval, so members must request the app instead of installing it. | Requesting is a separate owner setting, and restricted apps can be neither installed nor requested. | Workspace owners can require app approval. Members then can't install an unapproved app, and can request it only if the owner allows requests. |
+
 ## Live agent runs
 
 Real runs on apps outside the library, on free services. First progress showed in under a second each time.
@@ -149,7 +192,6 @@ Each guide lists these too. We left the gap instead of guessing.
 - Whether an OAuth app can be created through an API, a manifest or URL parameters. We found this documented only for GitHub Apps.
 - How GitHub creates the client secret and whether it is shown only once. We found no official page, so save it as soon as you see it.
 - Exactly when a refresh token lapses. One GitHub page says after six months without use; another says after six months.
-- Whether Composio accepts GitHub App credentials. We did not check this; ask Composio before you build.
 
 ### Gmail
 
@@ -191,7 +233,7 @@ Each guide lists these too. We left the gap instead of guessing.
 
 - How long manual review takes after a rejected assessment or follow-up questions. Intuit publishes no figure.
 - Common reasons for rejection. Intuit publishes requirements only.
-- Which paid tier allows a store listing. Intuit's FAQ says Silver avoids a delisting, but also says listing is for Gold and Platinum partners.
+- Whether Gold is needed for a store listing. Intuit's program guide allows it from Silver; one FAQ line mentions only Gold and Platinum.
 - Whether unlisted production apps have a cap on connections. We found none stated. One Intuit page says apps with over 500 connections are reviewed every year; another says all apps are.
 - Whether developers outside the US, UK, Australia and Canada can get production keys or a listing, and on what terms.
 - Whether a platform such as Composio may hold tokens for your own app without extra approval. Intuit's terms require processor agreements and disclosure, but we found no specific approval process.

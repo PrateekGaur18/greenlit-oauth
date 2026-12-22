@@ -92,24 +92,15 @@
   ],
   "steps": [
    {
-    "title": "Settle the automated posting question",
-    "detail": "Skip this if your agent will not post. Read section 3.1 of the API terms, which forbids using the APIs to automate posting. Then send the message in this guide through LinkedIn's developer contact form (sign-in required) and show the clause to your lawyer. Do not build unattended or scheduled posting while you wait.",
-    "stage": "test",
-    "who": "prepare",
-    "link": "https://www.linkedin.com/legal/l/api-terms-of-use",
-    "evidence": [
-     "linkedin-27",
-     "linkedin-23"
-    ]
-   },
-   {
-    "title": "Gather the Page, privacy policy and logo",
-    "detail": "Have three things ready: the exact name of your company's LinkedIn Page, a public privacy policy URL and a logo file. An agent can draft the policy; you must check and publish it. Say in it what LinkedIn data you read and how long you keep it.",
+    "title": "Gather the Page, policies and logo",
+    "detail": "Have four things ready: the exact name of your company's LinkedIn Page, a public privacy policy URL, a user agreement and a logo file. An agent can draft both documents; you must check and publish them. Say in the policy what LinkedIn data you read and how long you keep it. Keep as little as you can: the terms bar storing LinkedIn content unless they expressly allow it.",
     "stage": "test",
     "who": "prepare",
     "link": "https://www.linkedin.com/help/linkedin/answer/a1667239",
     "evidence": [
-     "linkedin-02"
+     "linkedin-02",
+     "linkedin-29",
+     "linkedin-30"
     ]
    },
    {
@@ -146,27 +137,40 @@
    },
    {
     "title": "Add the redirect URL and copy the keys",
-    "detail": "Copy the redirect URL shown in the Composio dashboard for LinkedIn, since the published ones differ. Paste it unchanged into the redirect URL setting of your LinkedIn app and save. Then copy the app's client ID and client secret. Keep the secret out of your code and chat.",
+    "detail": "Copy the redirect URL shown in the Composio dashboard for LinkedIn, since Composio's own pages show more than one. Paste it unchanged into the redirect URL setting of your LinkedIn app and save. Then copy the app's client ID and client secret. Keep the secret out of your code and chat.",
     "stage": "test",
     "who": "you",
     "link": null,
     "evidence": []
    },
    {
+    "title": "Settle the automated posting question",
+    "detail": "Skip this if your agent will not post. Read section 3.1 of the API terms, which forbids using the APIs to automate posting. The contact form asks for your client ID, which you now have. Send the message in this guide through LinkedIn's developer contact form (sign-in required). We found nothing that promises an answer to a terms question there, so ask the lawyer too. Do not build unattended or scheduled posting while you wait.",
+    "stage": "test",
+    "who": "prepare",
+    "link": "https://www.linkedin.com/legal/l/api-terms-of-use",
+    "evidence": [
+     "linkedin-27",
+     "linkedin-23",
+     "linkedin-32"
+    ]
+   },
+   {
     "title": "Put your app into Composio",
-    "detail": "In the Composio dashboard, set up LinkedIn with your own app instead of the managed one. Paste the client ID and secret. Request openid, profile and email, plus w_member_social only if you added Share on LinkedIn.",
+    "detail": "In the Composio dashboard, set up LinkedIn with your own app instead of the managed one. Paste the client ID and secret. Request openid, profile and email, and remove w_member_social if you did not add Share on LinkedIn: Composio includes it by default. Create the auth config and copy its ID.",
     "stage": "test",
     "who": "you",
     "link": "https://docs.composio.dev/toolkits/linkedin",
     "evidence": [
      "linkedin-01",
      "linkedin-05",
-     "linkedin-06"
+     "linkedin-06",
+     "linkedin-33"
     ]
    },
    {
     "title": "Connect your own account",
-    "detail": "Start a LinkedIn connection from Composio, sign in and approve the permissions. Check that your name and email come back. If posting is cleared, write one test post, approve it yourself, publish it, then delete it on LinkedIn.",
+    "detail": "Start a LinkedIn connection from Composio with your auth config ID, sign in and approve the permissions. Check that your name and email come back. If LinkedIn or your lawyer has cleared posting (step 6), write one test post, approve it yourself, publish it, then delete it on LinkedIn.",
     "stage": "test",
     "who": "you",
     "link": null,
@@ -185,15 +189,15 @@
    },
    {
     "title": "Add a post approval screen and test with an outsider",
-    "detail": "Show the member the full draft and publish only when they click. This lowers the risk, but we found nothing from LinkedIn saying it satisfies the terms, so wait for your answer from step 1. Then have one person outside your company connect and use it from start to finish.",
+    "detail": "Show the member the full draft and publish only when they click. This lowers the risk, but we found nothing from LinkedIn saying it satisfies the terms, so wait for your answer from step 6. Then have one person outside your company connect and use it from start to finish.",
     "stage": "launch",
-    "who": "agent",
+    "who": "prepare",
     "link": null,
     "evidence": []
    },
    {
     "title": "Only for company Pages: apply on a separate app",
-    "detail": "Create a second app and verify it with your Page. Add no other product, because Community Management must be the only product on its app. Request it from the Products tab and complete the access form with your legal name, registered address, website, privacy policy and business email. If approved, you start on the Development tier: 500 calls per app and 100 per member in 24 hours.",
+    "detail": "Create a second app and verify it with your Page. Add no other product, because Community Management must be the only product on its app. Request it from the Products tab and complete the access form within 21 days, with your legal name, registered address, website, privacy policy and business email. If approved, you start on the Development tier: 500 calls per app and 100 per member in 24 hours.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
@@ -201,7 +205,8 @@
      "linkedin-09",
      "linkedin-11",
      "linkedin-13",
-     "linkedin-14"
+     "linkedin-14",
+     "linkedin-31"
     ]
    },
    {
@@ -322,11 +327,12 @@
     ]
    },
    {
-    "see": "Your agent uses LinkedIn's Marketing APIs and saves member data in its memory.",
-    "do": "Delete it on time: most member profile data within 24 hours and member activity data within 48 hours. Do not use member data for sales, recruiting or advertising.",
+    "see": "Your agent saves LinkedIn data in its memory.",
+    "do": "Stop, unless the terms expressly allow it. The API Terms bar storing content for every app. For the Marketing APIs, delete most other members' profile data within 24 hours and activity within 48 hours, and never use member data for sales, recruiting or advertising.",
     "contact": null,
     "evidence": [
-     "linkedin-28"
+     "linkedin-28",
+     "linkedin-29"
     ]
    }
   ],
@@ -335,7 +341,7 @@
    "subject": "Is member-approved posting from an AI assistant allowed under API Terms section 3.1?",
    "body": "Hello,\n\nI am building [product name], an AI assistant made by [company name]. Members will connect their LinkedIn account through an app (client ID: [client ID, or \"not created yet\"]) that uses Sign In with LinkedIn and Share on LinkedIn (w_member_social).\n\nSection 3.1 of the API Terms does not allow using the APIs to automate posting. Before we build this, could you tell us which of these is allowed?\n\n1. The assistant drafts a post, the member reads it and clicks to publish each one.\n2. The member approves a post in advance and the assistant publishes it at a time the member chose.\n3. The assistant writes and publishes posts without the member approving each one.\n\nWe will not build any option you tell us is not allowed. If one of them needs a different product or an approval, please tell us which one and how to apply.\n\nThank you,\n[your name]\n[role, company name]\n[business email]"
   },
-  "next_action": "If your agent will post, fill in the brackets and send the message to LinkedIn today. If you only need sign-in, create the app today.",
+  "next_action": "Create the app today. If your agent will post, send the message to LinkedIn as soon as you have the client ID.",
   "unknowns": [
    "Whether posts that a member approves one by one count as automated posting under LinkedIn's API terms.",
    "How long review takes for Community Management (Development or Standard tier) or the Advertising Development tier. LinkedIn publishes no figure.",
@@ -431,7 +437,7 @@
   {
    "id": "linkedin-09",
    "topic": "review_trigger",
-   "claim": "Advertising and Community Management APIs require approval, and every app starts on the Development tier.",
+   "claim": "The Advertising and Community Management APIs require approval. Access to each starts on the Development tier, and the Standard tier needs a separate application.",
    "label": "official",
    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
    "quote": "All applications start with Development tier. You must apply separately",
@@ -471,7 +477,7 @@
   {
    "id": "linkedin-13",
    "topic": "blocker",
-   "claim": "Community Management API must be the only product on its app, so it needs a separate app.",
+   "claim": "Community Management API must be the only product on an app when you request its Development tier, so you need a separate app for that request.",
    "label": "official",
    "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
    "quote": "it be the only product associated with a developer application",
@@ -621,11 +627,61 @@
   {
    "id": "linkedin-28",
    "topic": "limit",
-   "claim": "Marketing API member activity data may be stored 48 hours; most profile data 24 hours.",
+   "claim": "For LinkedIn's Marketing APIs, member activity may be stored for 48 hours and most other members' profile data for 24 hours.",
    "label": "official",
    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases",
    "quote": "most member profile data can only be stored for 24 hours.",
    "note": "Matters for agents with memory. Same page bars sales, recruiting and advertising use of member data.",
+   "check": "found"
+  },
+  {
+   "id": "linkedin-29",
+   "topic": "limit",
+   "claim": "LinkedIn's API Terms bar storing any content from the API except where the terms or a member's consent expressly allow it.",
+   "label": "official",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "quote": "You must not capture, copy, cache, or store any Content",
+   "note": "Section 4.1. Applies to every app, including an agent's memory.",
+   "check": "found"
+  },
+  {
+   "id": "linkedin-30",
+   "topic": "prerequisite",
+   "claim": "Your app must have its own user agreement and privacy policy.",
+   "label": "official",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "quote": "Your Application must include your own User agreement and privacy policy.",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "linkedin-31",
+   "topic": "review_submission",
+   "claim": "For products that need vetting, you must finish LinkedIn's survey within 21 days.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "quote": "You must complete this survey within 21 days from the date it is triggered.",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "linkedin-32",
+   "topic": "contact",
+   "claim": "LinkedIn's developer contact form asks for your app's client ID.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "quote": "In the Application Client ID field, enter your API key.",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "linkedin-33",
+   "topic": "limit",
+   "claim": "Composio's default LinkedIn setup asks for openid, profile, email and w_member_social.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/linkedin",
+   "quote": "The default auth config requests openid , profile , email , and w_member_social",
+   "note": "",
    "check": "found"
   }
  ],

@@ -32,9 +32,9 @@
   "hands_on_min_minutes": 480,
   "hands_on_max_minutes": 960,
   "hands_on_basis": "Our estimate, on top of the test stage: one listing, a written reason for each permission, one demo video, one test account, and landing, support and privacy pages. It leaves out winning 10 workspaces and fixing what reviewers find.",
-  "wait_min_days": 14,
+  "wait_min_days": null,
   "wait_max_days": 84,
-  "wait_text": "Up to about 12 weeks per round",
+  "wait_text": "Up to 2 weeks, then up to 10 weeks",
   "wait_source": "official",
   "evidence": [
    "slack-01",
@@ -42,9 +42,10 @@
    "slack-13",
    "slack-22",
    "slack-23",
-   "slack-26"
+   "slack-26",
+   "slack-40"
   ],
-  "wait_note": "Up to 10 business days, then up to 10 weeks. Rejections restart the clock. The security review is extra, with no time given."
+  "wait_note": "That is Slack's estimate for one clean pass: 10 business days, then 10 weeks. Early resubmissions go to the back of the queue. It leaves out any security review, which has no published time, and the time to reach 10 active workspaces."
  },
  "prerequisites": [
   {
@@ -58,7 +59,7 @@
   },
   {
    "item": "An HTTPS redirect URL",
-   "why": "Slack requires HTTPS for OAuth redirect URLs. With Composio, copy the one shown in its dashboard.",
+   "why": "Slack asks for HTTPS on OAuth redirect URLs. With Composio, copy the one shown in its dashboard.",
    "needed_for": "test",
    "evidence": [
     "slack-08"
@@ -96,24 +97,33 @@
    "evidence": [
     "slack-21"
    ]
+  },
+  {
+   "item": "A user agreement and a privacy policy",
+   "why": "Slack's API Terms require both for any app offered outside your organisation, even before the Marketplace.",
+   "needed_for": "launch",
+   "evidence": [
+    "slack-39"
+   ]
   }
  ],
  "steps": [
   {
    "title": "Own workspace: choose bot or user permissions",
-   "detail": "On the authorize URL, bot permissions go in scope and user permissions go in user_scope. Use user permissions only where the agent must act as the person. Slack returns Marketplace submissions that use them unnecessarily. Write down one reason for each permission now; you will need it later.",
+   "detail": "Composio has two Slack toolkits, so choose first. The Slack toolkit acts as the person who connects and needs user permissions. The Slackbot toolkit acts as a bot and needs bot permissions. On the authorize URL, bot permissions go in scope and user permissions go in user_scope. Slack returns Marketplace submissions that use user permissions unnecessarily, so choose the bot unless the agent must act as the person. Write down one reason for each permission now; you will need it later.",
    "stage": "test",
    "who": "prepare",
    "link": "https://docs.slack.dev/authentication/tokens",
    "evidence": [
     "slack-06",
     "slack-07",
-    "slack-21"
+    "slack-21",
+    "slack-37"
    ]
   },
   {
    "title": "Own workspace: write the app manifest",
-   "detail": "Have your coding agent write a manifest: a file with the app's name, features, permissions and redirect URL. Copy the redirect URL from the Composio dashboard, because the published ones differ. It must start with https://. Ask for as few permissions as you can.",
+   "detail": "Have your coding agent write a manifest: a file with the app's name, features, permissions and redirect URL. Copy the redirect URL from the Composio dashboard, because Composio's own pages show more than one. It must start with https://. Ask for as few permissions as you can.",
    "stage": "test",
    "who": "agent",
    "link": "https://docs.slack.dev/app-manifests",
@@ -124,7 +134,7 @@
   },
   {
    "title": "Own workspace: generate a configuration token",
-   "detail": "On Slack's app settings page, press Generate Token and give the token to your coding agent. It lasts 12 hours. To skip this, create the app by hand instead: choose to create an app, then paste the manifest.",
+   "detail": "On Slack's app settings page, press Generate Token and give the token to your coding agent. It can change your apps, so treat it like a password. It lasts 12 hours. To skip this, create the app by hand instead: choose to create an app, then paste the manifest. You will find the client ID and secret under Basic Information.",
    "stage": "test",
    "who": "you",
    "link": "https://docs.slack.dev/app-manifests",
@@ -146,15 +156,18 @@
   },
   {
    "title": "Own workspace: connect it in Composio",
-   "detail": "In Composio, create a Slack auth config that uses your own credentials. Paste in the client ID and client secret, and use the same permissions as in the manifest. Keep the secret out of your code and chat logs.",
+   "detail": "In Composio, create an auth config for the toolkit you chose in step 1 using your own credentials. Paste in the client ID and client secret, and use the same permissions as in the manifest. If your agent must react to messages, also paste the Verification Token from Basic Information. Create the auth config and copy its ID. Keep the secret out of your code and chat logs.",
    "stage": "test",
    "who": "you",
    "link": null,
-   "evidence": []
+   "evidence": [
+    "slack-37",
+    "slack-38"
+   ]
   },
   {
    "title": "Own workspace: test with the real limits in mind",
-   "detail": "Install the app, connect your account and run each action. Then have your agent limit conversations.history and conversations.replies to 1 request per minute and 15 messages per request, and test again. Your own workspace will not show you this limit.",
+   "detail": "Connect your account using the auth config ID, click Allow in Slack and run each action. Then have your agent limit conversations.history and conversations.replies to 1 request per minute and 15 messages per request, and test again. Your own workspace will not show you this limit.",
    "stage": "test",
    "who": "you",
    "link": "https://docs.slack.dev/app-management/distribution#app-types",
@@ -166,14 +179,15 @@
   },
   {
    "title": "Unlisted: turn on public distribution",
-   "detail": "Check first that your use is allowed: the API Terms bar commercial distribution without an agreement. Then open the app dashboard, go to Manage Distribution, complete the checklist and click Activate Public Distribution. You get an Add to Slack button and a link to share. Slack does not review this step.",
+   "detail": "Check first that your use is allowed: the API Terms bar commercial distribution without an agreement. If users could pay for your product, send the message below and wait for the answer. Publish a user agreement and a privacy policy, which the terms require. Then open the app dashboard, go to Manage Distribution, complete the checklist and click Activate Public Distribution. You get an Add to Slack button and a link to share. Slack does not review this step.",
    "stage": "launch",
    "who": "you",
    "link": "https://docs.slack.dev/app-management/distribution",
    "evidence": [
     "slack-01",
     "slack-10",
-    "slack-12"
+    "slack-12",
+    "slack-39"
    ]
   },
   {
@@ -192,7 +206,7 @@
   },
   {
    "title": "Marketplace: prepare the submission",
-   "detail": "Have an agent draft the listing, a reason for each permission, the support and privacy pages, and the AI disclosures: model, data retention, tenancy and residency. Record a video of installation, OAuth, setup, full use and uninstallation. Create a test account for reviewers, with paid access if your product needs it.",
+   "detail": "Have an agent draft the listing, a reason for each permission, the landing, support and privacy pages, and the AI disclosures: model, data retention, tenancy and residency. Record a video of installation, OAuth, setup, full use and uninstallation. Create a test account for reviewers, with paid access if your product needs it.",
    "stage": "launch",
    "who": "prepare",
    "link": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide#demo",
@@ -215,14 +229,16 @@
   },
   {
    "title": "Marketplace: answer each review round",
-   "detail": "Watch the submission page and your email. Fix everything raised before you resubmit: at the preliminary stage, each resubmission resets your place in the queue. Settle your permissions before submitting. Once the app is published, new permissions need another review, which takes up to 6 weeks.",
+   "detail": "Watch the submission page and your email. Fix everything raised before you resubmit: at the preliminary stage, each resubmission resets your place in the queue. Once a reviewer has it, you keep your place. After approval, publish the app yourself from its settings page. Settle your permissions before submitting. Once the app is published, new permissions need another review, which takes up to 6 weeks.",
    "stage": "launch",
-   "who": "you",
+   "who": "prepare",
    "link": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide#functional",
    "evidence": [
     "slack-22",
     "slack-24",
-    "slack-34"
+    "slack-34",
+    "slack-40",
+    "slack-41"
    ]
   }
  ],

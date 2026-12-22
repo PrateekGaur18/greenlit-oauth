@@ -13,7 +13,7 @@ from urllib.parse import urljoin, urlparse
 from pydantic import ValidationError
 
 from . import db, directory, llm
-from .check import EMAIL, Blocked, assert_public_url, check_claims, exact_part, fetch, is_official, page_text
+from .check import EMAIL, Blocked, assert_public_url, check_claims, exact_part, fetch, is_official, page_text, site
 from .prompts import COMPOSE, EXTRACT, FIND
 from .schema import Claim, Guide
 
@@ -170,7 +170,16 @@ def web(r, name, args):
         if r.searches > MAX_SEARCHES:
             return "No searches left. Work with what you have."
         db.event(r.run, kind="search", text=str(args.get("query", ""))[:200])
-        found = llm.search(str(args.get("query", "")))
+        q = str(args.get("query", ""))
+        if not re.sub(r"\bsite:\S+", "", q).strip():  # the search service refuses a search with no words in it
+            q = f"{q} OAuth app"
+        try:
+            found = llm.search(q)
+        except llm.Unavailable as e:
+            if e.kind != "bad" and not r.hits:
+                raise
+            print("search failed", str(e)[:160], flush=True)  # one bad search must not end the run
+            return "That search failed. Try different plain words, or open a page you already know."
         r.hits.update({h["url"]: f"{h['title']} {h['snippet']}" for h in found if h.get("url")})
         return json.dumps(found, ensure_ascii=False)
     url = str(args.get("url", ""))
@@ -362,7 +371,7 @@ def compose(r, who, claims):
     for attempt in range(2):
         reply, r.writer = r.ask(WRITERS, COMPOSE, ask, spare=READERS, schema=flat(Guide.model_json_schema()))
         try:
-            return tidy(Guide.model_validate_json(llm.text_of(reply)).model_dump(), claims), listing
+            return tidy(Guide.model_validate_json(llm.text_of(reply)).model_dump(), claims, r.pages, who), listing
         except ValidationError as e:
             print("draft rejected", str(e)[:300], flush=True)
         if attempt == 0:
@@ -370,7 +379,7 @@ def compose(r, who, claims):
     raise Stop("failed", message="The write-up did not pass our format check twice. Please try again.")
 
 
-def tidy(g, claims):
+def tidy(g, claims, pages=None, who=None):
     """Rules the model cannot override."""
     ok = {c["id"]: c for c in claims}
 
@@ -398,6 +407,8 @@ def tidy(g, claims):
     for s in g["steps"]:
         if s["link"] and not re.match(r"https?://", s["link"]):
             s["link"] = None
+    if who:
+        only_known_sites(g, pages or {}, who)
     for k in ("test", "launch"):
         f = g[k]
         f["hands_on_max_minutes"] = max(f["hands_on_min_minutes"], f["hands_on_max_minutes"])
@@ -410,6 +421,27 @@ def tidy(g, claims):
     if not any(c.get("topic", "").startswith("review_") and c["label"] != "unknown" for c in claims):
         no_review_facts(g)
     return g
+
+
+WEB = re.compile(r"https?://[^\s<>\"')\]]+", re.I)
+
+
+def only_known_sites(g, pages, who):
+    """A page can try to plant a link. A live guide links only to the provider's sites that were read, and to Composio."""
+    ok = {site(u) for u, t in pages.items() if t and is_official(u, who["name"], who["website"])} | {"composio.dev"}
+    if who["website"]:
+        ok.add(site(who["website"]))
+
+    def go(o):
+        if isinstance(o, str):
+            return WEB.sub(lambda m: m[0] if site(m[0]) in ok else "[link removed: not a page we read]", o)
+        if isinstance(o, list):
+            return [go(v) for v in o]
+        return {k: go(v) for k, v in o.items()} if isinstance(o, dict) else o
+    for s in g["steps"]:
+        if s["link"] and site(s["link"]) not in ok:
+            s["link"] = None
+    g.update(go(g))
 
 
 DURATION = re.compile(r"(\d|\b(a|an|one|two|three|four|five|six|several|few))[\w\s,.–-]{0,12}\b(minute|hour|day|week|month|year)s?\b", re.I)

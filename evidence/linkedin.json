@@ -1,284 +1,329 @@
 {
-  "app": "LinkedIn",
-  "checked": "2026-12-22",
-  "claims": [
-    {
-      "id": "linkedin-01",
-      "topic": "need_own_app",
-      "claim": "Composio offers a shared, managed LinkedIn OAuth app, but recommends your own app for production.",
-      "label": "official",
-      "url": "https://docs.composio.dev/toolkits/linkedin",
-      "quote": "Use your own LinkedIn app for production, to avoid the shared app's",
-      "note": "Composio's docs, not LinkedIn. Default scopes there: openid, profile, email, w_member_social."
-    },
-    {
-      "id": "linkedin-02",
-      "topic": "prerequisite",
-      "claim": "Creating an app asks for a LinkedIn Page, a privacy policy URL and a logo.",
-      "label": "official",
-      "url": "https://www.linkedin.com/help/linkedin/answer/a1667239",
-      "quote": "enter your privacy policy URL.",
-      "note": "Same page: enter the company page name in the LinkedIn Page box; accept terms. Page updated about 3 months before 2026-12-22."
-    },
-    {
-      "id": "linkedin-03",
-      "topic": "prerequisite",
-      "claim": "Individual developers can create apps for some products by selecting a default page.",
-      "label": "official",
-      "url": "https://www.linkedin.com/help/linkedin/answer/a548360",
-      "quote": "API Products available to individual developers must have a default page",
-      "note": "Page does not list which products individuals may use."
-    },
-    {
-      "id": "linkedin-04",
-      "topic": "step",
-      "claim": "A Page super admin must approve the app's verification link within 30 days.",
-      "label": "official",
-      "url": "https://www.linkedin.com/help/linkedin/answer/a1665329",
-      "quote": "Your Page super admin has 30 days to verify the app",
-      "note": "Flow: app Settings tab > Verify > Generate URL > send to super admin. Page says updated 3 years ago. 30 days is the link's expiry, not a LinkedIn review wait."
-    },
-    {
-      "id": "linkedin-05",
-      "topic": "step",
-      "claim": "Sign In with LinkedIn (OpenID Connect) and Share on LinkedIn are self-serve from the Products tab.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
-      "quote": "may be added via self-service through the LinkedIn",
-      "note": "Open permissions: profile, email (Sign In) and w_member_social (Share). Page updated 2026-06-03."
-    },
-    {
-      "id": "linkedin-06",
-      "topic": "step",
-      "claim": "Adding the Share on LinkedIn product grants w_member_social, which lets an app post for the member.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
-      "quote": "add the Share on LinkedIn product which will grant you w_member_social",
-      "note": "Self-serve. See the API Terms clause on automated posting."
-    },
-    {
-      "id": "linkedin-07",
-      "topic": "limit",
-      "claim": "LinkedIn access tokens currently last 60 days.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
-      "quote": "all access tokens are issued with a 60-day lifespan",
-      "note": ""
-    },
-    {
-      "id": "linkedin-08",
-      "topic": "limit",
-      "claim": "Programmatic refresh tokens are supported only for approved Marketing Developer Platform partners.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
-      "quote": "programmatic refresh tokens for all approved Marketing Developer Platform (MDP)",
-      "note": "Refresh tokens last a year. Inference: self-serve-only apps get none, so users repeat the OAuth flow about every 60 days."
-    },
-    {
-      "id": "linkedin-09",
-      "topic": "review_trigger",
-      "claim": "Advertising and Community Management APIs require approval, and every app starts on the Development tier.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
-      "quote": "All applications start with Development tier. You must apply separately",
-      "note": "Community Management scopes include w_organization_social, r_organization_social, rw_organization_admin, r_member_postAnalytics. Advertising includes r_ads, rw_ads, r_ads_reporting. Also gated: Lead Sync, Conversions, Matched Audiences; SNAP and Talent partner programs; Compliance closed. Page updated 2026-10-19."
-    },
-    {
-      "id": "linkedin-10",
-      "topic": "prerequisite",
-      "claim": "Community Management APIs are only for registered legal organisations with commercial use cases.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
-      "quote": "only available to registered legal organizations for commercial use cases",
-      "note": "Page updated 2026-02-11."
-    },
-    {
-      "id": "linkedin-11",
-      "topic": "review_submission",
-      "claim": "Community Management applicants need a verified business email; personal addresses fail vetting.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
-      "quote": "Personal email addresses won't pass the vetting process.",
-      "note": "Also required: legal name, registered address, website, privacy policy, super admin app verification."
-    },
-    {
-      "id": "linkedin-12",
-      "topic": "review_submission",
-      "claim": "Community Management Standard tier needs a screencast of each use case, plus test credentials.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
-      "quote": "use case, and test credentials for our reviewers",
-      "note": "Narration recommended; high resolution and downloadable; OAuth flow must be shown."
-    },
-    {
-      "id": "linkedin-13",
-      "topic": "blocker",
-      "claim": "Community Management API must be the only product on its app, so it needs a separate app.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
-      "quote": "it be the only product associated with a developer application",
-      "note": "Request button is greyed out otherwise. Possible tension: API Terms 3.1 bars multiple apps for similar usage to get round call limits."
-    },
-    {
-      "id": "linkedin-14",
-      "topic": "limit",
-      "claim": "Community Management Development tier allows 500 calls per app and 100 per member per 24 hours.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
-      "quote": "500 API calls for an app for 24 hrs",
-      "note": "BATCH_GET calls and social action webhooks are disabled."
-    },
-    {
-      "id": "linkedin-15",
-      "topic": "limit",
-      "claim": "Community Management Development tier expects integration and testing to finish within twelve months.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
-      "quote": "complete your integration and testing within twelve months",
-      "note": "Official text states the deadline; what happens after it is not stated on pages checked."
-    },
-    {
-      "id": "linkedin-16",
-      "topic": "review_wait",
-      "claim": "Advertising API Standard tier upgrade review can take up to 30 business days.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
-      "quote": "The review process can take up to 30 business days",
-      "note": "Applies only to the Ads tier upgrade (support ticket with demo video)."
-    },
-    {
-      "id": "linkedin-17",
-      "topic": "review_wait",
-      "claim": "LinkedIn's app review page gives no review time for Community Management, Development or Standard tier.",
-      "label": "unknown",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
-      "quote": "your access request form will be reviewed by LinkedIn",
-      "note": "Also checked: increasing-access, quick-start, overview, migration guide, support guide (says only 'in a timely manner'). No wait found for Advertising Development tier either."
-    },
-    {
-      "id": "linkedin-18",
-      "topic": "review_wait",
-      "claim": "A vendor selling approval help says Community Management review commonly takes one to four weeks.",
-      "label": "community",
-      "url": "https://singhamandeep.com/linkedin-community-management-api-access/",
-      "quote": "commonly takes one to four weeks",
-      "note": "Commercial source; same page also says 10-20 days. Unverified."
-    },
-    {
-      "id": "linkedin-19",
-      "topic": "review_wait",
-      "claim": "One developer reports waiting two weeks before being rejected for identity vetting.",
-      "label": "community",
-      "url": "https://www.richardfu.net/linkedin-api-approval-rejected-organizational-website/",
-      "quote": "submitted, and waited two weeks",
-      "note": "Single first-hand account for Company Page posting (w_organization_social); the author's product naming looks muddled. Appeal outcome not reported."
-    },
-    {
-      "id": "linkedin-20",
-      "topic": "rejection",
-      "claim": "Listed rejection reasons include failed organisation, email, website, privacy policy, screencast and use case.",
-      "label": "official",
-      "url": "https://www.linkedin.com/help/linkedin/answer/a1449586/",
-      "quote": "verify that your organization is a legally registered, active entity.",
-      "note": "Also: incomplete form, wrong company page, LinkedIn/Microsoft in app name, data-restriction non-compliance."
-    },
-    {
-      "id": "linkedin-21",
-      "topic": "rejection",
-      "claim": "A rejected Community Management request cannot be retried on the same app; create a new one.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
-      "quote": "You won't be able to re-apply for Development tier access",
-      "note": "Same rule for Standard tier rejection. Exceptions on support guide: see the Reapply and appeal claims. Does not apply to requests closed as Insufficient Details, which can be resubmitted (linkedin-22)."
-    },
-    {
-      "id": "linkedin-22",
-      "topic": "rejection",
-      "claim": "Requests closed as Insufficient Details can be resubmitted with a Reapply option on the same app.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
-      "quote": "the request is marked as Insufficient Details, and the Reapply flow",
-      "note": "Covers unstarted or partial survey and unanswered follow-ups."
-    },
-    {
-      "id": "linkedin-23",
-      "topic": "contact",
-      "claim": "Identity vetting denials can be appealed through the developer contact form.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
-      "quote": "submit a vetting appeal using the Contact form",
-      "note": "Form: https://www.linkedin.com/help/linkedin/ask/dsapi (sign-in required). Developer Support uses the same form."
-    },
-    {
-      "id": "linkedin-24",
-      "topic": "blocker",
-      "claim": "Reading a member's list of connections is limited to developers LinkedIn has approved.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/shared/integrations/people/connections-api",
-      "quote": "restricted to those developers approved by LinkedIn",
-      "note": "Needs r_1st_connections. r_1st_connections_size (Ads/Community products) is only a count."
-    },
-    {
-      "id": "linkedin-25",
-      "topic": "blocker",
-      "claim": "Sending member messages through the Messages API is limited to approved partners.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/shared/integrations/communications/messages",
-      "quote": "Usage of this API is restricted to approved partners",
-      "note": "Also requires a specific member action; automated or scheduled events do not count."
-    },
-    {
-      "id": "linkedin-26",
-      "topic": "blocker",
-      "claim": "Reading a member's own posts needs r_member_social, a closed permission not accepting requests.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
-      "quote": "r_member_social is a closed permission.",
-      "note": "FAQ 6. Applies to r_member_social only, not to the Community Management API as a whole."
-    },
-    {
-      "id": "linkedin-27",
-      "topic": "automation",
-      "claim": "The API Terms forbid using the content or APIs to automate posting on LinkedIn.",
-      "label": "official",
-      "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
-      "quote": "Use the Content or the APIs to automate posting on the LinkedIn",
-      "note": "Section 3.1; terms last revised 2022-12-13. In tension with self-serve w_member_social; get legal reading before an agent posts unprompted. Terms also limit content storage."
-    },
-    {
-      "id": "linkedin-28",
-      "topic": "limit",
-      "claim": "Marketing API member activity data may be stored 48 hours; most profile data 24 hours.",
-      "label": "official",
-      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases",
-      "quote": "most member profile data can only be stored for 24 hours.",
-      "note": "Matters for agents with memory. Same page bars sales, recruiting and advertising use of member data."
-    }
-  ],
-  "composio_guide": {
-    "url": "https://composio.dev/auth/linkedin",
-    "says_setup_time": false,
-    "says_review_wait": false,
-    "covers_review": "none",
-    "gaps": [
-      "No Products tab step, so no self-serve product or scope is ever added",
-      "No Page admin verification step",
-      "Nothing on approval, Development/Standard tiers, review waits or rejection",
-      "No separate-app rule for Community Management API",
-      "Nothing on 60-day tokens or missing refresh tokens",
-      "Nothing on automated-posting or data storage terms"
-    ],
-    "errors_or_outdated": [
-      "Says 'That's all you need to do to set up on the LinkedIn side'; Microsoft Learn also requires adding products for scopes.",
-      "Redirect URI (/api/v3/toolkits/auth/callback) differs from docs.composio.dev/toolkits/linkedin (/api/v1/auth-apps/add); which is current not verified."
-    ]
+ "app": "LinkedIn",
+ "checked": "2026-12-22",
+ "claims": [
+  {
+   "id": "linkedin-01",
+   "topic": "need_own_app",
+   "claim": "Composio offers a shared, managed LinkedIn OAuth app, but recommends your own app for production.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/linkedin",
+   "quote": "Use your own LinkedIn app for production, to avoid the shared app's",
+   "note": "Composio's docs, not LinkedIn. Default scopes there: openid, profile, email, w_member_social."
   },
-  "could_not_find": [
-    "Any published review wait for Community Management (Development or Standard) or Advertising Development tier",
-    "Whether Page admin verification is mandatory for the two self-serve products",
-    "Published approval time for self-serve products (partner support guide only says some need no approval)",
-    "What happens after 12 months on Development tier (only a vendor blog says access is removed)",
-    "Any fee for API access",
-    "Any official way to automate app creation or product requests"
+  {
+   "id": "linkedin-02",
+   "topic": "prerequisite",
+   "claim": "Creating an app asks for a LinkedIn Page, a privacy policy URL and a logo.",
+   "label": "official",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+   "quote": "enter your privacy policy URL.",
+   "note": "Same page: enter the company page name in the LinkedIn Page box; accept terms. Page updated about 3 months before 2026-12-22."
+  },
+  {
+   "id": "linkedin-03",
+   "topic": "prerequisite",
+   "claim": "Individual developers can create apps for some products by selecting a default page.",
+   "label": "official",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a548360",
+   "quote": "API Products available to individual developers must have a default page",
+   "note": "Page does not list which products individuals may use."
+  },
+  {
+   "id": "linkedin-04",
+   "topic": "step",
+   "claim": "A Page super admin must approve the app's verification link within 30 days.",
+   "label": "official",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+   "quote": "Your Page super admin has 30 days to verify the app",
+   "note": "Flow: app Settings tab > Verify > Generate URL > send to super admin. Page says updated 3 years ago. 30 days is the link's expiry, not a LinkedIn review wait."
+  },
+  {
+   "id": "linkedin-05",
+   "topic": "step",
+   "claim": "Sign In with LinkedIn (OpenID Connect) and Share on LinkedIn are self-serve from the Products tab.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+   "quote": "may be added via self-service through the LinkedIn",
+   "note": "Open permissions: profile, email (Sign In) and w_member_social (Share). Page updated 2026-06-03."
+  },
+  {
+   "id": "linkedin-06",
+   "topic": "step",
+   "claim": "Adding the Share on LinkedIn product grants w_member_social, which lets an app post for the member.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+   "quote": "add the Share on LinkedIn product which will grant you w_member_social",
+   "note": "Self-serve. See the API Terms clause on automated posting."
+  },
+  {
+   "id": "linkedin-07",
+   "topic": "limit",
+   "claim": "LinkedIn access tokens currently last 60 days.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+   "quote": "all access tokens are issued with a 60-day lifespan",
+   "note": ""
+  },
+  {
+   "id": "linkedin-08",
+   "topic": "limit",
+   "claim": "Programmatic refresh tokens are supported only for approved Marketing Developer Platform partners.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+   "quote": "programmatic refresh tokens for all approved Marketing Developer Platform (MDP)",
+   "note": "Refresh tokens last a year. Inference: self-serve-only apps get none, so users repeat the OAuth flow about every 60 days."
+  },
+  {
+   "id": "linkedin-09",
+   "topic": "review_trigger",
+   "claim": "The Advertising and Community Management APIs require approval. Access to each starts on the Development tier, and the Standard tier needs a separate application.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "quote": "All applications start with Development tier. You must apply separately",
+   "note": "Community Management scopes include w_organization_social, r_organization_social, rw_organization_admin, r_member_postAnalytics. Advertising includes r_ads, rw_ads, r_ads_reporting. Also gated: Lead Sync, Conversions, Matched Audiences; SNAP and Talent partner programs; Compliance closed. Page updated 2026-10-19."
+  },
+  {
+   "id": "linkedin-10",
+   "topic": "prerequisite",
+   "claim": "Community Management APIs are only for registered legal organisations with commercial use cases.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "quote": "only available to registered legal organizations for commercial use cases",
+   "note": "Page updated 2026-02-11."
+  },
+  {
+   "id": "linkedin-11",
+   "topic": "review_submission",
+   "claim": "Community Management applicants need a verified business email; personal addresses fail vetting.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "quote": "Personal email addresses won't pass the vetting process.",
+   "note": "Also required: legal name, registered address, website, privacy policy, super admin app verification."
+  },
+  {
+   "id": "linkedin-12",
+   "topic": "review_submission",
+   "claim": "Community Management Standard tier needs a screencast of each use case, plus test credentials.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "quote": "use case, and test credentials for our reviewers",
+   "note": "Narration recommended; high resolution and downloadable; OAuth flow must be shown."
+  },
+  {
+   "id": "linkedin-13",
+   "topic": "blocker",
+   "claim": "Community Management API must be the only product on an app when you request its Development tier, so you need a separate app for that request.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "quote": "it be the only product associated with a developer application",
+   "note": "Request button is greyed out otherwise. Possible tension: API Terms 3.1 bars multiple apps for similar usage to get round call limits."
+  },
+  {
+   "id": "linkedin-14",
+   "topic": "limit",
+   "claim": "Community Management Development tier allows 500 calls per app and 100 per member per 24 hours.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "quote": "500 API calls for an app for 24 hrs",
+   "note": "BATCH_GET calls and social action webhooks are disabled."
+  },
+  {
+   "id": "linkedin-15",
+   "topic": "limit",
+   "claim": "Community Management Development tier expects integration and testing to finish within twelve months.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+   "quote": "complete your integration and testing within twelve months",
+   "note": "Official text states the deadline; what happens after it is not stated on pages checked."
+  },
+  {
+   "id": "linkedin-16",
+   "topic": "review_wait",
+   "claim": "Advertising API Standard tier upgrade review can take up to 30 business days.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "quote": "The review process can take up to 30 business days",
+   "note": "Applies only to the Ads tier upgrade (support ticket with demo video)."
+  },
+  {
+   "id": "linkedin-17",
+   "topic": "review_wait",
+   "claim": "LinkedIn's app review page gives no review time for Community Management, Development or Standard tier.",
+   "label": "unknown",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "quote": "your access request form will be reviewed by LinkedIn",
+   "note": "Also checked: increasing-access, quick-start, overview, migration guide, support guide (says only 'in a timely manner'). No wait found for Advertising Development tier either."
+  },
+  {
+   "id": "linkedin-18",
+   "topic": "review_wait",
+   "claim": "A vendor selling approval help says Community Management review commonly takes one to four weeks.",
+   "label": "community",
+   "url": "https://singhamandeep.com/linkedin-community-management-api-access/",
+   "quote": "commonly takes one to four weeks",
+   "note": "Commercial source; same page also says 10-20 days. Unverified."
+  },
+  {
+   "id": "linkedin-19",
+   "topic": "review_wait",
+   "claim": "One developer reports waiting two weeks before being rejected for identity vetting.",
+   "label": "community",
+   "url": "https://www.richardfu.net/linkedin-api-approval-rejected-organizational-website/",
+   "quote": "submitted, and waited two weeks",
+   "note": "Single first-hand account for Company Page posting (w_organization_social); the author's product naming looks muddled. Appeal outcome not reported."
+  },
+  {
+   "id": "linkedin-20",
+   "topic": "rejection",
+   "claim": "Listed rejection reasons include failed organisation, email, website, privacy policy, screencast and use case.",
+   "label": "official",
+   "url": "https://www.linkedin.com/help/linkedin/answer/a1449586/",
+   "quote": "verify that your organization is a legally registered, active entity.",
+   "note": "Also: incomplete form, wrong company page, LinkedIn/Microsoft in app name, data-restriction non-compliance."
+  },
+  {
+   "id": "linkedin-21",
+   "topic": "rejection",
+   "claim": "A rejected Community Management request cannot be retried on the same app; create a new one.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+   "quote": "You won't be able to re-apply for Development tier access",
+   "note": "Same rule for Standard tier rejection. Exceptions on support guide: see the Reapply and appeal claims. Does not apply to requests closed as Insufficient Details, which can be resubmitted (linkedin-22)."
+  },
+  {
+   "id": "linkedin-22",
+   "topic": "rejection",
+   "claim": "Requests closed as Insufficient Details can be resubmitted with a Reapply option on the same app.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "quote": "the request is marked as Insufficient Details, and the Reapply flow",
+   "note": "Covers unstarted or partial survey and unanswered follow-ups."
+  },
+  {
+   "id": "linkedin-23",
+   "topic": "contact",
+   "claim": "Identity vetting denials can be appealed through the developer contact form.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "quote": "submit a vetting appeal using the Contact form",
+   "note": "Form: https://www.linkedin.com/help/linkedin/ask/dsapi (sign-in required). Developer Support uses the same form."
+  },
+  {
+   "id": "linkedin-24",
+   "topic": "blocker",
+   "claim": "Reading a member's list of connections is limited to developers LinkedIn has approved.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/integrations/people/connections-api",
+   "quote": "restricted to those developers approved by LinkedIn",
+   "note": "Needs r_1st_connections. r_1st_connections_size (Ads/Community products) is only a count."
+  },
+  {
+   "id": "linkedin-25",
+   "topic": "blocker",
+   "claim": "Sending member messages through the Messages API is limited to approved partners.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/integrations/communications/messages",
+   "quote": "Usage of this API is restricted to approved partners",
+   "note": "Also requires a specific member action; automated or scheduled events do not count."
+  },
+  {
+   "id": "linkedin-26",
+   "topic": "blocker",
+   "claim": "Reading a member's own posts needs r_member_social, a closed permission not accepting requests.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+   "quote": "r_member_social is a closed permission.",
+   "note": "FAQ 6. Applies to r_member_social only, not to the Community Management API as a whole."
+  },
+  {
+   "id": "linkedin-27",
+   "topic": "automation",
+   "claim": "The API Terms forbid using the content or APIs to automate posting on LinkedIn.",
+   "label": "official",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "quote": "Use the Content or the APIs to automate posting on the LinkedIn",
+   "note": "Section 3.1; terms last revised 2022-12-13. In tension with self-serve w_member_social; get legal reading before an agent posts unprompted. Terms also limit content storage."
+  },
+  {
+   "id": "linkedin-28",
+   "topic": "limit",
+   "claim": "For LinkedIn's Marketing APIs, member activity may be stored for 48 hours and most other members' profile data for 24 hours.",
+   "label": "official",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases",
+   "quote": "most member profile data can only be stored for 24 hours.",
+   "note": "Matters for agents with memory. Same page bars sales, recruiting and advertising use of member data."
+  },
+  {
+   "id": "linkedin-29",
+   "topic": "limit",
+   "label": "official",
+   "claim": "LinkedIn's API Terms bar storing any content from the API except where the terms or a member's consent expressly allow it.",
+   "quote": "You must not capture, copy, cache, or store any Content",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "note": "Section 4.1. Applies to every app, including an agent's memory."
+  },
+  {
+   "id": "linkedin-30",
+   "topic": "prerequisite",
+   "label": "official",
+   "claim": "Your app must have its own user agreement and privacy policy.",
+   "quote": "Your Application must include your own User agreement and privacy policy.",
+   "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+   "note": ""
+  },
+  {
+   "id": "linkedin-31",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "For products that need vetting, you must finish LinkedIn's survey within 21 days.",
+   "quote": "You must complete this survey within 21 days from the date it is triggered.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "note": ""
+  },
+  {
+   "id": "linkedin-32",
+   "topic": "contact",
+   "label": "official",
+   "claim": "LinkedIn's developer contact form asks for your app's client ID.",
+   "quote": "In the Application Client ID field, enter your API key.",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+   "note": ""
+  },
+  {
+   "id": "linkedin-33",
+   "topic": "limit",
+   "label": "official",
+   "claim": "Composio's default LinkedIn setup asks for openid, profile, email and w_member_social.",
+   "quote": "The default auth config requests openid , profile , email , and w_member_social",
+   "url": "https://docs.composio.dev/toolkits/linkedin",
+   "note": ""
+  }
+ ],
+ "composio_guide": {
+  "url": "https://composio.dev/auth/linkedin",
+  "says_setup_time": false,
+  "says_review_wait": false,
+  "covers_review": "none",
+  "gaps": [
+   "No Products tab step, so no self-serve product or scope is ever added",
+   "No Page admin verification step",
+   "Nothing on approval, Development/Standard tiers, review waits or rejection",
+   "No separate-app rule for Community Management API",
+   "Nothing on 60-day tokens or missing refresh tokens",
+   "Nothing on automated-posting or data storage terms"
+  ],
+  "errors_or_outdated": [
+   "Says 'That's all you need to do to set up on the LinkedIn side'; Microsoft Learn also requires adding products for scopes.",
+   "Redirect URI (/api/v3/toolkits/auth/callback) differs from docs.composio.dev/toolkits/linkedin (/api/v1/auth-apps/add); which is current not verified."
   ]
+ },
+ "could_not_find": [
+  "Any published review wait for Community Management (Development or Standard) or Advertising Development tier",
+  "Whether Page admin verification is mandatory for the two self-serve products",
+  "Published approval time for self-serve products (partner support guide only says some need no approval)",
+  "What happens after 12 months on Development tier (only a vendor blog says access is removed)",
+  "Any fee for API access",
+  "Any official way to automate app creation or product requests"
+ ]
 }

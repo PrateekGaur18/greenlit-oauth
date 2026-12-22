@@ -41,13 +41,14 @@ So a guide should not count as finished until someone has tried it.
 
 **Every step says who does it.** The agent can do it, the agent prepares it and you submit, or only you can do it. People keep sign-ins, legal terms and submissions.
 
-**Three small jobs, not one big agent.** A light model finds the pages. A stronger one reads them all at once and pulls out facts with quotes. Then it writes the guide from those facts only, with no web access. Our first version was one agent doing everything, and it stopped after one page and five facts.
+**Three small jobs, not one big agent.** A light model finds the pages. A stronger one reads them all at once and pulls out facts with quotes. Then it writes the guide from those facts only, with no web access. When the strong free models are busy or used up, the light model does all three jobs, and the guide says so at the top. That happens often: it wrote both guides that finished in our last test. Our first version was one agent doing everything, and it stopped after one page and five facts.
 
 **Code checks the evidence, not the model.** Real runs showed what a model gets wrong, so code now enforces it:
 
 - A quote that isn't on its page is refused.
 - "Official source" is decided by the page's address. The model had given that label to a blog.
 - An email address must appear on the page. The model once invented one for Pipedrive, where the page hides the real address.
+- A live guide links only to the provider's own pages that the agent read, and to Composio. Otherwise a web page could plant a link in it.
 - "This app has no OAuth" is not accepted until the agent has opened the provider's own docs.
 
 **Free services.** The live agent uses Google Gemini's free tier and Tavily's free search, so anyone can run this repo at no cost. The price is daily limits: the strong models allow 20 requests a day each, and the light ones 500. That is why finding pages goes to the light models. On Gemini's free tier Google may use what is sent, so the form asks for an app name only.

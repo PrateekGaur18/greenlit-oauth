@@ -15,7 +15,10 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "pypdf>=7.4.2",
+    "pytest",
+]
 
 [tool.uv]
 package = false

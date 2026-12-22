@@ -159,7 +159,7 @@
    "id": "gmail-18",
    "topic": "cost",
    "label": "unknown",
-   "claim": "Google charges no fee and publishes no price; you negotiate cost with an authorized independent assessor.",
+   "claim": "Google charges no fee for the security assessment itself and publishes no price for it. You agree the cost with an authorized independent assessor.",
    "url": "https://support.google.com/cloud/answer/13463817",
    "quote": "cost for such a service is agreed on between the developer and the assessor",
    "note": ""
@@ -249,7 +249,7 @@
    "id": "gmail-28",
    "topic": "blocker",
    "label": "official",
-   "claim": "From 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli.",
+   "claim": "Google says that from 1 February 2027 external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. Internal use cases are exempt.",
    "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
    "quote": "External AI agents or similar access tools accessing Google Workspace data must use",
    "note": "Not yet in force on check date. Internal use cases exempt. Terms: workspace.google.com/terms/ai-tools (modified 21 Dec 2026). Effect on Composio-brokered REST calls is not stated."
@@ -258,7 +258,7 @@
    "id": "gmail-29",
    "topic": "blocker",
    "label": "official",
-   "claim": "Workspace admins can restrict Gmail so that only apps they configured as trusted get restricted or high-risk scope access.",
+   "claim": "Workspace admins can restrict Gmail so that only apps they have set to Trusted, or allowed for specific Google data, get restricted or high-risk access.",
    "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
    "quote": "only internal and third-party apps configured with a Trusted",
    "note": "The high-risk list includes gmail.send and gmail.readonly."
@@ -267,7 +267,7 @@
    "id": "gmail-30",
    "topic": "contact",
    "label": "official",
-   "claim": "For unapproved-scope problems, Google says to reply to the verification team's last email.",
+   "claim": "For help finding which unapproved permissions your app requests, Google says to reply to the verification team's last email.",
    "url": "https://support.google.com/cloud/answer/13463817",
    "quote": "directly responding to the last email that the verification team sent you",
    "note": ""
@@ -370,6 +370,60 @@
    "url": "https://support.google.com/cloud/answer/7454865",
    "quote": "verification might require several months for the app to complete",
    "note": null
+  },
+  {
+   "id": "gmail-42",
+   "topic": "limit",
+   "label": "official",
+   "claim": "Composio's default Gmail setup asks for the full mailbox permission, https://mail.google.com/, plus profile and contacts permissions.",
+   "quote": "The default Gmail auth config requests https://mail.google.com/",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "note": ""
+  },
+  {
+   "id": "gmail-43",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "The homepage of a production app must link to its terms of service and privacy policy.",
+   "quote": "as well as links to terms of service and a privacy policy",
+   "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+   "note": ""
+  },
+  {
+   "id": "gmail-44",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "Your app or website must state that it follows the Limited Use rules for Workspace data.",
+   "quote": "your use of the data complies with the Limited Use restrictions must be disclosed",
+   "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "note": ""
+  },
+  {
+   "id": "gmail-45",
+   "topic": "step",
+   "label": "official",
+   "claim": "Composio documents how to route the callback through your own domain with a small page that forwards it.",
+   "quote": "Append the original query without decoding and reconstructing its values.",
+   "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+   "note": ""
+  },
+  {
+   "id": "gmail-46",
+   "topic": "prerequisite",
+   "label": "official",
+   "claim": "Google says production apps must use a separate Cloud project from development and staging.",
+   "quote": "you must create separate projects in the Google Cloud Console for each deployment tier",
+   "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+   "note": ""
+  },
+  {
+   "id": "gmail-47",
+   "topic": "cost",
+   "label": "official",
+   "claim": "From 1 April 2027 Google bills Workspace API use above its daily free allowance on the Scaled Tier.",
+   "quote": "REST API usage is billed after exceeding daily no-charge allowances",
+   "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+   "note": "Google expects under 1% of developers to need more than the free Standard Tier."
   }
  ],
  "composio_guide": {

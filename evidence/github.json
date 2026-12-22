@@ -59,7 +59,7 @@
   {
    "id": "github-07",
    "topic": "step",
-   "claim": "With wildcard matching off, the redirect_uri must exactly match a registered callback URL.",
+   "claim": "With wildcard matching off, the redirect_uri must exactly match a registered callback URL, except that the port may differ for loopback addresses such as 127.0.0.1.",
    "label": "official",
    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
    "quote": "the redirect URL must exactly match the callback URL.",
@@ -113,7 +113,7 @@
   {
    "id": "github-13",
    "topic": "blocker",
-   "claim": "When an organization with OAuth app access restrictions enabled has not approved the app, the app can only access that organization's public resources.",
+   "claim": "Without the organisation's approval, the app can only reach that organisation's public resources.",
    "label": "official",
    "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
    "quote": "will only be able to access the organization's public resources.",
@@ -275,7 +275,7 @@
   {
    "id": "github-31",
    "topic": "blocker",
-   "claim": "A redirect address that isn't registered shows 'Be careful! The redirect_uri is not associated with this application.'",
+   "claim": "On 22 December 2026 an unregistered redirect address showed 'Be careful! The redirect_uri is not associated with this application.' GitHub's docs describe a different result: a return to the registered callback with error=redirect_uri_mismatch.",
    "label": "tested",
    "url": null,
    "quote": null,
@@ -289,6 +289,33 @@
    "url": null,
    "quote": null,
    "note": "The owner signed in and approved creating the app first."
+  },
+  {
+   "id": "github-33",
+   "topic": "step",
+   "label": "official",
+   "claim": "Composio's GitHub setup uses your own app only after you turn on 'Use your own developer credentials' and create the auth config.",
+   "quote": "review the scopes, and turn on Use your own developer credentials",
+   "url": "https://docs.composio.dev/toolkits/github",
+   "note": ""
+  },
+  {
+   "id": "github-34",
+   "topic": "limit",
+   "label": "official",
+   "claim": "Composio's default GitHub setup asks for seven scopes: repo, user, gist, notifications, project, workflow and codespace.",
+   "quote": "The default auth config requests repo , user , gist , notifications , project",
+   "url": "https://docs.composio.dev/toolkits/github",
+   "note": ""
+  },
+  {
+   "id": "github-35",
+   "topic": "step",
+   "label": "official",
+   "claim": "Composio also accepts your own GitHub App. The user must install it separately on the account or organisation.",
+   "quote": "You can bring your own GitHub App by configuring its client ID and client secret",
+   "url": "https://docs.composio.dev/toolkits/github",
+   "note": "Its permissions come from the app's own GitHub settings, not from auth config scopes."
   }
  ],
  "composio_guide": {

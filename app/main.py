@@ -14,6 +14,7 @@ from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.exceptions import HTTPException as NotThere
 from markdown_it import MarkdownIt
 
 from . import agent, db, directory
@@ -36,6 +37,31 @@ async def lifespan(_):
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 T = Jinja2Templates(directory=ROOT / "templates")
+
+class Head:
+    """Answers HEAD like GET without the body, so link checkers and previews don't see an error."""
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] != "HEAD" or scope["path"].endswith("/events"):
+            return await self.inner(scope, receive, send)
+
+        async def bare(m):
+            await send({**m, "body": b""} if m["type"] == "http.response.body" else m)
+        await self.inner({**scope, "method": "GET"}, receive, bare)
+
+
+app.add_middleware(Head)
+
+
+@app.exception_handler(NotThere)
+async def not_there(request: Request, e: NotThere):
+    if e.status_code != 404:
+        return JSONResponse({"error": e.detail}, e.status_code, headers=e.headers)
+    return page(request, "message.html", 404, title="We don't have that page", text="The link may be mistyped. Look up an app instead.")
+
 
 LABELS = {"tested": "Tested", "official": "Official source", "community": "Community report",
           "estimate": "Our estimate", "unknown": "Unknown", "unconfirmed": "Unconfirmed"}
@@ -102,8 +128,25 @@ T.env.filters["host"] = lambda u: re.sub(r"^https?://(www\.)?", "", u or "").spl
 T.env.filters["web"] = lambda u: u if u and re.match(r"https?://", u) else None
 
 
+DASHBOARD, QUICKSTART = "https://dashboard.composio.dev", "https://docs.composio.dev/docs/quickstart"  # both opened 2026-12-22
+T.env.globals.update(DASHBOARD=DASHBOARD, QUICKSTART=QUICKSTART)
+
+
+def typed_key(q):
+    """What someone typed, ready to match: "https://www.slack.com/x", "slack.com" and "Slack" find the same guide."""
+    host = re.fullmatch(r"(?:https?://)?(?:www\.)?([\w-]+(?:\.[\w-]+)+)(?:[/?#]\S*)?", q.strip(), re.I)
+    return directory.norm(host[1] if host else q)
+
+
 def page(req, name, status=200, **ctx):
     return T.TemplateResponse(req, name, ctx, status_code=status)
+
+
+def toolkit(g):
+    return g["directory"]["url"].rsplit("/", 1)[-1]
+
+
+T.env.globals["toolkit"] = toolkit
 
 
 def md(g):
@@ -120,14 +163,18 @@ def md(g):
     o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{ev(G['biggest_blocker_evidence'])}", "",
           "## Do you need your own app?", "", G["own_app_advice"], ""]
     if g["directory"]["status"] == "managed":
-        o += ["Fastest route, with Composio's managed app: create a Composio session, connect your test account, run one real action, then check the permissions cover what you need. No app to register and no review of your own. Composio says managed apps work in production, but provider rate limits are shared with its other customers, and users reconnect once if you move to your own app later. " + VS, ""]
+        o += ["Fastest route, with Composio's managed app: run the quickstart (" + QUICKSTART + "), ask your agent for one real task in this app, open the Connect Link it gives you and approve with a test account. Then check the permissions cover what you need. Our estimate: 15 to 30 minutes. No app to register and no review of your own. Composio says managed apps work in production, but provider rate limits are shared with its other customers, and users reconnect once if you move to your own app later. " + VS, ""]
     o += ["**The times and steps on this page are for setting up your own app.**", "", "## Before you start", ""]
     o += [f"- {p['item']}: {p['why']} (needed to {p['needed_for']}){ev(p['evidence'])}" for p in G["prerequisites"]]
     if g.get("attempt"):
         o += ["", "## What we tried ourselves", "", g["attempt"]]
     o += ["", "## Steps", ""]
+    if g["directory"]["status"] != "not_listed":
+        o += ["**The Composio side, for your own app** (our estimate: 10 minutes, within the times above)", "",
+              f"- In the Composio dashboard ({DASHBOARD}), open Auth Configs, click Create Auth Config, choose {g['directory']['name']} and use your own credentials.",
+              "- Copy the redirect URL it shows into your provider app. Paste the provider's client ID and secret back into Composio, then create the auth config.",
+              f"- Copy the auth config ID (like ac_1234abcd) and pass it whenever you create a session: `auth_configs={{\"{toolkit(g)}\": \"ac_...\"}}`. **Without the ID, you are testing Composio's app, not yours,** where it has one. {VS} To be sure, check that the sign-in screen shows your app's name.", ""]
     o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; {s['stage']}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}" for n, s in enumerate(G["steps"], 1)]
-    o += ["", f"Easy to miss: after saving your app in Composio, copy the auth config ID and pass it when you create a session. Without it, Composio keeps using its managed app where one exists. {VS}"]
     o += ["", "## Approval", "", G["approval_trigger"]["text"] + ev(G["approval_trigger"]["evidence"]), "", "What to submit:", ""]
     o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_submit"]] or ["- Nothing found"]
     o += ["", "Common reasons for rejection:", ""]
@@ -162,7 +209,7 @@ def new(request: Request, q: str = Form(""), again: str = Form("")):
     if not 2 <= len(q) <= 120:
         return page(request, "message.html", 400, title="Type an app name or website", text="Use 2 to 120 characters, for example Granola or granola.ai.")
     if not again:
-        key = directory.norm(q)
+        key = typed_key(q)
         for g in library():
             if key in {directory.norm(g["app"]), g["slug"], directory.norm(re.sub(r"^https?://(www\.)?|/.*$", "", g["website"] or ""))} | set(g.get("aliases", [])):
                 return RedirectResponse(f"/g/{g['slug']}", 303)
@@ -258,6 +305,8 @@ def approach(request: Request):
 @app.get("/llms.txt", response_class=PlainTextResponse)
 def llms(request: Request):
     b = str(request.base_url)
+    if request.headers.get("x-forwarded-proto") == "https":  # Railway ends the secure connection before us
+        b = b.replace("http://", "https://", 1)
     return "# Greenlit\n\n> How to set up your own OAuth app with a provider and get it approved.\n\n" + "".join(f"- [{g['app']}]({b}g/{g['slug']}.md): {g['guide']['headline']}\n" for g in library())
 
 

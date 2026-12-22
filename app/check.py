@@ -91,15 +91,34 @@ PARENTS = {"linkedin": ["microsoft"], "github": ["microsoft"], "slack": ["salesf
            "jira": ["atlassian"], "confluence": ["atlassian"], "trello": ["atlassian"]}
 
 
+SECOND = {"co", "com", "org", "net", "gov", "ac"}  # as in example.co.uk
+# Anyone can publish under these, so the name in front proves nothing.
+SHARED = {"github.io", "medium.com", "pages.dev", "vercel.app", "netlify.app", "herokuapp.com", "blogspot.com", "wordpress.com",
+          "substack.com", "web.app", "notion.site", "workers.dev", "railway.app", "googleusercontent.com", "githubusercontent.com"}
+# Documentation hosts where companies keep their own docs, as in example.readme.io.
+DOC_HOSTS = {"readme.io", "gitbook.io", "zendesk.com", "helpscoutdocs.com", "freshdesk.com", "intercom.help", "stoplight.io", "redoc.ly", "mintlify.app"}
+
+
+def site(url: str) -> str:
+    """The part of an address that someone has to own: docs.example.co.uk becomes example.co.uk."""
+    parts = (urlparse(url if "://" in url else "https://" + url).hostname or "").lower().split(".")
+    return ".".join(parts[-3:] if len(parts) > 2 and parts[-2] in SECOND and len(parts[-1]) == 2 else parts[-2:])
+
+
 def is_official(url: str, name: str, website: str | None) -> bool:
-    """True when a part of the page's host is the provider's own name, as in docs.example.com or example.readme.io."""
-    host = lambda u: (urlparse(u if "://" in u else "https://" + u).hostname or "").removeprefix("www.")
+    """True when the site belongs to the provider by name (docs.example.com, example.dev), or is its own space on a docs host."""
+    plain = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
     first = re.split(r"[^a-z0-9]+", name.lower())[0]
-    known = {re.sub(r"[^a-z0-9]", "", name.lower()), *PARENTS.get(first, [])}
-    if website:
-        parts = host(website).split(".")
-        known.add(parts[-3] if len(parts) > 2 and len(parts[-2]) <= 3 else parts[-2] if len(parts) > 1 else parts[0])
-    return bool(known & {re.sub(r"[^a-z0-9]", "", p) for p in host(url).split(".")[:-1]} - {"", "co", "com", "app"})
+    known = {plain(name), *PARENTS.get(first, [])} - {"", "co", "com", "app"}
+    mine, home = site(url), site(website) if website else ""
+    if home and home not in SHARED | DOC_HOSTS:
+        known.add(plain(home.split(".")[0]))
+    if mine in SHARED:
+        return False
+    if mine in DOC_HOSTS:
+        host = urlparse(url if "://" in url else "https://" + url).hostname or ""
+        return mine == home or plain(host.split(".")[0]) in known
+    return mine == home or plain(mine.split(".")[0]) in known
 
 
 def page_text(raw: str) -> str:
@@ -112,6 +131,8 @@ def page_text(raw: str) -> str:
 
 def quote_status(raw: str, quote: str) -> str:
     """found | not_found | unreadable"""
+    if raw.startswith("%PDF"):
+        return "unreadable"  # a PDF needs a different reader
     raw = show_emails(raw)
     body = re.sub(r"<(script|style)\b[\s\S]*?</\1>", " ", raw, flags=re.I)
     visible = _squash(re.sub(r"<[^>]+>", "", body))

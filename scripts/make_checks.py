@@ -15,19 +15,41 @@ rows = json.loads((ROOT / "checks/corrections.json").read_text())
 got = Counter(r["result"] for r in rows)
 guides = {k: json.loads((ROOT / f"library/{k}.json").read_text()) for k in NAMES}
 quotes = Counter(c["check"] for g in guides.values() for c in g["claims"])
-found = quotes["found"] + quotes["found_in_browser"]
+found = quotes["found"] + quotes["found_in_browser"] + quotes["found_in_reader"]
+full = json.loads((ROOT / "checks/full_review.json").read_text())
+all_ = Counter(r["result"] for r in full)
+added = sum(len(g["claims"]) for g in guides.values()) - len(full)
 
 out = [f"""# What we checked
 
-Guides like these go wrong quietly, so we checked them in three ways. This page shows what held up, what we had to fix and what we still don't know.
+Guides like these go wrong quietly, so we checked them in four ways. This page shows what held up, what we had to fix and what we still don't know.
 
 | Check | How | Result |
 |---|---|---|
 | Every quote | Our code reopened each cited page and searched for the exact words | {found} of {found + quotes['not_found']} quotes found, {quotes['found_in_browser']} of them only after opening the page in a real browser |
 | {len(rows)} key claims | A separate AI reviewer saw only the claim and its link, not our guide | {got['confirmed']} confirmed, {got['partly']} corrected, {got['wrong']} wrong |
+| All {len(full)} claims, and every step | Before finishing, five more AI reviewers each took one guide and reopened its sources | {all_['confirmed']} confirmed, {all_['reword']} reworded, {all_['wrong']} wrong. {all_['cant_confirm']} can't be checked from outside: most are our own setup attempts. The steps had real errors, listed below |
 | Real setup attempts | We follow the guide ourselves | """ + (ROOT / "checks/attempts_summary.txt").read_text().strip() + f""" |
 
 **The main lesson: a matching quote is not enough.** All {len(rows)} reviewed claims have a quote that is on the cited page. The reviewer still found {got['partly']} that said too much, usually because we had dropped an exception. So a found quote shows where a claim came from, and it takes a second reader to show that the claim is right.
+
+## The full review: the claims held up better than the steps
+
+We had checked claims closely and steps too little. No claim turned out to be false, but the reviewers found steps that were wrong or missing. We reopened the source for each one, then fixed it:
+
+| Guide | What was wrong or missing | What changed |
+|---|---|---|
+| All five | Passing the auth config ID sat in a note after the steps. All five first-time readers got stuck there, and a test could pass on Composio's app instead of yours | A box at the start of the steps, with the exact code |
+| QuickBooks | The sandbox address ended in /v3, and we said to enter it in the wrong place | Composio's address, entered when you connect |
+| QuickBooks | Nothing on the insurance Intuit's terms require, or its ban on using customer data for evaluation and analytics | Both are in the steps |
+| Slack | "Choose bot or user" didn't say that each needs a different Composio toolkit | The first step says which is which |
+| Slack | "2 to 12 weeks". Slack gives no minimum, and its figures are estimates | "Up to 2 weeks, then up to 10 weeks" |
+| Gmail | Composio's default setup asks for full mailbox access, which means Google's long review | The step says to remove it first |
+| Gmail | No separate production project, terms of service link or Limited Use statement | All three are in the steps |
+| LinkedIn | Step 1 used a form that asks for a client ID, before the step that creates the app | Moved to after you have the ID |
+| GitHub | The restricted-organisation test needs a second account and the "repo" scope | Both are in the step |
+
+These fixes added {added} new sourced claims. The live agent changed too: one refused search could end a whole run, and a web page could plant a link in a guide. Both are fixed and tested.
 
 ## Our real setup attempt: GitHub
 
@@ -76,6 +98,10 @@ for k, name in NAMES.items():
         if r["id"].startswith(k + "-"):
             host = r["url"].split("/")[2].removeprefix("www.")
             out.append(f"| {cell(r['claim'])} | [{host}]({r['url']}) | **{RESULT[r['result']]}** | {cell(r['why'])} | {cell(r['now']) or 'Nothing'} |")
+out.append("\n### Reworded in the full review\n\n| Before | Why | Now |\n|---|---|---|")
+for r in full:
+    if r["result"] == "reword":
+        out.append(f"| {cell(r['before'])} | {cell(r['why'])} | {cell(r['now'])} |")
 live = json.loads((ROOT / "checks/live/result.json").read_text())
 n = Counter(r["result"] for r in live)
 runs = json.loads((ROOT / "checks/live/runs.json").read_text())

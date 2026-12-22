@@ -2,7 +2,7 @@
  "app": "QuickBooks",
  "website": "https://quickbooks.intuit.com",
  "guide": {
-  "headline": "You can test in a free sandbox today. Connecting any real company, even your own, needs Intuit to approve an app assessment first.",
+  "headline": "You can test in a free sandbox today. With your own app, connecting any real company, even yours, needs Intuit to approve an app assessment first.",
   "biggest_blocker": "Production keys appear only after Intuit approves your app assessment questionnaire. This applies to private, unlisted apps too. If you are sent to manual review, Intuit publishes no wait time.",
   "biggest_blocker_evidence": [
    "quickbooks-04",
@@ -36,7 +36,7 @@
    "wait_min_days": 0.0,
    "wait_max_days": null,
    "wait_text": "Minutes, or unknown if reviewed by hand",
-   "wait_note": "A status typically appears within five minutes, but it may not be an approval. Intuit gives no time for manual review. One integration vendor suggests budgeting 1 to 3 weeks.",
+   "wait_note": "A status typically appears within five minutes, but it may not be an approval. Intuit gives no time for manual review. One integration vendor suggests budgeting 1 to 3 weeks. Getting insurance is not included.",
    "wait_source": "official",
    "evidence": [
     "quickbooks-04",
@@ -97,6 +97,14 @@
     "evidence": [
      "quickbooks-24"
     ]
+   },
+   {
+    "item": "Liability insurance",
+    "why": "Intuit's terms require professional, cyber and general liability cover, at your own cost, for as long as you use the platform and three years after.",
+    "needed_for": "launch",
+    "evidence": [
+     "quickbooks-29"
+    ]
    }
   ],
   "steps": [
@@ -133,32 +141,35 @@
    },
    {
     "title": "Connect the sandbox company",
-    "detail": "Copy the development client ID and client secret from your Intuit app into your QuickBooks auth settings in Composio. Set the API base URL to https://sandbox-quickbooks.api.intuit.com/v3. Connect, choose the sandbox company, and read one record. Development keys do not work with real companies.",
+    "detail": "In Composio, create a QuickBooks auth config with your own credentials. In Intuit's App dashboard, open your app, choose Keys and credentials, then Development, and turn on Show credentials. Paste that client ID and secret into Composio, use the same scopes as your Intuit app, and copy the auth config ID. When you start the connection, enter https://sandbox-quickbooks.api.intuit.com as the base URL, with nothing after it. Choose the sandbox company and read one record. Development keys do not work with real companies.",
     "stage": "test",
     "who": "you",
     "link": "https://developer.intuit.com/app/developer/qbo/docs/get-started/get-client-id-and-client-secret",
     "evidence": [
      "quickbooks-03",
-     "quickbooks-04"
+     "quickbooks-04",
+     "quickbooks-28"
     ]
    },
    {
-    "title": "Write your policy pages and AI disclosure",
-    "detail": "Draft the End User License Agreement and Privacy Policy, and publish them at public URLs. List each external AI provider, what QuickBooks data stays in agent memory or logs and for how long, and which records the agent can create, modify or delete without approval. Confirm that no Intuit data is used to train or fine-tune models.",
+    "title": "Get insurance, policy pages and an AI disclosure ready",
+    "detail": "Draft the End User License Agreement and Privacy Policy, and publish them at public URLs. List each external AI provider, what QuickBooks data stays in agent memory or logs and for how long, and which records the agent can create, modify or delete without approval. Confirm that no Intuit data is used for training, fine-tuning, evaluation, analytics or product improvement, by you or your AI provider. Intuit's terms also require liability insurance, so ask an insurer for a quote now.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/platform-requirements",
     "evidence": [
      "quickbooks-05",
      "quickbooks-23",
-     "quickbooks-24"
+     "quickbooks-24",
+     "quickbooks-29",
+     "quickbooks-30"
     ]
    },
    {
     "title": "Fill in the production app details",
-    "detail": "Bring your developer account profile up to date. Then enter the End User License Agreement and Privacy Policy URLs, host domain, launch, disconnect and connect/reconnect URLs, categories, regulated industries and hosting regions. Intuit says this takes about 30 minutes.",
+    "detail": "Bring your developer account profile up to date. Then enter the End User License Agreement and Privacy Policy URLs, host domain, launch, disconnect and connect/reconnect URLs, categories, regulated industries and hosting regions. Launch is where users land from QuickBooks, and the other two are your pages for disconnecting and connecting again. Intuit says this form takes about 30 minutes, once those pages work.",
     "stage": "launch",
-    "who": "you",
+    "who": "prepare",
     "link": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
     "evidence": [
      "quickbooks-05"
@@ -176,7 +187,7 @@
    },
    {
     "title": "Check the assessment status",
-    "detail": "Look at your app dashboard. A status typically appears within five minutes, but that is not a promise of approval. If the assessment is rejected, Intuit reviews your answers manually. The app cannot add new connections during that review.",
+    "detail": "Look at your app dashboard. A status typically appears within five minutes, but that is not a promise of approval. If Intuit asks for changes, fix them and submit again. If the assessment is rejected, send what Intuit asks for so its manual review can start. The app cannot add new connections until that ends.",
     "stage": "launch",
     "who": "you",
     "link": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ",
@@ -187,14 +198,15 @@
    },
    {
     "title": "Switch to production keys and connect a real company",
-    "detail": "After approval, copy the production client ID and secret into your auth settings in Composio. Add the redirect URL from the Composio dashboard to the production redirect URIs; it must use https. Remove the sandbox base URL. Connect your own real company first, then invite users.",
+    "detail": "After approval, open Keys and credentials in Intuit's App dashboard, choose Production, and copy that client ID and secret into your Composio auth config. Add the redirect URL from the Composio dashboard to the production redirect URIs; it must use https. Start a new connection, and use Intuit's production address, not the sandbox one. Connect your own real company first, then invite users.",
     "stage": "launch",
     "who": "you",
     "link": "https://developer.intuit.com/app/developer/qbo/docs/get-started/get-client-id-and-client-secret",
     "evidence": [
      "quickbooks-03",
      "quickbooks-04",
-     "quickbooks-10"
+     "quickbooks-10",
+     "quickbooks-28"
     ]
    },
    {
@@ -210,7 +222,7 @@
    },
    {
     "title": "Optional: apply for a store listing",
-    "detail": "Skip this if you market the app privately. A listing adds technical, security and marketing reviews. Intuit's estimates, none guaranteed: an email within 2 business days; a technical response 10 business days after you confirm readiness; a security review of up to 30 business days from the start of the scan; and marketing review 5 business days after security approval. One developer, quoted second-hand, was still in technical review after about 1 month and 10 days. Ask Intuit which paid tier you need, because its FAQ says Silver in one place and Gold or Platinum in another.",
+    "detail": "Skip this if you market the app privately. A listing adds technical, security and marketing reviews. Intuit's estimates, none guaranteed: an email within 2 business days; a technical response 10 business days after you confirm readiness; a security review of up to 30 business days from the start of the scan; and marketing review 5 business days after security approval. One developer, quoted second-hand, was still in technical review after about 1 month and 10 days. You need the Silver tier or above: Intuit's program guide lets Silver, Gold and Platinum list, and the free Builder tier cannot. One line in its FAQ mentions only Gold and Platinum, so confirm before you pay.",
     "stage": "launch",
     "who": "you",
     "link": "https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review",
@@ -219,7 +231,8 @@
      "quickbooks-14",
      "quickbooks-15",
      "quickbooks-16",
-     "quickbooks-19"
+     "quickbooks-19",
+     "quickbooks-31"
     ]
    }
   ],
@@ -256,9 +269,10 @@
     "evidence": []
    },
    {
-    "text": "Using Intuit content or user data to train or fine-tune AI models is forbidden, whether you do it or a third party does.",
+    "text": "Using Intuit customer data for training, fine-tuning, evaluation, analytics or product improvement, whether you do it or a third party does.",
     "evidence": [
-     "quickbooks-23"
+     "quickbooks-23",
+     "quickbooks-30"
     ]
    },
    {
@@ -294,11 +308,12 @@
     ]
    },
    {
-    "see": "Your AI provider, or your own team, may train on user data.",
-    "do": "Turn that off for all QuickBooks data before you submit. Intuit's terms forbid training or fine-tuning AI models on it.",
+    "see": "Your AI provider, or your own team, may use QuickBooks data to train, test or improve something.",
+    "do": "Turn that off before you submit. Intuit bars training, fine-tuning, evaluation, analytics and product improvement on its customers' data. So run your own agent tests on the sandbox, which holds sample data, and never on customer data.",
     "contact": null,
     "evidence": [
-     "quickbooks-23"
+     "quickbooks-23",
+     "quickbooks-30"
     ]
    },
    {
@@ -324,11 +339,11 @@
    "subject": "App assessment questions for [app name], a private AI app",
    "body": "Hello Intuit Developer team,\n\nI am preparing the app assessment for [app name] (app ID: [app ID]). It is a private, unlisted app from [company name], based in [country]. It is an AI agent that helps users [main task] with their QuickBooks Online data.\n\nThe app uses the scope [scope name]. Users connect through Composio, an integration platform that [stores] the OAuth tokens for us. Our external AI provider is [provider name]. We [do not] use QuickBooks data to train or fine-tune AI models.\n\nCould you please help with three questions?\n\n1. If our assessment goes to manual review, how long does it usually take?\n2. Do we need any extra approval or documents because Composio stores the tokens for our app?\n3. Can a developer based in [country] get production keys, and do any extra terms apply?\n\nWe hope to launch on [target date]. I am happy to send more detail.\n\nThank you,\n[your name]\n[your role, company name]\n[your email]"
   },
-  "next_action": "Create an Intuit Developer account and connect your agent to the included sandbox company.",
+  "next_action": "Try your agent through Composio's managed app first. If you need your own app, create an Intuit Developer account and connect the included sandbox company.",
   "unknowns": [
    "How long manual review takes after a rejected assessment or follow-up questions. Intuit publishes no figure.",
    "Common reasons for rejection. Intuit publishes requirements only.",
-   "Which paid tier allows a store listing. Intuit's FAQ says Silver avoids a delisting, but also says listing is for Gold and Platinum partners.",
+   "Whether Gold is needed for a store listing. Intuit's program guide allows it from Silver; one FAQ line mentions only Gold and Platinum.",
    "Whether unlisted production apps have a cap on connections. We found none stated. One Intuit page says apps with over 500 connections are reviewed every year; another says all apps are.",
    "Whether developers outside the US, UK, Australia and Canada can get production keys or a listing, and on what terms.",
    "Whether a platform such as Composio may hold tokens for your own app without extra approval. Intuit's terms require processor agreements and disclosure, but we found no specific approval process.",
@@ -410,7 +425,7 @@
   {
    "id": "quickbooks-08",
    "topic": "review_wait",
-   "claim": "Intuit publishes no wait time for the manual review that follows a rejected assessment, during which the app cannot add new connections.",
+   "claim": "Intuit publishes no wait time for the manual review that follows a rejected assessment. The app cannot add new connections until you send what Intuit asks for and it finishes the review.",
    "label": "unknown",
    "url": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ",
    "quote": "manually review your answers, your app will not be able to add",
@@ -510,7 +525,7 @@
   {
    "id": "quickbooks-18",
    "topic": "limit",
-   "claim": "Apps listed on the store, and any app with over 500 connections, are reviewed by Intuit annually.",
+   "claim": "Intuit reviews the security of store-listed apps, and of any app with over 500 connections, every year. Another Intuit page says every app on the platform has a yearly security review.",
    "label": "official",
    "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/security-requirements",
    "quote": "and any app with over 500 connections, will be reviewed by Intuit",
@@ -520,7 +535,7 @@
   {
    "id": "quickbooks-19",
    "topic": "cost",
-   "claim": "An app already listed while on the free Builder tier stays temporarily but is subject to removal unless the developer subscribes to Silver; the same FAQ also says listing is available to Gold and Platinum partners.",
+   "claim": "An app already listed while on the free Builder tier stays temporarily, but must move to Silver to avoid being removed.",
    "label": "official",
    "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq",
    "quote": "To avoid a delisting, you must subscribe to Silver.",
@@ -606,6 +621,46 @@
    "quote": "MCP helps to set up your developer workspace, create an app",
    "note": "Vendor statement, not tested. Account sign-up, terms acceptance and the assessment remain human steps (inference).",
    "check": "found_in_browser"
+  },
+  {
+   "id": "quickbooks-28",
+   "topic": "step",
+   "claim": "For a sandbox connection, Composio takes https://sandbox-quickbooks.api.intuit.com as the base URL, entered when you start the connection.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/quickbooks",
+   "quote": "pass https://sandbox-quickbooks.api.intuit.com as the URL/base URL when initiating the connection",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "quickbooks-29",
+   "topic": "cost",
+   "claim": "Intuit's terms require professional, cyber and general liability insurance while you use the platform and for three years after.",
+   "label": "official",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/legal-agreements/intuit-terms-of-service-for-intuit-developer-services",
+   "quote": "you must maintain, at your own expense, professional liability, cyber liability, general liability",
+   "note": "Section 16.4. Product liability too, if it applies.",
+   "check": "found_in_browser"
+  },
+  {
+   "id": "quickbooks-30",
+   "topic": "blocker",
+   "claim": "Intuit bars using its customer data for model training, fine-tuning, model improvement, evaluation, analytics or product improvement.",
+   "label": "official",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/platform-requirements",
+   "quote": "for model training, fine-tuning, model improvement, evaluation, analytics, or product improvement",
+   "note": "",
+   "check": "found_in_browser"
+  },
+  {
+   "id": "quickbooks-31",
+   "topic": "cost",
+   "claim": "Marketplace listing is optional for the Silver, Gold and Platinum tiers. The free Builder tier cannot list.",
+   "label": "official",
+   "url": "https://static.developer.intuit.com/resources/Intuit_App_Partner_Program_Guide.pdf",
+   "quote": "Marketplace listing is optional for Silver, Gold and Platinum Tier partners.",
+   "note": "",
+   "check": "found_in_reader"
   }
  ],
  "directory": {

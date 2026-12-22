@@ -91,13 +91,14 @@
   "steps": [
    {
     "title": "Choose between a GitHub App and an OAuth app",
-    "detail": "Do this first, because they are registered separately. GitHub generally prefers GitHub Apps: they have fine-grained permissions and access per repository. Pick one if your agent only needs chosen repositories, and set it to public before launch, because a private one can only be installed on the account that owns it. Pick an OAuth app if you need enterprise-level resources, or if your Composio setup asks for OAuth app credentials. The steps below are for an OAuth app.",
+    "detail": "Do this first, because they are registered separately. GitHub generally prefers GitHub Apps: they have fine-grained permissions and access per repository. Pick one if your agent only needs chosen repositories, and set it to public before launch, because a private one can only be installed on the account that owns it. Pick an OAuth app if you need enterprise-level resources, or want the simpler setup. Composio accepts both, but with a GitHub App you must also send each user a link to install it. The steps below are for an OAuth app.",
     "stage": "test",
     "who": "you",
     "link": "https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app",
     "evidence": [
      "github-01",
-     "github-24"
+     "github-24",
+     "github-35"
     ]
    },
    {
@@ -111,16 +112,18 @@
     ]
    },
    {
-    "title": "Copy the redirect URL from Composio",
-    "detail": "Open the GitHub setup in the Composio dashboard and copy the redirect URL shown there. Do not take it from a guide or screenshot, since the published ones differ.",
+    "title": "Open the GitHub setup in Composio",
+    "detail": "In the Composio dashboard, open Auth Configs, click Create Auth Config and choose GitHub. Turn on 'Use your own developer credentials' and copy the redirect URL shown there. Keep the page open for step 5. Don't take the URL from a guide or screenshot, since Composio's own pages show more than one.",
     "stage": "test",
     "who": "you",
     "link": null,
-    "evidence": []
+    "evidence": [
+     "github-33"
+    ]
    },
    {
     "title": "Register the OAuth app",
-    "detail": "In GitHub, click your profile picture, then Settings, Developer settings, OAuth apps, New OAuth App. For a first app the button reads 'Register a new application'. Fill in the application name, Homepage URL and, if you like, a description; the name and description are public. Paste the Composio URL into Redirect URI (GitHub's docs call it the callback URL), character for character. You can add up to 10. Leave 'Allow wildcard matching' and 'Enable Device Flow' off unless you need them, and leave 'Expire user access tokens' on. Click Register application. We found no documented API for this, but an agent that can use your signed-in browser can fill in the form. Check it before it is submitted.",
+    "detail": "If a company should own the app, start from the organisation's settings instead of your own. In GitHub, click your profile picture, then Settings, Developer settings, OAuth apps, New OAuth App. For a first app the button reads 'Register a new application'. Fill in the application name, Homepage URL and, if you like, a description; the name and description are public. Paste the Composio URL into Redirect URI (GitHub's docs call it the callback URL), character for character. You can add up to 10. Leave 'Allow wildcard matching' and 'Enable Device Flow' off unless you need them, and leave 'Expire user access tokens' on. Click Register application. We found no documented API for this, but an agent that can use your signed-in browser can fill in the form. Check it before it is submitted.",
     "stage": "test",
     "who": "prepare",
     "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
@@ -137,18 +140,20 @@
    },
    {
     "title": "Put the client ID and secret into Composio",
-    "detail": "Open your new app in GitHub, copy the client ID, then click 'Generate a new client secret'. The app doesn't come with one. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Choose only the scopes your agent needs.",
+    "detail": "Open your new app in GitHub, copy the client ID, then click 'Generate a new client secret'. The app doesn't come with one. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Remove the scopes your agent doesn't need: Composio starts with seven. Private repositories need 'repo'. Then create the auth config and copy its ID.",
     "stage": "test",
     "who": "you",
     "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
     "evidence": [
      "github-09",
-     "github-29"
+     "github-29",
+     "github-33",
+     "github-34"
     ]
    },
    {
     "title": "Connect your own account",
-    "detail": "Start a connection from Composio, approve it in GitHub, then have your agent make one read call, such as listing your repositories. If you are testing your own sign-in code on your computer instead, register a callback on 127.0.0.1; the port you use can differ from the registered one.",
+    "detail": "Start a connection from Composio with your auth config ID, approve it in GitHub, then have your agent make one read call, such as listing your repositories. If you are testing your own sign-in code on your computer instead, register a callback on 127.0.0.1; the port you use can differ from the registered one.",
     "stage": "test",
     "who": "you",
     "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
@@ -161,7 +166,7 @@
     "title": "Decide who refreshes tokens",
     "detail": "From 5 January 2027, new OAuth apps on GitHub.com only support tokens that expire. If you connect through Composio, it says it stores and refreshes credentials, so you only build a prompt that asks users to reconnect when that fails. If you hold tokens yourself, save the access token, refresh token and expiry for each user, refresh before the eight hours run out, and save the new refresh token each time.",
     "stage": "launch",
-    "who": "agent",
+    "who": "prepare",
     "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
     "evidence": [
      "github-15",
@@ -183,7 +188,7 @@
    },
    {
     "title": "Test against a restricted organisation",
-    "detail": "Create a new GitHub organisation, where OAuth app restrictions are on by default, and add a private repository. Connect as a member and check that your agent cannot see that repository. Then request approval, approve it as an owner, and check that it can. Save screenshots for your user instructions.",
+    "detail": "Create a new GitHub organisation, where OAuth app restrictions are on by default, and add a private repository. Don't let that organisation own your app, or it is approved automatically. Use a second GitHub account that is a member but not an owner. Connect it with the 'repo' scope and check that your agent cannot see that repository. Then request approval, approve it as an owner, and check that it can. Save screenshots for your user instructions.",
     "stage": "launch",
     "who": "you",
     "link": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
@@ -257,7 +262,7 @@
   "blockers": [
    {
     "see": "A user has connected, but their organisation's private repositories are missing.",
-    "do": "The organisation has probably not approved your app. Ask the user to request approval from its owners, and send the owners your approval text.",
+    "do": "First check that you asked for the 'repo' scope. If you did, the organisation has probably not approved your app. Ask the user to request approval from its owners, and send the owners your approval text.",
     "contact": "The customer's GitHub organisation owner",
     "evidence": [
      "github-12",
@@ -273,7 +278,7 @@
     ]
    },
    {
-    "see": "GitHub says 'Be careful! The redirect_uri is not associated with this application.'",
+    "see": "GitHub says 'Be careful! The redirect_uri is not associated with this application.', or returns to your address with error=redirect_uri_mismatch.",
     "do": "Copy the redirect URL from the Composio dashboard again and make the Redirect URI in your GitHub app match it exactly.",
     "contact": null,
     "evidence": [
@@ -310,8 +315,7 @@
    "How long GitHub takes to review publisher verification or a Marketplace listing. We found no official figure and no first-hand report we could confirm.",
    "Whether an OAuth app can be created through an API, a manifest or URL parameters. We found this documented only for GitHub Apps.",
    "How GitHub creates the client secret and whether it is shown only once. We found no official page, so save it as soon as you see it.",
-   "Exactly when a refresh token lapses. One GitHub page says after six months without use; another says after six months.",
-   "Whether Composio accepts GitHub App credentials. We did not check this; ask Composio before you build."
+   "Exactly when a refresh token lapses. One GitHub page says after six months without use; another says after six months."
   ]
  },
  "claims": [
@@ -378,7 +382,7 @@
   {
    "id": "github-07",
    "topic": "step",
-   "claim": "With wildcard matching off, the redirect_uri must exactly match a registered callback URL.",
+   "claim": "With wildcard matching off, the redirect_uri must exactly match a registered callback URL, except that the port may differ for loopback addresses such as 127.0.0.1.",
    "label": "official",
    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
    "quote": "the redirect URL must exactly match the callback URL.",
@@ -438,7 +442,7 @@
   {
    "id": "github-13",
    "topic": "blocker",
-   "claim": "When an organization with OAuth app access restrictions enabled has not approved the app, the app can only access that organization's public resources.",
+   "claim": "Without the organisation's approval, the app can only reach that organisation's public resources.",
    "label": "official",
    "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
    "quote": "will only be able to access the organization's public resources.",
@@ -618,7 +622,7 @@
   {
    "id": "github-31",
    "topic": "blocker",
-   "claim": "A redirect address that isn't registered shows 'Be careful! The redirect_uri is not associated with this application.'",
+   "claim": "On 22 December 2026 an unregistered redirect address showed 'Be careful! The redirect_uri is not associated with this application.' GitHub's docs describe a different result: a return to the registered callback with error=redirect_uri_mismatch.",
    "label": "tested",
    "url": null,
    "quote": null,
@@ -634,6 +638,36 @@
    "quote": null,
    "note": "The owner signed in and approved creating the app first.",
    "check": "not_applicable"
+  },
+  {
+   "id": "github-33",
+   "topic": "step",
+   "claim": "Composio's GitHub setup uses your own app only after you turn on 'Use your own developer credentials' and create the auth config.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/github",
+   "quote": "review the scopes, and turn on Use your own developer credentials",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "github-34",
+   "topic": "limit",
+   "claim": "Composio's default GitHub setup asks for seven scopes: repo, user, gist, notifications, project, workflow and codespace.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/github",
+   "quote": "The default auth config requests repo , user , gist , notifications , project",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "github-35",
+   "topic": "step",
+   "claim": "Composio also accepts your own GitHub App. The user must install it separately on the account or organisation.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/github",
+   "quote": "You can bring your own GitHub App by configuring its client ID and client secret",
+   "note": "Its permissions come from the app's own GitHub settings, not from auth config scopes.",
+   "check": "found"
   }
  ],
  "directory": {

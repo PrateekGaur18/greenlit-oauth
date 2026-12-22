@@ -560,6 +560,10 @@ LISTING = re.compile(r"marketplace|app ?store|app directory|app center|app galle
                      r"|\blist (your|the|an|this) (app|integration)|certif|appexchange|agentexchange", re.I)
 UNREVIEWED = re.compile(r"unlisted|unverified|unreviewed|unapproved|private(ly)?\b|not (yet )?(listed|verified|approved|reviewed|published)|testing|test users?"
                         r"|before (review|approval|verification|listing|publishing)|until (it is |you are )?(approved|verified|listed|reviewed)|development (tier|mode)", re.I)
+# Words that say something is blocked until a review is passed. A review that is merely described does not gate anyone.
+GATES = re.compile(r"\bbefore\b|\buntil\b|only (after|once|when)|cannot|can't|can not|not (be )?(able|allowed|permitted|available)|\bunless\b|\bwithout\b"
+                   r"|required (for|to|before)|requires?\b|must (first|be|pass|complete|submit|undergo|go through)|production (access|keys?|credentials?)"
+                   r"|(more|greater) than \d|over \d|exceeds?", re.I)
 OPEN = re.compile(r"without|not (need|require)|no (review|approval|verification)|unlisted|optional|n't (need|require)|n't required|not required"
                   r"|any (workspace|account|user|organi[sz]ation|team|portal)|immediately|self[- ]serve|right away", re.I)
 REVIEWS = re.compile(r"review|approv|verif|assess|audit|respon[sd]|submi", re.I)
@@ -585,21 +589,53 @@ def wait_holds(f, by):
     return bool(about) and numbers(f["wait_text"]) <= numbers(" ".join(said_by(c) for c in about))
 
 
+NO_PATH = "The exact clicks to create the app. No source we read gave them, so follow the provider's own page."
+
+
+def sourced_only(g, by):
+    """In a live guide, a step, requirement or blocker with no source behind it is a guess, so it is left out.
+    The one exception is copying the redirect URL from Composio, which this site knows from Composio's own docs."""
+    backed = lambda item: any(i in by and by[i]["label"] not in ("unknown", "unconfirmed") for i in item.get("evidence", []))
+    ours = lambda s: re.search(r"redirect|callback", f"{s['title']} {s['detail']}", re.I) and "composio" in f"{s['title']} {s['detail']}".lower()
+    g["steps"] = [s for s in g.get("steps", []) if backed(s) or ours(s)]
+    for k in ("prerequisites", "blockers", "approval_submit", "approval_rejections"):
+        g[k] = [x for x in g.get(k, []) if backed(x)]
+    if not any(MAKES.search(f"{s['title']} {s['detail']}") for s in g["steps"] if not ours(s)) and NO_PATH not in g["unknowns"]:
+        g["unknowns"].append(NO_PATH)
+
+
+def cited(g, claims):
+    """The evidence list shows what the guide rests on: the facts it cites, and what Composio's own page says."""
+    used = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                used.update(v) if k.endswith("evidence") else walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(g)
+    return [c for c in claims if c["id"] in used or c["label"] == "composio"]
+
+
 def enforce(g, claims):
     """The customer gate, held to the evidence. A review for a marketplace listing is not a review before customers can
     connect, and a number is not a wait unless a claim about review time states it. When we can't tell, the page says so."""
     by = {c["id"]: c for c in claims}
     g.setdefault("unknowns", [])
+    sourced_only(g, by)
     real = lambda c: c["label"] in ("official", "tested", "community")
     had = g.get("customer_gate") or {}
     gate = {"review_before_customers": had.get("review_before_customers", "not_found"), "what": had.get("what", ""),
             "unlisted_limits": had.get("unlisted_limits", ""), "listing_review": had.get("listing_review", ""),
             "evidence": [i for i in had.get("evidence", []) if i in by]}
     proof, T, L = [by[i] for i in gate["evidence"] if real(by[i])], g["test"], g["launch"]
-    listed = [c for c in (by[i] for i in dict.fromkeys(gate["evidence"] + L["evidence"]) if i in by) if real(c) and LISTING.search(said_by(c))]
     answer = gate["review_before_customers"]
-    if answer == "yes" and not any(REVIEWS.search(said_by(c)) and not LISTING.search(said_by(c)) for c in proof):
-        answer = "not_found"  # the only review cited is for a listing
+    about_listing = lambda c: LISTING.search(said_by(c) + " " + urlparse(c.get("url") or "").path.replace("-", " "))
+    listed = [c for c in (by[i] for i in dict.fromkeys(gate["evidence"] + L["evidence"]) if i in by) if real(c) and about_listing(c)]
+    if answer == "yes" and not any(REVIEWS.search(said_by(c)) and GATES.search(said_by(c)) and not about_listing(c) for c in proof):
+        answer = "not_found"  # the only review cited is for a listing, or nothing says it blocks customers
     if answer == "no" and not any(OPEN.search(said_by(c)) for c in proof):
         answer = "not_found"  # nothing cited says customers can connect without one
     cited = numbers(" ".join(said_by(by[i]) for i in dict.fromkeys(gate["evidence"] + L["evidence"]) if i in by))
@@ -613,8 +649,8 @@ def enforce(g, claims):
     listing_wait = L["wait_text"] if L["wait_source"] in ("official", "community") and listed and DURATION.search(L["wait_text"]) else ""
     if answer != "yes" and listed and not gate["listing_review"]:
         gate["listing_review"] = listed[0]["claim"] + (f" Wait: {listing_wait}." if listing_wait else "")
-    if T["wait_source"] == "no_review":
-        T["wait_text"] = "No review found for this stage"
+    if T["wait_source"] in ("no_review", "not_stated"):  # trying it yourself: with no sourced wait, none was found
+        T.update(wait_min_days=None, wait_max_days=None, wait_text="No review found for this stage", wait_source="no_review", wait_note=None)
     if answer == "not_found":
         gate.update(what=NO_GATE, evidence=[])
         L.update(difficulty="Medium", rule="Rated Medium for now: we could not establish what a developer must pass before customers can connect.")
@@ -628,7 +664,7 @@ def enforce(g, claims):
         L.update(wait_min_days=None, wait_max_days=None, wait_text="No review needed", wait_source="no_review",
                  wait_note=gate["what"] or None)
     elif L["wait_source"] in ("official", "community") and (not wait_holds(L, by) or all(
-            LISTING.search(said_by(by[i])) for i in L["evidence"] if i in by and by[i].get("topic") == "review_wait")):
+            about_listing(by[i]) for i in L["evidence"] if i in by and by[i].get("topic") == "review_wait")):
         L.update(wait_min_days=None, wait_max_days=None, wait_text="Provider doesn't say", wait_source="not_stated",
                  wait_note="A review is required, but we found no published time for it.")
     gate["review_before_customers"] = answer
@@ -685,6 +721,7 @@ def run_job(run, query, anyway=False):
                                         f"{n['unreadable']} on pages we couldn't read")
         db.event(run, kind="phase", text="Writing your guide from the checked evidence")
         guide, listing = compose(r, who, claims, listing)
+        claims = cited(guide, claims)
         slug = f"{slugify(who['name'])}-{secrets.token_hex(3)}"
         body = build(who["name"], who["website"], guide, claims, listing, "live", rules=RULES, model=f"{r.reader} (finding pages), {r.writer} (reading and writing)",
                      light=r.writer in READERS, seconds=round(time.time() - t0), calls=r.calls, tokens=r.tokens, searches=min(r.searches, MAX_SEARCHES))

@@ -104,6 +104,7 @@ def get_guide(slug):
             agent.sourced_wait(g["guide"][k], g["claims"])
         agent.live_rules(g["guide"])
         agent.enforce(g["guide"], g["claims"])
+        g["claims"] = agent.cited(g["guide"], g["claims"])
         g["directory"] = directory.lookup(g["app"])
         g["old"] = True
     return {"slug": slug, **g}
@@ -164,6 +165,12 @@ def own_app(g):
     return "We could not match this name in Composio's directory, so we can't say. Search for the app there before you register anything."
 
 
+def theirs(g, s):
+    """Says so when a step rests only on Composio's page, which can lag behind the provider's own menus."""
+    labels = {c["label"] for c in g["claims"] if c["id"] in s["evidence"]}
+    return " (From Composio's page. If the menu has moved, search the provider's docs for the name.)" if labels == {"composio"} else ""
+
+
 def composio_says(g):
     """What Composio's own page for this app says. It can differ from Composio's general advice, so the page shows both."""
     return [c for c in g["claims"] if (c.get("url") or "").startswith("https://docs.composio.dev/toolkits/") and c["label"] not in ("unknown", "unconfirmed")]
@@ -171,18 +178,18 @@ def composio_says(g):
 
 # When Composio's managed app stops being enough. Each line is from the Composio page linked beside it, read 2026-12-22.
 MANAGED = [
-    ("It is shared, and Composio caps it.", "Composio limits calls to its managed apps for each organisation. A refused call returns HTTP 429 with error code 7800. "
-     "Limits are set per toolkit and are higher on higher plans. Your own app is not subject to them, though the provider's own limits still apply.", LIMITS),
+    ("It is shared, and Composio may cap it.", "Composio limits calls to its managed apps for each organisation. A refused call returns HTTP 429 with error code 7800. "
+     "Limits are set per toolkit, some toolkits have none, and they are higher on higher plans. Your own app is not subject to them, though the provider's own limits still apply.", LIMITS),
     ("Move early if you expect volume.", "Composio recommends your own app for higher volume, and setting it up early: users reconnect once when you move, "
      "so an earlier move means fewer people to reconnect.", VS),
     ("Permissions and approval belong to Composio's app.", "You do no review of your own, because the provider's approval sits with Composio's app, not with you. "
      "So you can adjust scopes only within what Composio's app is set up to request. If the provider blocks the sign-in after you add one (Google shows "
-     "\"This app is blocked\"), that scope is not approved for the managed app. Composio's advice then: ask its support, or use your own app and complete the provider's verification for it.", SCOPES),
-    ("Your logo does not need your own app.", "You can put your logo and name on Composio's Connect Link page while using a managed app. The provider's consent screen "
+     "\"This app is blocked\"), that scope may not be approved for the managed app. Composio's advice then: ask its support, or use your own app and complete the provider's verification for it.", SCOPES),
+    ("Your logo on Composio's page does not need your own app.", "You can put your logo and name on Composio's Connect Link page while using a managed app. The provider's consent screen "
      "still shows Composio's app. Changing that takes your own app.", BRAND),
 ]
 GATE = {"yes": "A review is required.", "no": "No review by the provider is required.", "not_found": ""}
-T.env.globals.update(own_app=own_app, composio_says=composio_says, GATE=GATE, MANAGED=MANAGED)
+T.env.globals.update(theirs=theirs, own_app=own_app, composio_says=composio_says, GATE=GATE, MANAGED=MANAGED)
 
 
 def page(req, name, status=200, **ctx):
@@ -228,7 +235,7 @@ def md(g):
               f"- Copy the redirect URL it shows into your provider app. Composio's docs show two, and both work: {REDIRECTS[0]} on its toolkit pages, {REDIRECTS[1]} on its newer pages. The provider and Composio must hold the same one. Paste the provider's client ID and secret back into Composio, then create the auth config.",
               "- Composio exchanges the sign-in code for tokens, stores them and refreshes them. You do not build that.",
               f"- Copy the auth config ID (like ac_1234abcd) and pass it whenever you create a session: `auth_configs={{\"{toolkit(g)}\": \"ac_...\"}}`. **Without the ID, you are testing Composio's app, not yours,** where it has one. {VS} To be sure, check that the sign-in screen shows your app's name.", ""]
-    o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; stage {1 if s['stage'] == 'test' else 2}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}" for n, s in enumerate(G["steps"], 1)]
+    o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; stage {1 if s['stage'] == 'test' else 2}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}{theirs(g, s)}" for n, s in enumerate(G["steps"], 1)]
     o += ["", "## Approval", ""]
     gate = G.get("customer_gate")
     if gate:

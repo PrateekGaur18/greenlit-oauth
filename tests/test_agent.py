@@ -14,8 +14,8 @@ FIN = dict(difficulty="Hard", rule="Review first.", hands_on_min_minutes=20, han
            wait_min_days=14, wait_max_days=14, wait_text="10 business days", wait_source="official", evidence=["e1", "nope"])
 GATE = dict(review_before_customers="yes", what="Every new app is reviewed first.", unlisted_limits="", listing_review="", evidence=["e1"])
 GUIDE = dict(headline="h", biggest_blocker="b", biggest_blocker_evidence=["e1"], own_app_advice="a", test=FIN, launch=FIN, customer_gate=GATE, prerequisites=[],
-             steps=[dict(title="t", detail="d", stage="test", who="you", link="javascript:alert(1)", evidence=[])],
-             approval_trigger=dict(text="x", evidence=[]), approval_submit=[], approval_rejections=[], blockers=[],
+             steps=[dict(title="t", detail="d", stage="test", who="you", link="javascript:alert(1)", evidence=["e2"])],
+             approval_trigger=dict(text="x", evidence=["e3", "e4", "e5"]), approval_submit=[], approval_rejections=[], blockers=[],
              message=dict(send_to="s", subject="s", body="b"), next_action="n", unknowns=[])
 OK = dict(status="ok", name="Example", website="https://example.com", reason="r", source_url=None, alternatives=[])
 

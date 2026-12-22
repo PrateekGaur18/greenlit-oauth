@@ -95,7 +95,10 @@ sign-in, identity, payment or legal acceptance. For the redirect URL when using 
 in the Composio dashboard, since the published ones differ. Put that step before the step that creates the app, \
 because the form asks for it. Do not write steps for work Composio does: exchanging the code for tokens, refreshing \
 tokens, PKCE, or building request headers. Claims labelled "composio" say how Composio connects this app: when they \
-name where the app or client is registered, follow that route. Leave `own_app_advice` as "".
+name where the app or client is registered, follow that route. If they name where the app or \
+client is registered, every step must belong to that route: leave out steps the provider describes for a different kind \
+of app, client or programme. Every step, requirement and blocker must cite a claim. One with no claim behind it is \
+removed, so do not invent a menu path. Leave `own_app_advice` as "".
 
 `headline` is the answer in at most 25 words. `next_action` is one thing to do today. `message` is a short, polite, \
 ready-to-send note to the provider about the most uncertain or blocking point, with [brackets] for what the developer \

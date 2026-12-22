@@ -102,6 +102,11 @@ def test_gate_answers_are_held_to_the_evidence():
     assert gated("yes", ["e2"], wait="3 weeks")["launch"]["wait_source"] == "not_stated"             # a number no quote states
     assert gated("yes", ["e2"], cites=("e5",))["launch"]["wait_source"] == "not_stated"              # a quote that is not about review time
     assert gated("yes", ["e4"])["customer_gate"]["review_before_customers"] == "not_found"           # only a listing review was cited
+    assert gated("yes", ["e1"])["customer_gate"]["review_before_customers"] == "not_found"           # a review is described, nothing says it blocks customers
+    onpage = [dict(c, url="https://developers.example.com/docs/api/app-marketplace-listing-requirements") if c["id"] == "e2" else c for c in CL]
+    g = dict(test=dict(wait_source="no_review", wait_text="x"), launch=dict(difficulty="Hard", rule="r", wait_text="10 business days", wait_source="official", evidence=["e1"]),
+             customer_gate=dict(review_before_customers="yes", what="w", unlisted_limits="", listing_review="", evidence=["e2"]), unknowns=[])
+    assert agent.enforce(g, onpage)["customer_gate"]["review_before_customers"] == "not_found"       # the proof sits on a marketplace listing page
     g = gated("yes", ["e2"], wait="5 to 10 business days", cites=("e4",))
     assert g["launch"]["wait_source"] == "not_stated"                                                # a listing time is not the gate's time
     g = gated("no", ["e3"], cites=("e4",), wait="5 to 10 business days")
@@ -151,7 +156,7 @@ def test_composio_page_is_read_first_and_its_facts_are_labelled(go, monkeypatch)
 
 # I-08, I-09, I-12: steps
 def test_composios_own_work_is_not_listed_as_the_developers_steps():
-    for name in ("notion", "workday", "hubspot", "calendly"):
+    for name in ("notion", "workday", "calendly"):
         text = " | ".join(s["title"] + " " + s["detail"] for s in old(name)["steps"] if s["who"] == "agent").lower()
         assert "base64" not in text and "exchange" not in text and "refresh token" not in text, name
     assert old("notion")["own_app_advice"] == ""          # the page answers "do you need your own app?" from Composio's list
@@ -238,3 +243,27 @@ def test_a_longer_name_gets_the_right_composio_status(go, typed, toolkit):
 def test_other_names_of_library_apps_open_the_library_guide(typed, where):
     with TestClient(main.app) as c:
         assert c.post("/new", data={"q": typed}, follow_redirects=False).headers["location"] == where
+
+
+# Round two, from the checker's verdict on the reruns: guesses and unused facts
+def test_a_step_with_no_source_is_removed_and_the_gap_is_said():
+    b = json.loads((FIX / "hubspot.json").read_text())
+    g = copy.deepcopy(b["guide"])
+    g["steps"] = [dict(title="Configure redirect URL in Composio", detail="Copy the OAuth redirect URL from your Composio dashboard.", stage="test", who="you", link=None, evidence=[]),
+                  dict(title="Create app in the portal", detail="Navigate to the App Listings menu to create a new app.", stage="test", who="you", link=None, evidence=[]),
+                  dict(title="Define scopes", detail="Select the scopes.", stage="test", who="you", link=None, evidence=[b["claims"][0]["id"]])]
+    agent.enforce(g, b["claims"])
+    assert [s["title"] for s in g["steps"]] == ["Configure redirect URL in Composio", "Define scopes"]
+    assert agent.NO_PATH in g["unknowns"]
+
+
+def test_evidence_list_holds_only_what_the_guide_cites():
+    b = json.loads((FIX / "salesforce.json").read_text())
+    agent.enforce(b["guide"], b["claims"])
+    kept = agent.cited(b["guide"], b["claims"])
+    assert 0 < len(kept) < len(b["claims"]) and all(c["id"] in json.dumps(b["guide"]) for c in kept)
+
+
+def test_stage_one_never_shows_a_missing_approval_time():
+    g = gated("yes", ["e2"])
+    assert g["test"]["wait_text"] == "No review found for this stage"

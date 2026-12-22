@@ -69,7 +69,7 @@ TOOLS = [
     }, ["status", "name", "website", "reason", "source_url", "alternatives"])]
 CLAIMS = {"type": "object", "properties": {"claims": {"type": "array", "items": flat(Claim.model_json_schema())}}, "required": ["claims"]}
 CLAIMS["properties"]["claims"]["items"]["required"] = ["topic", "claim", "label", "url", "quote", "about"]
-RULES = 7  # raised when the code rules below change, so guides written under older rules are not offered as current
+RULES = 8  # raised when the code rules below change, so guides written under older rules are not offered as current
 
 
 class Stop(Exception):
@@ -621,6 +621,7 @@ REVIEW_TOPICS = ("review_trigger", "review_submission", "review_wait", "rejectio
 BUILDS = re.compile(r"(implement|integrat|generat|build|send|us)\w* [^.]{0,30}(PKCE|code[ _](challenge|verifier))|PKCE[^.]{0,30}implement\w*"
                     r"|exchang\w* (the |this |that |an? |your )?(temporary |authori[sz]ation )?code|base64|authori[sz]ation header"
                     r"|(stor|sav|persist)\w* [^.]{0,40}\b(access|refresh|oauth)? ?tokens?\b|storage (for|of) [^.]{0,40}tokens?\b", re.I)
+APP_ONLY = re.compile(r"(toggle|turn|switch|enabl)\w* (on )?[^.]{0,25}client[ _]credentials", re.I)
 NOT_YOURS = ("How the sign-in exchange (for example PKCE) is handled for this app. Composio sends the sign-in request and exchanges "
              "the code, so you do not build it. We did not confirm the details for this app.")
 OLD_ROUTE = "Whether the route on Composio's page is still current. The provider's pages we read did not confirm it."
@@ -641,6 +642,10 @@ def fail_safe(g, by):
     if theirs and NOT_YOURS not in g["unknowns"]:
         g["unknowns"].append(NOT_YOURS)
     words = lambda s: f"{s['title']} {s['detail']}"
+    # Client credentials sign an app in as itself. A user connecting through Composio uses the authorization code flow,
+    # so turning that option on is not a step, unless Composio's own page asks for it.
+    asked = any(c["label"] == "composio" and APP_ONLY.search(said_by(c)) for c in by.values())
+    g["steps"] = [s for s in g["steps"] if asked or not APP_ONLY.search(words(s))]
     makes = [s for s in g["steps"] if MAKES.search(words(s)) and "composio" not in s["title"].lower()]
     if makes and all({by[i]["label"] for i in s["evidence"] if i in by} == {"composio"} for s in makes):
         g["next_action"] = CHECK_FIRST

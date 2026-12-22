@@ -412,3 +412,13 @@ def test_a_fact_that_repeats_its_quote_is_shown_once_and_a_stage_with_no_steps_g
     assert not main.same_words("GitHub shows the secret once.", "Make sure to copy it now")
     g = {"kind": "live", "guide": {"steps": [{"who": "you", "stage": "test"}, {"who": "you", "stage": "test"}]}}
     assert main.who_does(g)["all_yours"] and main.who_does(g)["rows"] == [("Only you", [1, 2])]
+
+
+def test_turning_on_client_credentials_is_not_a_step_unless_composio_asks_for_it():
+    step = lambda t, d: {"title": t, "detail": d, "who": "you", "stage": "test", "evidence": ["e1"], "link": None}
+    mk = lambda: {"unknowns": [], "prerequisites": [], "blockers": [], "biggest_blocker": "x", "next_action": "n",
+                  "steps": [step("Create the app", "Create a new OAuth application."), step("Toggle client credentials tokens", "Toggle on client credentials tokens for your OAuth2 app.")]}
+    g = mk(); agent.fail_safe(g, {"e1": {"label": "official", "claim": "Create a new OAuth2 Application.", "quote": "", "topic": "step"}})
+    assert [s["title"] for s in g["steps"]] == ["Create the app"]
+    g = mk(); agent.fail_safe(g, {"e1": {"label": "composio", "claim": "Enable client credentials for this toolkit.", "quote": "", "topic": "step"}})
+    assert len(g["steps"]) == 2

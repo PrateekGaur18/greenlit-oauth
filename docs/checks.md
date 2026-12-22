@@ -132,12 +132,12 @@ What this does and does not show:
 
 ## Runs on the public site, 23 December 2026
 
-After the page was reordered, the live agent ran four times on the public site: Notion twice and Linear twice. All four finished, in 38 to 108 seconds. A smaller free model wrote all four, because the larger models' daily allowance was used up.
+After the page was reordered, the live agent ran five times on the public site: Notion twice, Linear twice, and once from a website address ("linear.app"). All five finished, in 38 to 108 seconds. A smaller free model wrote all five, because the larger models' daily allowance was used up.
 
 - **The first pair showed three faults, now fixed in code.** A rule that named "https://" was cut as if it were a planted link. A blocker told the developer to build token storage, which Composio does. A rejection reason cited a fact that was not about review.
 - **The second Notion guide passed an independent check** against the facts saved from Notion's docs: all five criteria, with scores of 4 for accuracy, 3 for completeness and 3 for "usable alone", each out of 5. It says correctly that no review is needed before users connect, and that the Marketplace review is separate. The checker's main complaint: the steps use the labels on Composio's page ("New integration", "Public"), where Notion's form now says "New connection" and "Any workspace".
 - **That guide was written under one version of the rules and is served under the next.** One more rule was added after the run, so it carries the "written before our current checks" note.
-- **The Linear guides were not judged by a checker.** Neither shows a listing review as the gate, a step that is Composio's job, or a wait with no source. Both say "We could not establish" on the review question. One step (turning on client credentials tokens) looks unneeded for a user sign-in.
+- **The Linear guides were not judged by a checker.** None shows a listing review as the gate, a step that is Composio's job, or a wait with no source. All say "We could not establish" on the review question, and mark every step "Only you". Two included a step to turn on client credentials tokens, which a user sign-in does not need. Code now leaves that step out; no run was made after that change.
 
 
 ## Claim by claim

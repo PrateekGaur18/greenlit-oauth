@@ -1,0 +1,284 @@
+{
+"app": "Salesforce",
+"website": "https://www.salesforce.com",
+"guide": {
+"headline": "Create a Salesforce external client app or connected app to enable OAuth authentication for your integration.",
+"biggest_blocker": "Contact Salesforce Support to request the ability to create connected apps if needed.",
+"biggest_blocker_evidence": [
+"e5"
+],
+"own_app_advice": "Salesforce allows you to configure an external client app or connected app to manage authentication tokens.",
+"test": {
+"difficulty": "Medium",
+"rule": "External apps require setup and administrative configuration, but no public review is needed for internal testing.",
+"hands_on_min_minutes": 15,
+"hands_on_max_minutes": 30,
+"hands_on_basis": "Our estimate: creating the client app and configuring OAuth policies.",
+"wait_min_days": 0.0,
+"wait_max_days": 0.0,
+"wait_text": "Up to 15 minutes",
+"wait_note": "An external client app requires up to 15 minutes before it is available for authentication.",
+"wait_source": "official",
+"evidence": [
+"e6"
+]
+},
+"launch": {
+"difficulty": "Hard",
+"rule": "Public listing on AgentExchange requires passing a security review.",
+"hands_on_min_minutes": 60,
+"hands_on_max_minutes": 120,
+"hands_on_basis": "Our estimate: packaging the solution and submitting required materials for security review.",
+"wait_min_days": null,
+"wait_max_days": null,
+"wait_text": "Provider doesn't say",
+"wait_note": "No official statement regarding the exact duration of the security review wait time.",
+"wait_source": "not_stated",
+"evidence": [
+"e9",
+"e11"
+]
+},
+"prerequisites": [
+{
+"item": "Salesforce account with permissions",
+"why": "Required to create an external client app or connected app.",
+"needed_for": "test",
+"evidence": [
+"e1"
+]
+}
+],
+"steps": [
+{
+"title": "Create an external client app",
+"detail": "Create an OAuth-enabled external client app or connected app in your Salesforce org.",
+"stage": "test",
+"who": "you",
+"link": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+"evidence": [
+"e1"
+]
+},
+{
+"title": "Set distribution state",
+"detail": "Set the Distribution State to Local to develop an external client app for your local org.",
+"stage": "test",
+"who": "you",
+"link": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+"evidence": [
+"e2"
+]
+},
+{
+"title": "Configure OAuth policies",
+"detail": "Select Admin approved users are pre-authorized for Permitted Users under OAuth policies.",
+"stage": "test",
+"who": "you",
+"link": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+"evidence": [
+"e4"
+]
+},
+{
+"title": "Copy redirect URL",
+"detail": "Copy the redirect URL shown in the Composio dashboard and configure it in your Salesforce app settings.",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": []
+},
+{
+"title": "Prepare managed-released package",
+"detail": "Ensure your submission is a Managed-Released package for the security review.",
+"stage": "launch",
+"who": "prepare",
+"link": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-required-materials.html",
+"evidence": [
+"e10"
+]
+}
+],
+"approval_trigger": {
+"text": "Extension packages and solutions undergo security review before being publicly listed on AgentExchange.",
+"evidence": [
+"e9"
+]
+},
+"approval_submit": [
+{
+"text": "Submissions for security review must be a Managed-Released package.",
+"evidence": [
+"e10"
+]
+}
+],
+"approval_rejections": [],
+"blockers": [
+{
+"see": "Unable to create connected apps",
+"do": "Contact Salesforce Support to request the ability to create connected apps.",
+"contact": "Salesforce Support",
+"evidence": [
+"e5"
+]
+},
+{
+"see": "Authentication fails immediately after creation",
+"do": "Wait up to 15 minutes for the external client app to become available for authentication.",
+"contact": null,
+"evidence": [
+"e6"
+]
+}
+],
+"message": {
+"send_to": "Salesforce Support",
+"subject": "Request for connected app creation permission",
+"body": "Hello Salesforce Support, \n\nI need to enable OAuth authentication for [App Name] and require the ability to create connected apps in my org.\n\nThank you!"
+},
+"next_action": "Log into your Salesforce account and create an external client app for OAuth authentication.",
+"unknowns": [
+"Exact duration of the security review wait time",
+"Costs or fees required to register an OAuth app"
+]
+},
+"claims": [
+{
+"topic": "need_own_app",
+"claim": "To use the Conversation History API, create an OAuth-enabled external client app or connected app.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+"quote": "To use the Conversation History API , create an OAuth-enabled external client app",
+"id": "e1",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "Set the Distribution State to Local to develop an external client app for your local org.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+"quote": "set the Distribution State to Local",
+"id": "e2",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "Set the Distribution State to Packaged to develop an external client app for packaging and distribution.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+"quote": "set the Distribution State to Packaged",
+"id": "e3",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "Select Admin approved users are pre-authorized for Permitted Users under OAuth policies.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+"quote": "Admin approved users are pre-authorized",
+"id": "e4",
+"check": "found"
+},
+{
+"topic": "prerequisite",
+"claim": "Contact Salesforce Support to request the ability to create connected apps if you choose to create one.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/service/messaging-api/guide/create-connected-app.html",
+"quote": "contact Salesforce Support to request the ability to create connected apps",
+"id": "e5",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "An external client app requires up to 15 minutes before it is available for authentication.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/marketing/pardot/guide/getting-started.html",
+"quote": "The external client app requires up to 15 minutes before it’s available for authentication.",
+"id": "e6",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "You cannot use a redirect URI that is URL-encoded in Marketing Cloud enhanced packages.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/create-integration-enhanced.html",
+"quote": "You can’t use a redirect URI that is URL-encoded.",
+"id": "e7",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "You can use https://127.0.0.1:80/ as a redirect URI for local testing in Marketing Cloud enhanced packages.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/create-integration-enhanced.html",
+"quote": "You can use https://127.0.0.1:80/ as a redirect URI for local testing.",
+"id": "e8",
+"check": "found"
+},
+{
+"topic": "review_trigger",
+"claim": "Extension packages and solutions undergo security review before being publicly listed on AgentExchange.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-required-materials.html",
+"quote": "Before you can publicly list an extension package on AgentExchange",
+"id": "e9",
+"check": "found"
+},
+{
+"topic": "review_submission",
+"claim": "Submissions for security review must be a Managed-Released package.",
+"label": "official",
+"url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-required-materials.html",
+"quote": "Be sure that your submission is a Managed—Released package.",
+"id": "e10",
+"check": "found"
+},
+{
+"topic": "review_wait",
+"claim": "We did not find any official statement regarding the exact duration of the security review wait time.",
+"label": "unknown",
+"url": null,
+"quote": null,
+"id": "e11",
+"check": "not_applicable"
+},
+{
+"topic": "cost",
+"claim": "We did not find any official details on costs or fees required to register an OAuth app.",
+"label": "unknown",
+"url": null,
+"quote": null,
+"id": "e12",
+"check": "not_applicable"
+},
+{
+"topic": "limit",
+"claim": "We did not find any official limits on users or connections before app approval.",
+"label": "unknown",
+"url": null,
+"quote": null,
+"id": "e13",
+"check": "not_applicable"
+},
+{
+"topic": "automation",
+"claim": "We did not find any official restrictions or rules specifically mentioning AI agents, automation, MCP, or training on data regarding OAuth registration.",
+"label": "unknown",
+"url": null,
+"quote": null,
+"id": "e14",
+"check": "not_applicable"
+}
+],
+"directory": {
+"status": "managed",
+"name": "Salesforce",
+"url": "https://docs.composio.dev/toolkits/salesforce",
+"fetched": "2026-12-22"
+},
+"kind": "live",
+"checked": "2026-12-22",
+"model": "gemini-3.5-flash-lite (finding pages), gemini-3.5-flash-lite (reading and writing)",
+"light": true
+}

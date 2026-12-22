@@ -97,7 +97,7 @@
   },
   {
    "item": "Liability insurance",
-   "why": "Intuit's terms require professional, cyber and general liability cover, at your own cost, for as long as you use the platform and three years after.",
+   "why": "Intuit's terms require professional, cyber and general liability cover, plus product liability if it applies to you. You pay for it, and must keep it during the agreement and for three years after.",
    "needed_for": "launch",
    "evidence": [
     "quickbooks-29"
@@ -346,5 +346,16 @@
   "Whether a platform such as Composio may hold tokens for your own app without extra approval. Intuit's terms require processor agreements and disclosure, but we found no specific approval process.",
   "When the first refresh tokens expire under the five-year limit. We could not open Intuit's blog post on this.",
   "How the setup goes in practice. We did not create an account or an app."
- ]
+ ],
+ "customer_gate": {
+  "review_before_customers": "yes",
+  "what": "Intuit must approve an app assessment questionnaire before your app gets production keys. That applies to any real QuickBooks company, even your own, and to private apps.",
+  "unlisted_limits": "Until then your app has sandbox keys only.",
+  "listing_review": "Listing on the QuickBooks App Store is optional. It has its own technical, security and marketing reviews.",
+  "evidence": [
+   "quickbooks-04",
+   "quickbooks-06",
+   "quickbooks-13"
+  ]
+ }
 }

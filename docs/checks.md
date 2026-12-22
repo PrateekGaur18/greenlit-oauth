@@ -4,7 +4,7 @@ Guides like these go wrong quietly, so we checked them in four ways. This page s
 
 | Check | How | Result |
 |---|---|---|
-| Every quote | Our code reopened each cited page and searched for the exact words | 168 of 168 quotes found, 26 of them only after opening the page in a real browser |
+| Every quote | Our code reopened each cited page and searched for the exact words | 206 of 206 quotes found, 26 of them only after opening the page in a real browser |
 | 35 key claims | A separate AI reviewer saw only the claim and its link, not our guide | 26 confirmed, 9 corrected, 0 wrong |
 | All 164 claims, and every step | Before finishing, five more AI reviewers each took one guide and reopened its sources | 132 confirmed, 19 reworded, 0 wrong (the reviewers flagged two about GitHub's form and error message; we reopened the form and kept both, one with a second source added). 13 can't be checked from outside: most are our own setup attempts. The steps had real errors, listed below |
 | Real setup attempts | We follow the guide ourselves | GitHub and Gmail: we created a real OAuth app for each and went as far as the sign-in screen. Most of what we checked held. We corrected several steps and found a Google setting for AI agents that we had missed |
@@ -21,13 +21,13 @@ We had checked claims closely and steps too little. No claim turned out to be fa
 | QuickBooks | The sandbox address ended in /v3, and we said to enter it in the wrong place | Composio's address, entered when you connect |
 | QuickBooks | Nothing on the insurance Intuit's terms require, or its ban on using customer data for evaluation and analytics | Both are in the steps |
 | Slack | "Choose bot or user" didn't say that each needs a different Composio toolkit | The first step says which is which |
-| Slack | "2 to 12 weeks". Slack gives no minimum, and its figures are estimates | "Up to 2 weeks, then up to 10 weeks" |
+| Slack | "2 to 12 weeks". Slack gives no minimum, and its figures are estimates | "Marketplace review: up to 2 weeks, then up to 10 weeks" |
 | Gmail | Composio's default setup asks for full mailbox access, which means Google's long review | The step says to remove it first |
 | Gmail | No separate production project, terms of service link or Limited Use statement | All three are in the steps |
 | LinkedIn | Step 1 used a form that asks for a client ID, before the step that creates the app | Moved to after you have the ID |
 | GitHub | The restricted-organisation test needs a second account and the "repo" scope | Both are in the step |
 
-These fixes added 23 new sourced claims. A separate reviewer checked 22 of them: 18 confirmed, 4 reworded, 0 wrong. The live agent changed too: one refused search could end a whole run, and a web page could plant a link or an email address in a guide. Both are fixed and tested.
+These fixes added 61 new sourced claims. A separate reviewer checked 22 of them: 18 confirmed, 4 reworded, 0 wrong. The live agent changed too: one refused search could end a whole run, and a web page could plant a link or an email address in a guide. Both are fixed and tested.
 
 ## Our real setup attempt: GitHub
 
@@ -190,7 +190,7 @@ Each guide lists these too. We left the gap instead of guessing.
 - How long organisation owners take to approve an app. GitHub gives no figure.
 - How long GitHub takes to review publisher verification or a Marketplace listing. We found no official figure and no first-hand report we could confirm.
 - Whether an OAuth app can be created through an API, a manifest or URL parameters. We found this documented only for GitHub Apps.
-- How GitHub creates the client secret and whether it is shown only once. We found no official page, so save it as soon as you see it.
+- Whether GitHub itself says the client secret is shown only once. Composio's page says so, but we found no GitHub page on it.
 - Exactly when a refresh token lapses. One GitHub page says after six months without use; another says after six months.
 
 ### Gmail

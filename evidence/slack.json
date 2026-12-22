@@ -68,11 +68,11 @@
   {
    "id": "slack-08",
    "topic": "prerequisite",
-   "claim": "Slack says OAuth redirect URLs must use HTTPS. Its PKCE page also accepts http://localhost while you develop.",
+   "claim": "Slack says OAuth redirect URLs must use HTTPS.",
    "label": "official",
    "url": "https://docs.slack.dev/authentication/installing-with-oauth",
    "quote": "A Redirect URL must also use HTTPS.",
-   "note": "Possible exception: the PKCE page treats http://localhost redirects as desktop redirects for PKCE apps, which cannot request bot scopes: https://docs.slack.dev/authentication/using-pkce"
+   "note": "PKCE apps treat http://localhost differently: see slack-42 and slack-43."
   },
   {
    "id": "slack-09",
@@ -369,6 +369,24 @@
    "claim": "Approval does not publish the app. You publish it yourself from the app settings page.",
    "quote": "you’ll be able to publish at your own convenience from the app settings page",
    "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+   "note": ""
+  },
+  {
+   "id": "slack-42",
+   "topic": "prerequisite",
+   "label": "official",
+   "claim": "If an app has turned on PKCE, Slack treats http://localhost redirects as desktop redirects.",
+   "quote": "are treated as desktop redirects if the app has opted into PKCE",
+   "url": "https://docs.slack.dev/authentication/using-pkce",
+   "note": "If the app has never turned on PKCE, localhost is treated like any server redirect."
+  },
+  {
+   "id": "slack-43",
+   "topic": "limit",
+   "label": "official",
+   "claim": "Desktop redirects can't ask for bot permissions.",
+   "quote": "Desktop redirects are not allowed to request bot scopes.",
+   "url": "https://docs.slack.dev/authentication/using-pkce",
    "note": ""
   }
  ],

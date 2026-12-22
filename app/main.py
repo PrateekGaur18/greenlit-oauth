@@ -16,13 +16,14 @@ from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as NotThere
 from markdown_it import MarkdownIt
 
-from . import agent, db, directory
+from . import agent, db, directory, library as lib
 
 ROOT = Path(__file__).parent
 LIB = ROOT.parent / "library"
 PER_PERSON_HOURLY = int(os.environ.get("RUNS_PER_HOUR", 6))
 RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY", 25))
 MAX_AT_ONCE = int(os.environ.get("MAX_AT_ONCE", 2))
+SHOW_RECENT = os.environ.get("SHOW_RECENT") == "1"
 SALT = secrets.token_hex(8)
 start_lock = threading.Lock()
 
@@ -53,6 +54,18 @@ class Head:
 
 
 app.add_middleware(Head)
+CSP = ("default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+       "img-src 'self' data:; script-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+
+
+@app.middleware("http")
+async def safe_headers(request: Request, call_next):
+    r = await call_next(request)
+    r.headers.update({"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "strict-origin-when-cross-origin",
+                      "Content-Security-Policy": CSP})
+    if request.headers.get("x-forwarded-proto") == "https":
+        r.headers["Strict-Transport-Security"] = "max-age=31536000"
+    return r
 
 
 @app.exception_handler(NotThere)
@@ -62,18 +75,18 @@ async def not_there(request: Request, e: NotThere):
     return page(request, "message.html", 404, title="We don't have that page", text="The link may be mistyped. Look up an app instead.")
 
 
-LABELS = {"tested": "Tested", "official": "Official source", "community": "Community report",
+LABELS = {"tested": "Tested", "official": "Official source", "community": "Community report", "composio": "Composio's own page",
           "estimate": "Our estimate", "unknown": "Unknown", "unconfirmed": "Unconfirmed"}
 WHO = {"agent": "Agent can do", "prepare": "Agent prepares, you check and submit", "you": "Only you"}
 WAIT = {"official": "Official source", "community": "Community report", "estimate": "Our estimate",
         "not_stated": "Unknown", "no_review": "No review step in the sources we read"}
-VS = "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app"  # read 2026-12-22
+VS = "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app"  # these four read 2026-12-22
+LIMITS, SCOPES, BRAND = ("https://docs.composio.dev/reference/rate-limits", "https://docs.composio.dev/docs/authentication/controlling-scopes",
+                         "https://docs.composio.dev/docs/authentication/white-labeling-authentication")
 VERSION = str(int(max(p.stat().st_mtime for p in (Path(__file__).parent / "static").iterdir())))
 
 
-def library():
-    out = [{"slug": p.stem, **json.loads(p.read_text())} for p in LIB.glob("*.json")]
-    return sorted(out, key=lambda g: g.get("order", 99))
+library = lib.guides
 
 
 def get_guide(slug):
@@ -86,8 +99,13 @@ def get_guide(slug):
     if not r:
         return None
     g = json.loads(r[0]["body"])
-    for k in ("test", "launch"):  # guides saved before this rule existed
-        agent.sourced_wait(g["guide"][k], g["claims"])
+    if g.get("rules") != agent.RULES:  # written under older rules: hold it to today's, and say so on the page
+        for k in ("test", "launch"):
+            agent.sourced_wait(g["guide"][k], g["claims"])
+        agent.live_rules(g["guide"])
+        agent.enforce(g["guide"], g["claims"])
+        g["directory"] = directory.lookup(g["app"])
+        g["old"] = True
     return {"slug": slug, **g}
 
 
@@ -105,7 +123,7 @@ def mins(a, b):
     return f(a).replace(" hours", "") + "–" + f(b)
 
 
-STAGE = {"test": ("Stage 1: Try it yourself", "Only you use it. You connect one account of your own, or a test account, to check that your agent works."),
+STAGE = {"test": ("Stage 1: Try it yourself", "Only you use it. You connect a test account, or your own account where the provider allows it, to check that your agent works."),
          "launch": ("Stage 2: Let your customers use it", "People outside your team connect their own accounts through your app.")}
 
 
@@ -121,7 +139,7 @@ def wait_why(f, app):
     return f"{WAIT[f['wait_source']]}." + (f" {note}" if note else "")
 
 
-T.env.globals.update(VS=VS, V=VERSION, LABELS=LABELS, WHO=WHO, STAGE=STAGE, mins=mins, wait_words=wait_words, wait_why=wait_why)
+T.env.globals.update(LIMITS=LIMITS, SCOPES=SCOPES, BRAND=BRAND, VS=VS, V=VERSION, LABELS=LABELS, WHO=WHO, STAGE=STAGE, mins=mins, wait_words=wait_words, wait_why=wait_why)
 T.env.filters["host"] = lambda u: re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0]
 T.env.filters["web"] = lambda u: u if u and re.match(r"https?://", u) else None
 
@@ -130,10 +148,41 @@ DASHBOARD, QUICKSTART = "https://dashboard.composio.dev", "https://docs.composio
 T.env.globals.update(DASHBOARD=DASHBOARD, QUICKSTART=QUICKSTART)
 
 
-def typed_key(q):
-    """What someone typed, ready to match: "https://www.slack.com/x", "slack.com" and "Slack" find the same guide."""
-    host = re.fullmatch(r"(?:https?://)?(?:www\.)?([\w-]+(?:\.[\w-]+)+)(?:[/?#]\S*)?", q.strip(), re.I)
-    return directory.norm(host[1] if host else q)
+typed_key = lib.typed_key
+REDIRECTS = ["https://backend.composio.dev/api/v1/auth-apps/add", "https://backend.composio.dev/api/v3/toolkits/auth/callback"]  # Composio's docs, read 2026-12-22
+T.env.globals.update(REDIRECTS=REDIRECTS, RULES=agent.RULES)
+
+
+def own_app(g):
+    """The answer to "do you need your own app?", from Composio's list. The page and the plain-text version say the same."""
+    d = g["directory"]
+    close = f" This is the closest name in Composio's list to {g['app']}, so check it is the same product." if d.get("match") == "close" else ""
+    if d["status"] == "managed":
+        return f"Not necessarily. Composio already provides an OAuth app for {d['name']}.{close}"
+    if d["status"] == "bring_your_own":
+        return f"Yes, with Composio you do. Its directory lists {d['name']} as \"bring your own OAuth app\".{close}"
+    return "We could not match this name in Composio's directory, so we can't say. Search for the app there before you register anything."
+
+
+def composio_says(g):
+    """What Composio's own page for this app says. It can differ from Composio's general advice, so the page shows both."""
+    return [c for c in g["claims"] if (c.get("url") or "").startswith("https://docs.composio.dev/toolkits/") and c["label"] not in ("unknown", "unconfirmed")]
+
+
+# When Composio's managed app stops being enough. Each line is from the Composio page linked beside it, read 2026-12-22.
+MANAGED = [
+    ("It is shared, and Composio caps it.", "Composio limits calls to its managed apps for each organisation. A refused call returns HTTP 429 with error code 7800. "
+     "Limits are set per toolkit and are higher on higher plans. Your own app is not subject to them, though the provider's own limits still apply.", LIMITS),
+    ("Move early if you expect volume.", "Composio recommends your own app for higher volume, and setting it up early: users reconnect once when you move, "
+     "so an earlier move means fewer people to reconnect.", VS),
+    ("Permissions and approval belong to Composio's app.", "You do no review of your own, because the provider's approval sits with Composio's app, not with you. "
+     "So you can adjust scopes only within what Composio's app is set up to request. If the provider blocks the sign-in after you add one (Google shows "
+     "\"This app is blocked\"), that scope is not approved for the managed app. Composio's advice then: ask its support, or use your own app and complete the provider's verification for it.", SCOPES),
+    ("Your logo does not need your own app.", "You can put your logo and name on Composio's Connect Link page while using a managed app. The provider's consent screen "
+     "still shows Composio's app. Changing that takes your own app.", BRAND),
+]
+GATE = {"yes": "A review is required.", "no": "No review by the provider is required.", "not_found": ""}
+T.env.globals.update(own_app=own_app, composio_says=composio_says, GATE=GATE, MANAGED=MANAGED)
 
 
 def page(req, name, status=200, **ctx):
@@ -154,14 +203,20 @@ def md(g):
         return " " + "".join(f"[{i}]" for i in l) if l else " (our estimate)"
     o = [f"# {g['app']}: setting up your own OAuth app", "", G["headline"], "",
          f"Checked {g['checked']}. " + ("Library guide." if g["kind"] == "library" else "Agent-generated, not reviewed by a person." + (" Written by a lighter model because the stronger ones were busy." if g.get("light") else "")), "",
-         "## What it takes, in two stages", "", "| | Difficulty | Your time | Time you wait for approval |", "|---|---|---|---|"]
+         "## What it takes, in two stages", "", "| | Difficulty | Your time (our estimate) | Time you wait for approval |", "|---|---|---|---|"]
     for k, (n, who) in STAGE.items():
         f = G[k]
         o.append(f"| **{n}.** {who} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {wait_words(f, g['app'])}. {wait_why(f, g['app'])} |")
     o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{ev(G['biggest_blocker_evidence'])}", "",
-          "## Do you need your own app?", "", G["own_app_advice"], ""]
+          "## Do you need your own app?", "", own_app(g) + f" {g['directory']['url']} (directory copied {g['directory']['fetched']})", ""]
+    o += [G["own_app_advice"], ""] if G["own_app_advice"] else []
+    says = composio_says(g)
+    o += [f"Composio's own page for {g['app']} says:", ""] + [f"- {c['claim']} [{c['id']}]" for c in says] + [""] if says else []
+    if not says and g["directory"].get("name") and g["kind"] == "live":
+        o += [f"Read Composio's page for {g['directory']['name']} before you start. It has Composio's own setup notes and any warning about its managed app, and this guide did not pick them up.", ""]
     if g["directory"]["status"] == "managed":
-        o += ["Fastest route, with Composio's managed app: run the quickstart (" + QUICKSTART + "), ask your agent for one real task in this app, open the Connect Link it gives you and approve with a test account. Then check the permissions cover what you need. Our estimate: 15 to 30 minutes. No app to register and no review of your own. Composio says managed apps work in production, but provider rate limits are shared with its other customers, and users reconnect once if you move to your own app later. " + VS, ""]
+        o += ["Fastest route, with Composio's managed app: run the quickstart (" + QUICKSTART + "), ask your agent for one real task in this app, open the Connect Link it gives you and approve with a test account. Then check the permissions cover what you need. Our estimate: 15 to 30 minutes. No app to register and no review of your own. In general, Composio says managed apps work in production. " + VS, "", "When the managed app stops being enough:", ""]
+        o += [f"- {a} {b} {u}" for a, b, u in MANAGED] + [""]
     o += ["**The times and steps on this page are for setting up your own app.**", "", "## Before you start", ""]
     o += [f"- {p['item']}: {p['why']} (for stage {1 if p['needed_for'] == 'test' else 2}){ev(p['evidence'])}" for p in G["prerequisites"]]
     if g.get("attempt"):
@@ -170,10 +225,17 @@ def md(g):
     if g["directory"]["status"] != "not_listed":
         o += ["**The Composio side, for your own app** (our estimate: 10 minutes, within the times above)", "",
               f"- In the Composio dashboard ({DASHBOARD}), open Auth Configs, click Create Auth Config, choose {g['directory']['name']} and use your own credentials.",
-              "- Copy the redirect URL it shows into your provider app. Paste the provider's client ID and secret back into Composio, then create the auth config.",
+              f"- Copy the redirect URL it shows into your provider app. Composio's docs show two, and both work: {REDIRECTS[0]} on its toolkit pages, {REDIRECTS[1]} on its newer pages. The provider and Composio must hold the same one. Paste the provider's client ID and secret back into Composio, then create the auth config.",
+              "- Composio exchanges the sign-in code for tokens, stores them and refreshes them. You do not build that.",
               f"- Copy the auth config ID (like ac_1234abcd) and pass it whenever you create a session: `auth_configs={{\"{toolkit(g)}\": \"ac_...\"}}`. **Without the ID, you are testing Composio's app, not yours,** where it has one. {VS} To be sure, check that the sign-in screen shows your app's name.", ""]
     o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; stage {1 if s['stage'] == 'test' else 2}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}" for n, s in enumerate(G["steps"], 1)]
-    o += ["", "## Approval", "", G["approval_trigger"]["text"] + ev(G["approval_trigger"]["evidence"]), "", "What to submit:", ""]
+    o += ["", "## Approval", ""]
+    gate = G.get("customer_gate")
+    if gate:
+        o += [f"Before customers can connect: {GATE[gate['review_before_customers']]} {gate['what']}".replace("  ", " ") + (ev(gate["evidence"]) if gate["evidence"] else ""), ""]
+        o += [f"Limits until then: {gate['unlisted_limits']}", ""] if gate["unlisted_limits"] else []
+        o += [f"Separate, for a marketplace or store listing: {gate['listing_review']}", ""] if gate["listing_review"] else []
+    o += [G["approval_trigger"]["text"] + ev(G["approval_trigger"]["evidence"]), "", "What to submit:", ""]
     o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_submit"]] or ["- Nothing found"]
     o += ["", "Common reasons for rejection:", ""]
     o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_rejections"]] or ["- None published that we found"]
@@ -192,7 +254,7 @@ def home(request: Request):
     for r in db.q("SELECT result FROM runs WHERE status='done' ORDER BY finished DESC LIMIT 40"):
         g = json.loads(r["result"])
         newest.setdefault(g["app"], g)
-    recent = list(newest.values())[:6]
+    recent = [g for g in newest.values() if g.get("rules") == agent.RULES][:6] if SHOW_RECENT else []  # unreviewed drafts stay off the front page
     return page(request, "home.html", guides=library(), recent=recent)
 
 
@@ -207,12 +269,14 @@ def new(request: Request, q: str = Form(""), again: str = Form("")):
     if not 2 <= len(q) <= 120:
         return page(request, "message.html", 400, title="Type an app name or website", text="Use 2 to 120 characters, for example Granola or granola.ai.")
     if not again:
-        key = typed_key(q)
-        for g in library():
-            if key in {directory.norm(g["app"]), g["slug"], directory.norm(re.sub(r"^https?://(www\.)?|/.*$", "", g["website"] or ""))} | set(g.get("aliases", [])):
-                return RedirectResponse(f"/g/{g['slug']}", 303)
+        how, g = lib.match(q)
+        if how == "exact":
+            return RedirectResponse(f"/g/{g['slug']}", 303)
+        if how == "close":  # "Intuit QuickBooks": probably the library app, so offer it before spending a run
+            return page(request, "exists.html", q=q, app=g["app"], slug=g["slug"], reviewed=True)
         for r in db.q("SELECT result FROM runs WHERE status='done' AND lower(query)=? AND finished>? ORDER BY finished DESC LIMIT 1", q.lower(), time.time() - 14 * 86400):
-            return page(request, "exists.html", q=q, **json.loads(r["result"]))
+            if json.loads(r["result"]).get("rules") == agent.RULES:  # a guide written under older rules is not offered as current
+                return page(request, "exists.html", q=q, **json.loads(r["result"]))
     who, now = person(request), time.time()
     with start_lock:
         if db.q("SELECT count(*) n FROM runs WHERE who=? AND started>?", who, now - 3600)[0]["n"] >= PER_PERSON_HOURLY:
@@ -225,7 +289,7 @@ def new(request: Request, q: str = Form(""), again: str = Form("")):
         run = secrets.token_hex(6)
         db.x("INSERT INTO runs(id, query, who, status, started) VALUES(?,?,?,?,?)", run, q, who, "running", now)
     db.event(run, kind="phase", text=f"Started on “{q}”")
-    threading.Thread(target=agent.run_job, args=(run, q), daemon=True).start()
+    threading.Thread(target=agent.run_job, args=(run, q, bool(again)), daemon=True).start()
     return RedirectResponse(f"/run/{run}", 303)
 
 
@@ -236,9 +300,10 @@ def show_run(request: Request, run: str):
         return page(request, "message.html", 404, title="We don't have that run", text="The link may be mistyped. Start a new guide from the home page.")
     r = r[0]
     result = json.loads(r["result"] or "{}")
-    if r["status"] == "done":
+    if r["status"] == "done" or (r["status"] == "library" and result.get("slug")):
         return RedirectResponse(f"/g/{result['slug']}", 303)
-    return page(request, "run.html", r=r, result=result, now=time.time())
+    listing = directory.lookup(result.get("name") or "") if r["status"] == "no_oauth" else None
+    return page(request, "run.html", r=r, result=result, now=time.time(), listing=listing)
 
 
 @app.get("/run/{run}/events")

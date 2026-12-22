@@ -47,6 +47,17 @@
     "quickbooks-09"
    ]
   },
+  "customer_gate": {
+   "review_before_customers": "yes",
+   "what": "Intuit must approve an app assessment questionnaire before your app gets production keys. That applies to any real QuickBooks company, even your own, and to private apps.",
+   "unlisted_limits": "Until then your app has sandbox keys only.",
+   "listing_review": "Listing on the QuickBooks App Store is optional. It has its own technical, security and marketing reviews.",
+   "evidence": [
+    "quickbooks-04",
+    "quickbooks-06",
+    "quickbooks-13"
+   ]
+  },
   "prerequisites": [
    {
     "item": "An Intuit Developer account",
@@ -100,7 +111,7 @@
    },
    {
     "item": "Liability insurance",
-    "why": "Intuit's terms require professional, cyber and general liability cover, at your own cost, for as long as you use the platform and three years after.",
+    "why": "Intuit's terms require professional, cyber and general liability cover, plus product liability if it applies to you. You pay for it, and must keep it during the agreement and for three years after.",
     "needed_for": "launch",
     "evidence": [
      "quickbooks-29"
@@ -635,11 +646,11 @@
   {
    "id": "quickbooks-29",
    "topic": "cost",
-   "claim": "Intuit's terms require professional, cyber and general liability insurance while you use the platform and for three years after.",
+   "claim": "Intuit's terms require professional, cyber and general liability insurance, plus product liability if it applies to you, during the agreement and for three years after.",
    "label": "official",
    "url": "https://developer.intuit.com/app/developer/qbo/docs/legal-agreements/intuit-terms-of-service-for-intuit-developer-services",
-   "quote": "you must maintain, at your own expense, professional liability, cyber liability, general liability",
-   "note": "Section 16.4. Product liability too, if it applies.",
+   "quote": "professional liability, cyber liability, general liability, and (if applicable) product liability insurance",
+   "note": "Section 16.4.",
    "check": "found_in_browser"
   },
   {
@@ -666,6 +677,7 @@
  "directory": {
   "status": "managed",
   "name": "QuickBooks",
+  "match": "exact",
   "url": "https://docs.composio.dev/toolkits/quickbooks",
   "fetched": "2026-12-22"
  },

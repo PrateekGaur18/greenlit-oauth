@@ -2,7 +2,7 @@
  "app": "Gmail",
  "website": "https://mail.google.com",
  "guide": {
-  "headline": "Trying it on your own Gmail is quick. Letting customers use an agent that reads mail is hard: about six weeks or more of Google review, plus a yearly security assessment.",
+  "headline": "Trying it on your own Gmail is quick. Letting customers use an agent that reads mail is hard. Google estimates six weeks of review, and it can take longer. If your app can access mail data from or through a third-party server, there is usually a yearly security assessment too.",
   "biggest_blocker": "Reading mail uses a restricted permission. Before launch, Google must verify the app. If mail data can be accessed from or through a third-party server, the app must also pass an independent security assessment, repeated at least every 12 months. Google makes exceptions, for example for personal, testing or internal use. An agent that only sends mail avoids the assessment.",
   "biggest_blocker_evidence": [
    "gmail-10",
@@ -11,7 +11,7 @@
    "gmail-17",
    "gmail-20"
   ],
-  "own_app_advice": "Start with Composio's managed app. Composio lists Gmail as having one, so you can build and try your agent without registering anything with Google. Make your own app when you want your own name on Google's consent screen, need permissions the managed app does not offer, or want your own limits and control over the Google relationship. For an agent that reads mail, that means taking on the review and the yearly assessment yourself, so do it once people are using the agent. We did not check the managed app's permissions, user limits or review status: confirm them in Composio before you launch on it.",
+  "own_app_advice": "Start with Composio's managed app. Composio lists Gmail as having one, so you can build and try your agent without registering anything with Google. Make your own app when you want your own name on Google's consent screen, need permissions the managed app does not offer, or want your own limits and control over the Google relationship. For an agent that reads mail, that means taking on the review and the yearly assessment yourself, so plan it before you have many users: Composio suggests setting up your own app early if you expect high volume, because users reconnect once when you move. We did not check the managed app's permissions, user limits or review status: confirm them in Composio before you launch on it.",
   "test": {
    "difficulty": "Easy",
    "rule": "Easy, because you set it up yourself and Google doesn't review apps while they are in Testing. The catch: test connections expire after seven days.",
@@ -39,7 +39,7 @@
    "wait_min_days": 42.0,
    "wait_max_days": null,
    "wait_text": "About 6 weeks or longer to read mail",
-   "wait_note": "Six weeks is Google's estimate, not a limit. Another Google page warns of several months. Google doesn't say whether it covers the security assessment, which Nango says takes longer. For sending only, the estimate is 10 business days.",
+   "wait_note": "Six weeks is Google's estimate, not a limit. Another Google page warns of several months. Google's table mentions the security assessment beside the six-week figure but does not clearly say it is included. Nango says Google's part often takes under a week and the assessment is usually the longer part. For sending only, the estimate is 10 business days.",
    "wait_source": "official",
    "evidence": [
     "gmail-06",
@@ -50,6 +50,20 @@
     "gmail-17",
     "gmail-41",
     "gmail-15"
+   ]
+  },
+  "customer_gate": {
+   "review_before_customers": "yes",
+   "what": "That is past the first 100 users. Google must verify an app that asks for sensitive or restricted Gmail permissions. Reading mail is restricted and can also need a security assessment.",
+   "unlisted_limits": "An unverified app is capped at 100 new users for the life of the project. In Testing, only 100 listed test users can connect and their sign-in expires after seven days.",
+   "listing_review": "",
+   "evidence": [
+    "gmail-04",
+    "gmail-05",
+    "gmail-06",
+    "gmail-10",
+    "gmail-11",
+    "gmail-17"
    ]
   },
   "prerequisites": [
@@ -122,19 +136,21 @@
    },
    {
     "title": "Create a project and turn on the Gmail API",
-    "detail": "Sign in to the gcloud command line once. Then run: gcloud projects create [PROJECT_ID], and gcloud services enable gmail.googleapis.com --project [PROJECT_ID]. A coding agent can run both after you sign in. In a new account, open the Google Cloud console once first and accept its terms yourself. Turn the API on before you pick permissions, because the picker lists only APIs that are on.",
+    "detail": "Install the gcloud command line and sign in once. Then run: gcloud projects create [PROJECT_ID], and gcloud services enable gmail.googleapis.com --project [PROJECT_ID]. A coding agent can run both after you sign in. In a new account, open the Google Cloud console once first and accept its terms yourself. If you don't want the command line, create a project in the console, then open APIs & Services, Library, click Gmail API and click Enable. Turn the API on before you pick permissions, because the picker lists only APIs that are on.",
     "stage": "test",
     "who": "agent",
     "link": "https://developers.google.com/workspace/guides/enable-apis",
     "evidence": [
      "gmail-02",
      "gmail-34",
-     "gmail-36"
+     "gmail-36",
+     "gmail-48",
+     "gmail-49"
     ]
    },
    {
     "title": "Fill in the consent screen",
-    "detail": "In the Google Cloud console, open Google Auth platform for your project. Enter the app name, support email and contact email. For audience, choose External if people outside your company will connect. An agent in your signed-in browser can fill this in, but read Google's User Data Policy and decide to agree yourself. Then open Data Access and add only the permissions you picked in step 1. Google also has a separate quick setup called Personal mode. Avoid it if you plan to launch: only you can use that app, and it cannot be changed to External later.",
+    "detail": "In the Google Cloud console, open Google Auth platform for your project. Enter the app name, support email and contact email. For audience, choose External if you use a personal Gmail account, or if people outside your company will connect. Internal works only for a project in a Google Cloud organization. An agent in your signed-in browser can fill this in, but read Google's User Data Policy and decide to agree yourself. Then open Data Access, click Add or remove scopes, and add only the permissions you picked in step 1. If one is not listed, paste its full address. Click Update, then Save. Google also has a separate quick setup called Personal mode. Avoid it if you plan to launch: only you can use that app, and it cannot be changed to External later.",
     "stage": "test",
     "who": "prepare",
     "link": "https://developers.google.com/workspace/guides/configure-oauth-consent",
@@ -142,23 +158,28 @@
      "gmail-03",
      "gmail-07",
      "gmail-34",
-     "gmail-40"
+     "gmail-40",
+     "gmail-36",
+     "gmail-50",
+     "gmail-51",
+     "gmail-52"
     ]
    },
    {
     "title": "Add yourself as a test user",
-    "detail": "Keep the app in Testing. In the audience settings, add the Gmail address you will connect to the test user list. You can list up to 100 people. Do this even if you created the app: until you are on the list, Google blocks you too.",
+    "detail": "Keep the app in Testing. In the audience settings, add the Gmail address you will connect to the test user list. You can list up to 100 people. Do this even if you created the app: until you are on the list, Google blocks you too. When you connect in step 6, Google first shows a warning about unverified apps. That is expected for a test user, and does not mean your setup failed.",
     "stage": "test",
     "who": "you",
     "link": "https://support.google.com/cloud/answer/15549945",
     "evidence": [
      "gmail-04",
-     "gmail-38"
+     "gmail-38",
+     "gmail-53"
     ]
    },
    {
     "title": "Create the OAuth client",
-    "detail": "In Google Auth platform, create an OAuth client of type Web application. In the Composio dashboard, start a Gmail setup that uses your own credentials and copy the redirect URL shown there. Paste it exactly into the client's authorized redirect URIs. Use the dashboard's URL, not one from an article, because Composio's own pages show more than one. The form has a box, 'Use this client for an AI-powered agent'. Google says to use a client with this setting for agents and a separate one for ordinary features, and its Workspace MCP servers reject clients without it. We have not tested a ticked client with Composio, so if the connection in step 6 fails, ask Composio about this setting. Google shows the secret when you create the client, so save it somewhere safe straight away. We found no documented command-line way to do this step.",
+    "detail": "In Google Auth platform, create an OAuth client of type Web application. In the Composio dashboard, start a Gmail setup that uses your own credentials and copy the redirect URL shown there. Paste it exactly into the client's authorized redirect URIs. The same URL must be in the Redirect URI field in Composio. Use the dashboard's URL, not one from an article, because Composio's own pages show more than one. The form has a box, 'Use this client for an AI-powered agent'. Google says to use a client with this setting for agents and a separate one for ordinary features, and its Workspace MCP servers reject clients without it. We have not tested a ticked client with Composio, so if the connection in step 6 fails, ask Composio about this setting. Click Create. Google shows the secret when you create the client, so save it somewhere safe straight away. We found no documented command-line way to do this step.",
     "stage": "test",
     "who": "prepare",
     "link": null,
@@ -166,23 +187,26 @@
      "gmail-31",
      "gmail-32",
      "gmail-33",
-     "gmail-34"
+     "gmail-34",
+     "gmail-54",
+     "gmail-72"
     ]
    },
    {
     "title": "Connect your own Gmail through Composio",
-    "detail": "Paste the client ID and secret into the Composio Gmail setup. Then fix its permission list before you go on: Composio starts with full mailbox access and contacts, which would push a send-only app into Google's long review. Keep only what you picked in step 1. Create the auth config, copy its ID and use it to connect. Connect your test Gmail account and run one real action, one your permissions allow: read a message if you chose reading, or send yourself an email if you chose sending. Expect to reconnect every seven days while the app is in Testing.",
+    "detail": "Paste the client ID and secret into the Composio Gmail setup. Then fix its permission list before you go on: Composio starts with full mailbox access and contacts, which would push a send-only app into Google's long review. Keep only what you picked in step 1. Create the auth config and copy its ID. Click Connect Account, sign in as your test user and approve. Under Accounts, check that the connection shows Active. Then run one real action, one your permissions allow: read a message if you chose reading, or send yourself an email if you chose sending. Expect to reconnect every seven days while the app is in Testing.",
     "stage": "test",
     "who": "you",
     "link": null,
     "evidence": [
      "gmail-05",
-     "gmail-42"
+     "gmail-42",
+     "gmail-55"
     ]
    },
    {
     "title": "Check the 1 February 2027 rule before you spend money",
-    "detail": "Google says that from 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli (its command-line tool). We could not establish how this applies to calls made through Composio. Google also plans to charge for heavy use from 1 April 2027. Read Google's page, then ask Composio which route its Gmail tools will use after that date. A six-week review started on 22 December 2026 would end around the day the rule begins, so settle this before you pay an assessor. If the answer is Google's MCP servers, your client needs the AI-powered agent setting from step 5.",
+    "detail": "Google says that from 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli (its command-line tool). We could not establish how this applies to calls made through Composio. The same page also says that, from that date, external agents that call its REST APIs directly are held to Standard Tier limits. The Standard Tier is the default and never charges: over its limits, requests are held back until the limit resets. Charges start on 1 April 2027, only for projects that opt in to the Scaled Tier. Read Google's page, then ask Composio which route its Gmail tools will use after that date. A six-week review started on 22 December 2026 would end around the day the rule begins, so settle this before you pay an assessor. If the answer is Google's MCP servers, your client needs the AI-powered agent setting from step 5.",
     "stage": "launch",
     "who": "you",
     "link": "https://developers.google.com/workspace/guides/quota-usage-tiers",
@@ -190,12 +214,13 @@
      "gmail-14",
      "gmail-28",
      "gmail-32",
-     "gmail-47"
+     "gmail-47",
+     "gmail-56"
     ]
    },
    {
     "title": "Set up a production project, homepage and privacy policy",
-    "detail": "Google wants production in its own Cloud project, so repeat steps 2, 3 and 5 in a new one. Put a homepage on your own domain that says what the app does and links to your terms of service and privacy policy. In the policy, say what Gmail data you read, why, where it is stored and that you do not use it to train general AI models. Add the sentence saying you follow Google's Limited Use rules. Then prove you own the domain in Google Search Console. An agent can draft the pages; you approve them and verify the domain.",
+    "detail": "Google wants production in its own Cloud project, so repeat steps 2 to 5 in a new one, including the test user. Then repeat the Composio part of step 6 with the new client ID and secret and only the permissions you need. That gives you a new auth config ID. Put a homepage on your own domain that says what the app does and links to your terms of service and privacy policy. In the policy, say what Gmail data you read, why, where it is stored and that you do not use it to train general AI models. Add the sentence saying you follow Google's Limited Use rules. Enter the homepage, privacy policy and terms links on the Branding page. Then prove you own the domain in Google Search Console. An agent can draft the pages; you approve them and verify the domain.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://support.google.com/cloud/answer/13464321",
@@ -205,12 +230,13 @@
      "gmail-27",
      "gmail-43",
      "gmail-44",
-     "gmail-46"
+     "gmail-46",
+     "gmail-57"
     ]
    },
    {
     "title": "Move the redirect URL to your own domain",
-    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect address, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Composio documents a way round this: set up an address on your domain that redirects Google's reply (a 302), unchanged, to Composio's callback. Users still pass through backend.composio.dev. Never log that request, because it carries the sign-in code. Put your address in the Google client and in the redirect field of your Composio auth config, then test a connection. Only after that works, remove the Composio URL and take composio.dev off the domain list. We have not tried this route.",
+    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect address, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Composio documents a way round this: set up an address on your domain that redirects Google's reply (a 302), unchanged, to Composio's callback. Users still pass through backend.composio.dev. Never log that request, because it carries the sign-in code. Put your address in the production Google client and in the redirect field of your production auth config in Composio, then test a connection. Only after that works, remove the Composio URL and take composio.dev off the domain list. We have not tried this route.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
@@ -223,18 +249,23 @@
    },
    {
     "title": "Record the demo video and write the justification",
-    "detail": "Record the whole flow: a user clicks connect, sees Google's consent screen, agrees, and the agent uses each permission you ask for. Then write one short paragraph per permission: what the agent does with it, and why a narrower one would not work. An agent can draft the text and the video script; you record and check.",
+    "detail": "Record the whole flow: a user clicks connect, sees Google's consent screen, agrees, and the agent uses each permission you ask for. Keep the consent screen in English, and show the app name and, in the browser's address bar, the client ID. If you use several clients, show each one. Upload the video to YouTube as Unlisted. Then write one short paragraph per permission: what the agent does with it, and why a narrower one would not work. An agent can draft the text and the video script; you record and check.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://support.google.com/cloud/answer/13464321",
     "evidence": [
      "gmail-22",
-     "gmail-23"
+     "gmail-23",
+     "gmail-58",
+     "gmail-59",
+     "gmail-60",
+     "gmail-61",
+     "gmail-62"
     ]
    },
    {
     "title": "Submit for verification",
-    "detail": "In Google Auth platform, move the app from Testing to production and submit it: brand details first, then your Gmail permissions with the video and justification. The brand check usually takes minutes, or 2 to 3 business days if done by hand. The permission review is estimated at 10 business days for sending and 6 weeks for reading; neither is guaranteed. Watch your inbox and answer quickly, because the 6-week estimate depends on how fast you respond. If 'Publish app' is greyed out, finish the Branding page first.",
+    "detail": "In Google Auth platform, go in this order. Open Audience and click Publish app. Open Branding and click Verify Branding. When it passes, click Publish branding within 7 days, or you must run the check again. Google does not accept the permission request until branding is published. Then open the Verification Center and send your Gmail permissions with the video and justification. The brand check usually takes minutes, or 2 to 3 business days if done by hand. The permission review is estimated at 10 business days for sending and 6 weeks for reading; neither is guaranteed. Watch your inbox and answer quickly, because the 6-week estimate depends on how fast you respond. If 'Publish app' is greyed out, finish the Branding page first. Until the brand check passes, Google does not show your app's name and logo on the consent screen.",
     "stage": "launch",
     "who": "you",
     "link": "https://support.google.com/cloud/answer/13463817",
@@ -243,7 +274,14 @@
      "gmail-13",
      "gmail-14",
      "gmail-39",
-     "gmail-41"
+     "gmail-41",
+     "gmail-63",
+     "gmail-64",
+     "gmail-65",
+     "gmail-66",
+     "gmail-67",
+     "gmail-73",
+     "gmail-74"
     ]
    },
    {
@@ -346,6 +384,33 @@
     "evidence": [
      "gmail-38",
      "gmail-04"
+    ]
+   },
+   {
+    "see": "Google shows a redirect_uri_mismatch error.",
+    "do": "Copy the redirect URL from Composio again. Make sure exactly the same URL is in the Google client's authorized redirect URIs and in the Redirect URI field in Composio. A change in Google can take 5 minutes to a few hours to work.",
+    "contact": null,
+    "evidence": [
+     "gmail-54",
+     "gmail-68",
+     "gmail-69"
+    ]
+   },
+   {
+    "see": "You see 'Gmail API has not been used in project'.",
+    "do": "Turn on the Gmail API in the project that owns your OAuth client. Wait a few minutes, then try again.",
+    "contact": null,
+    "evidence": [
+     "gmail-48",
+     "gmail-70"
+    ]
+   },
+   {
+    "see": "Google shows 'Error 400: invalid_scope'.",
+    "do": "A permission in your Composio setup is wrong or badly written. Compare each one with Google's list of Gmail permissions.",
+    "contact": null,
+    "evidence": [
+     "gmail-71"
     ]
    },
    {
@@ -887,11 +952,282 @@
    "quote": "REST API usage is billed after exceeding daily no-charge allowances",
    "note": "Google expects under 1% of developers to need more than the free Standard Tier.",
    "check": "found"
+  },
+  {
+   "id": "gmail-48",
+   "topic": "step",
+   "claim": "In the Google Cloud console, you can turn on an API under APIs & Services, Library, by clicking the API and then Enable.",
+   "label": "official",
+   "url": "https://developers.google.com/workspace/guides/enable-apis",
+   "quote": "Click the API that you want to turn on. Click Enable.",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-49",
+   "topic": "prerequisite",
+   "claim": "The command line route needs the Google Cloud CLI installed.",
+   "label": "official",
+   "url": "https://developers.google.com/workspace/guides/enable-apis",
+   "quote": "Install or open the Google Cloud Command Line Interface (CLI)",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-50",
+   "topic": "step",
+   "claim": "Only a project that belongs to a Google Cloud organization can use the Internal audience.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "quote": "Projects associated with a Google Cloud Organization can configure Internal users to limit authorization",
+   "note": "A personal Gmail account has no organization, so it uses External. That step is our reading.",
+   "check": "found"
+  },
+  {
+   "id": "gmail-51",
+   "topic": "step",
+   "claim": "In Data Access, after choosing permissions under Add or remove scopes, click Update.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549135",
+   "quote": "button after selecting all scopes you want to add to your app",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-52",
+   "topic": "step",
+   "claim": "After choosing the permissions your app needs, click Save.",
+   "label": "official",
+   "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+   "quote": "After selecting the scopes required by your app, click Save",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-53",
+   "topic": "step",
+   "claim": "Google shows a warning before a listed test user can approve the app.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "quote": "Google will display a warning message before allowing a specified test user",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-54",
+   "topic": "step",
+   "claim": "The redirect URL in the Google client must exactly match the Redirect URI in the Composio auth config.",
+   "label": "official",
+   "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+   "quote": "must exactly match oauth_redirect_uri in your Composio auth config",
+   "note": "The field is called Redirect URI in the Composio dashboard.",
+   "check": "found"
+  },
+  {
+   "id": "gmail-55",
+   "topic": "step",
+   "claim": "In Composio, click Connect Account, sign in with a Google account that can use the app and approve. The connection should then show Active under Accounts.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "quote": "and approve the consent screen. Under Accounts, confirm the connection shows Active",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-56",
+   "topic": "cost",
+   "claim": "Google's Standard Tier, the default, never charges. Over its limits, requests are held back until the limit resets.",
+   "label": "official",
+   "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+   "quote": "Usage on the Standard Tier never produces a charge on a Google Cloud bill",
+   "note": "Charges apply only to projects that opt in to the Scaled Tier.",
+   "check": "found"
+  },
+  {
+   "id": "gmail-57",
+   "topic": "review_submission",
+   "claim": "External production apps must have homepage, privacy policy and terms of service links on the Branding page. Without them, you can't submit for verification.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549049",
+   "quote": "These links are required for all external production apps.",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-58",
+   "topic": "review_submission",
+   "claim": "The demo video must be uploaded to YouTube with its visibility set to Unlisted.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "quote": "Upload the video to YouTube Studio and set Visibility as Unlisted",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-59",
+   "topic": "review_submission",
+   "claim": "The demo video must show the sign-in and consent flow in English.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "quote": "Show the OAuth grant process that users will experience, in English",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-60",
+   "topic": "review_submission",
+   "claim": "The demo video must show the app name on the consent screen.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "quote": "Show that the OAuth consent screen correctly displays the App Name",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-61",
+   "topic": "review_submission",
+   "claim": "The demo video must show the app's client ID in the browser's address bar on the consent screen.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "quote": "browser address bar of the OAuth consent screen correctly includes your app's OAuth client",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-62",
+   "topic": "review_submission",
+   "claim": "If the app uses several OAuth clients, the demo video must show how data is accessed on each one.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "quote": "show how the data is accessed on each OAuth client",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-63",
+   "topic": "step",
+   "claim": "The Publish app button moves a project from Testing to In production.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "quote": "considered In production after selecting the Publish app button",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-64",
+   "topic": "review_submission",
+   "claim": "The Verify Branding button on the Branding page starts the brand check.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "quote": "Click the Verify Branding button to start the evaluation process",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-65",
+   "topic": "limit",
+   "claim": "A passed brand check is valid for 7 days. If you don't click Publish branding in that time, you must run the check again.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "quote": "Compliant verification results are valid for 7 days",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-66",
+   "topic": "review_submission",
+   "claim": "Your branding must be published before you can ask Google to verify permissions.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "quote": "must have a published branding status before you can request verification for data access",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-67",
+   "topic": "review_submission",
+   "claim": "The Verification Center shows the status of your permission request, and is where you give extra information such as a demo video.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "quote": "navigate to the OAuth Verification Center to track your Data access status",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-68",
+   "topic": "blocker",
+   "claim": "Google shows redirect_uri_mismatch when the redirect URL in the request is not one of the client's authorized redirect URIs.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "quote": "does not match an authorized redirect URI for the OAuth client ID",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-69",
+   "topic": "blocker",
+   "claim": "Changes to a client's redirect URIs can take 5 minutes to a few hours to work.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "quote": "It may take 5 minutes to a few hours for changes",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-70",
+   "topic": "blocker",
+   "claim": "The error 'Gmail API has not been used in project' means the Gmail API is off in the project that owns your client. Turn it on, wait a few minutes and try again.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "quote": "Gmail API must be enabled in the Google Cloud project that owns those credentials",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-71",
+   "topic": "blocker",
+   "claim": "'Error 400: invalid_scope' means a requested permission is not valid or is written wrongly.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "quote": "The requested scopes are invalid or incorrectly formatted in the authorization URL",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-72",
+   "topic": "step",
+   "claim": "After filling in the client form, click Create to make the OAuth client.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "quote": "client type and click the CREATE button to create the client",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-73",
+   "topic": "step",
+   "claim": "You publish the app from the Audience page.",
+   "label": "official",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "quote": "To let any Google account connect, publish the app under Audience",
+   "note": "",
+   "check": "found"
+  },
+  {
+   "id": "gmail-74",
+   "topic": "blocker",
+   "claim": "Until an app completes brand verification, Google does not show its name and logo on the consent screen.",
+   "label": "official",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+   "quote": "the app's name and logo are not displayed on the consent screen",
+   "note": null,
+   "check": "found"
   }
  ],
  "directory": {
   "status": "managed",
   "name": "Gmail",
+  "match": "exact",
   "url": "https://docs.composio.dev/toolkits/gmail",
   "fetched": "2026-12-22"
  },

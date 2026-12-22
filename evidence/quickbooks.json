@@ -258,10 +258,10 @@
    "id": "quickbooks-29",
    "topic": "cost",
    "label": "official",
-   "claim": "Intuit's terms require professional, cyber and general liability insurance while you use the platform and for three years after.",
-   "quote": "you must maintain, at your own expense, professional liability, cyber liability, general liability",
+   "claim": "Intuit's terms require professional, cyber and general liability insurance, plus product liability if it applies to you, during the agreement and for three years after.",
+   "quote": "professional liability, cyber liability, general liability, and (if applicable) product liability insurance",
    "url": "https://developer.intuit.com/app/developer/qbo/docs/legal-agreements/intuit-terms-of-service-for-intuit-developer-services",
-   "note": "Section 16.4. Product liability too, if it applies."
+   "note": "Section 16.4."
   },
   {
    "id": "quickbooks-30",

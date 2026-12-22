@@ -1,0 +1,297 @@
+{
+"app": "Intuit QuickBooks",
+"website": "https://developer.intuit.com/",
+"guide": {
+"headline": "Create a QuickBooks app in the Intuit Developer Portal to manage OAuth 2.0 credentials and connect to your account.",
+"biggest_blocker": "Mandatory app store review process for public distribution.",
+"biggest_blocker_evidence": [
+"e6",
+"e14"
+],
+"own_app_advice": "Composio can store and refresh tokens for your own apps, keeping your development credentials secure while managing the refresh token lifecycle for you.",
+"test": {
+"difficulty": "Medium",
+"rule": "Medium because you must manually register your application and configure scopes in the Intuit Developer Portal before connection.",
+"hands_on_min_minutes": 20,
+"hands_on_max_minutes": 40,
+"hands_on_basis": "Our estimate: Portal account creation, app registration, and configuring redirect URIs.",
+"wait_min_days": 0.0,
+"wait_max_days": 0.0,
+"wait_text": "Immediate access once registered.",
+"wait_note": null,
+"wait_source": "no_review",
+"evidence": [
+"e1",
+"e2"
+]
+},
+"launch": {
+"difficulty": "Hard",
+"rule": "Hard because listing on the QuickBooks App Store requires a rigorous three-part review process including technical, security, and marketing evaluations.",
+"hands_on_min_minutes": 120,
+"hands_on_max_minutes": 300,
+"hands_on_basis": "Our estimate: Preparing documentation, security scan readiness, and responding to review feedback cycles.",
+"wait_min_days": 66.0,
+"wait_max_days": 70.0,
+"wait_text": "Up to 66-70 calendar days",
+"wait_note": "Includes initial contact, technical review, security scanning, and marketing review phases.",
+"wait_source": "official",
+"evidence": [
+"e6",
+"e7",
+"e8",
+"e9",
+"e10"
+]
+},
+"prerequisites": [
+{
+"item": "Intuit Developer Account",
+"why": "Required to register an app and obtain OAuth 2.0 client IDs.",
+"needed_for": "test",
+"evidence": [
+"e1",
+"e2"
+]
+},
+{
+"item": "HTTPS-enabled Redirect URL",
+"why": "Intuit requires TLS for all OAuth 2.0 callback URLs.",
+"needed_for": "test",
+"evidence": [
+"e3"
+]
+}
+],
+"steps": [
+{
+"title": "Register your app",
+"detail": "Log in to the Intuit Developer Portal, create a new app, and select the QuickBooks Online Accounting scope.",
+"stage": "test",
+"who": "you",
+"link": "https://developer.intuit.com/",
+"evidence": [
+"e2"
+]
+},
+{
+"title": "Configure OAuth settings",
+"detail": "In the app dashboard, set your redirect URI to the one provided in your Composio dashboard and copy your Client ID and Secret.",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": []
+},
+{
+"title": "Submit for review",
+"detail": "Once your app is ready for public distribution, submit your app within the Intuit Developer Portal to start the review process.",
+"stage": "launch",
+"who": "you",
+"link": null,
+"evidence": [
+"e6"
+]
+}
+],
+"approval_trigger": {
+"text": "Submitting the app through the Intuit Developer Portal starts the technical, security, and marketing review pipeline.",
+"evidence": [
+"e6"
+]
+},
+"approval_submit": [
+{
+"text": "Wait for Intuit to email you to schedule a call regarding requirements.",
+"evidence": [
+"e7"
+]
+},
+{
+"text": "Provide readiness confirmation to trigger the technical review.",
+"evidence": [
+"e8"
+]
+}
+],
+"approval_rejections": [
+{
+"text": "If any medium-priority or higher issues are found, resolve them and resubmit the app to continue the review.",
+"evidence": [
+"e12"
+]
+},
+{
+"text": "Fix any failures from any of the three review stages and resubmit.",
+"evidence": [
+"e11"
+]
+}
+],
+"blockers": [
+{
+"see": "Non-HTTPS redirect URL error",
+"do": "Ensure your redirect URL starts with https:// as IP addresses are not supported.",
+"contact": null,
+"evidence": [
+"e3"
+]
+},
+{
+"see": "Review rejection notice",
+"do": "Address the specific security or technical findings and resubmit your application.",
+"contact": null,
+"evidence": [
+"e11",
+"e12"
+]
+}
+],
+"message": {
+"send_to": "Intuit Developer Support",
+"subject": "Inquiry regarding private distribution for [Your App Name]",
+"body": "I am developing an integration for private use with [Your App Name]. Could you clarify if the full App Store review is required for non-public applications, or if there is an alternative pathway for private deployment?"
+},
+"next_action": "Sign in to the Intuit Developer Portal and register your application to obtain your Client ID and Client Secret.",
+"unknowns": [
+"Explicit rules for private/internal-only OAuth applications outside of the App Store review process.",
+"Specific requirements for AI agent behavior in the review process."
+]
+},
+"claims": [
+{
+"topic": "need_own_app",
+"claim": "Only registered apps can connect to the Intuit OAuth2.0 server, call our API, and end-users’ QuickBooks Online companies.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/faq.html",
+"quote": "Only registered apps can connect to the Intuit OAuth2.0 server, call our API, and end-users’ QuickBooks Online companies.",
+"id": "e1",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "Start by signing in to your developer account and creating an app on the Intuit Developer Portal, selecting the QuickBooks Online Accounting scope.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/oauth-2.0.html",
+"quote": "When you create your app, select the QuickBooks Online Accounting scope .",
+"id": "e2",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "HTTP redirect URIs must be protected with TLS security, beginning with https, and IP addresses aren’t allowed.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/faq.html",
+"quote": "The Intuit OAuth 2.0 Server can only redirect to URIs beginning with https .",
+"id": "e3",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Access tokens are valid for 60 minutes (3,600 seconds) before expiring.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/oauth-2.0.html",
+"quote": "Access tokens are valid for 60 minutes (3,600 seconds).",
+"id": "e4",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Refresh tokens have a rolling expiry of 100 days and a maximum validity period of five years.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/faq.html",
+"quote": "All refresh tokens have a maximum validity period of five years.",
+"id": "e5",
+"check": "found"
+},
+{
+"topic": "review_trigger",
+"claim": "When you list your app on the QuickBooks App Store, it needs to pass a three-part review consisting of technical, security, and marketing reviews.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review.html",
+"quote": "When you list your app on the QuickBooks App Store , it needs to pass a three-part review.",
+"id": "e6",
+"check": "found"
+},
+{
+"topic": "review_wait",
+"claim": "Intuit sends an email to setup a call to go over the requirements within two business days of submitting an app for review.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review.html",
+"quote": "We’ll send you an email to setup a call to go over the requirements within two business days of you submitting your app for review.",
+"id": "e7",
+"check": "found"
+},
+{
+"topic": "review_wait",
+"claim": "Typical response time for the technical review is 10 business days once the developer confirms their readiness.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review.html",
+"quote": "the response period is 10 business days once the developer confirms their readiness for the review to proceed.",
+"id": "e8",
+"check": "found"
+},
+{
+"topic": "review_wait",
+"claim": "The security review takes up to 30 business days from the start of the scan following completion of setup.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review.html",
+"quote": "Up to 30 business days from the start of the scan, following completion of setup.",
+"id": "e9",
+"check": "found"
+},
+{
+"topic": "review_wait",
+"claim": "Marketing review response period is 5 business days following approval of the security review.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review.html",
+"quote": "The response period is 5 business days following approval of the security review.",
+"id": "e10",
+"check": "found"
+},
+{
+"topic": "rejection",
+"claim": "If an app fails any stage of the review, you need to fix the issues and resubmit to continue the process.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review.html",
+"quote": "If an app fails any stage of the review, you’ll need to fix thise issues and resubmit to continue the process.",
+"id": "e11",
+"check": "found"
+},
+{
+"topic": "rejection",
+"claim": "If any medium-priority or higher issues are found during the technical review, you must resolve them and resubmit your app.",
+"label": "official",
+"url": "https://static.developer.intuit.com/output_html/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review.html",
+"quote": "If any medium-priority or higher issues were found, you’ll need to resolve them and resubmit your app to continue the review process.",
+"id": "e12",
+"check": "found"
+},
+{
+"topic": "automation",
+"claim": "We did not find explicit rules or restrictions regarding AI agents, automation, MCP, or training on data in the provided documentation.",
+"label": "unknown",
+"url": null,
+"quote": null,
+"id": "e13",
+"check": "not_applicable"
+},
+{
+"topic": "cost",
+"claim": "The Intuit App Partner Program is available for partners based in the US, UK, Australia, and Canada (excluding Quebec).",
+"label": "official",
+"url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+"quote": "The Intuit App Partner Program is available for partners based in the US, UK, Australia, and Canada (excluding Quebec).",
+"id": "e14",
+"check": "found_in_reader"
+}
+],
+"directory": {
+"status": "not_listed",
+"url": "https://docs.composio.dev/toolkits/managed-auth",
+"fetched": "2026-12-22"
+},
+"kind": "live",
+"checked": "2026-12-22",
+"model": "gemini-3.5-flash-lite (finding pages), gemini-3.1-flash-lite (reading and writing)",
+"light": true
+}

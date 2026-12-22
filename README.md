@@ -9,7 +9,7 @@ Built for Composio's APM, Integrations take-home. It is not a Composio product.
 ## What it does
 
 - **Library:** GitHub, Slack, Gmail, LinkedIn and QuickBooks. Each guide covers difficulty, your work, the provider's wait, steps, blockers, a message ready to send and one next action.
-- **Live agent:** type an app name or website. It searches, reads the provider's docs, records claims with quotes, and writes a guide with a permanent link.
+- **Live agent:** type an app name or website. It reads Composio's own page for the app, then the provider's docs, records claims with quotes, and writes a guide with a permanent link. If the name is another name for a library app, it sends you to the library guide.
 - **Checks page** (`/checks`): what we verified, corrected and could not find out.
 - **For agents:** every guide also comes as `/g/<app>.md` and `/g/<app>.json`, with an index at `/llms.txt`.
 
@@ -35,6 +35,7 @@ To host it, use the Dockerfile, set the same variables and point `DATA_DIR` at a
 
 - **Test and launch are separate.** Each has its own difficulty, work time and wait.
 - **Find, extract, write.** A light model finds the pages, a stronger one pulls out quoted facts, and code refuses any fact whose quote isn't on its page. The guide is then written from those facts only.
+- **When the agent is not sure, the guide says so.** Code decides whether a review gates customers. A marketplace or listing review is shown as a separate, optional line. A wait is shown only if a quote about review time states that number. Otherwise the guide says "We could not establish".
 - **Web pages are data, not instructions.** Private network addresses are blocked, and runs are limited per person and per day.
 - **Free services,** so anyone can run it.
 
@@ -43,7 +44,8 @@ The reasons, and the plan for 100 guides, are in [docs/approach.md](docs/approac
 ## Limitations
 
 - The library was researched and written by Claude Opus 5.6 in Claude Code. The live agent uses a free Gemini model with less time, so its guides are thinner and no person has reviewed them.
-- Free tiers have daily limits. When they run out, the live agent says so and the library keeps working.
+- Free tiers have daily limits. When they run out, the live agent says so and the library keeps working. `python -m scripts.check_allowance` shows which models can still answer.
+- Live guides are not listed on the home page. Each stays at its own link, with a "not reviewed" notice.
 - A found quote proves where a claim came from, not that the claim is right. See the checks page.
 - Pages behind a login can't be read. The guide says so instead of guessing.
 - Hands-on times are our estimates.

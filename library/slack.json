@@ -2,7 +2,7 @@
  "app": "Slack",
  "website": "https://slack.com",
  "guide": {
-  "headline": "Most teams should use Composio's Slack-approved shared app. Your own app works at once in your workspace, but customers need Marketplace review for full speed.",
+  "headline": "Start with Composio's Slack-approved app unless you need new-message triggers. Your own app works in your workspace, but reading messages is slow for customers until Marketplace approval. If users could pay for your product, you need an agreement with Slack.",
   "biggest_blocker": "Your own test will hide the main limit. In your own workspace the app counts as internal and reads messages at normal speed. In every other workspace, until it is Marketplace-approved, a new app gets 1 request per minute and at most 15 messages per request on channel history and thread replies.",
   "biggest_blocker_evidence": [
    "slack-13",
@@ -37,8 +37,8 @@
    "hands_on_basis": "Our estimate, on top of the test stage: one listing, a written reason for each permission, one demo video, one test account, and landing, support and privacy pages. It leaves out winning 10 workspaces and fixing what reviewers find.",
    "wait_min_days": null,
    "wait_max_days": 84.0,
-   "wait_text": "Up to 2 weeks, then up to 10 weeks",
-   "wait_note": "That is Slack's estimate for one clean pass: 10 business days, then 10 weeks. Early resubmissions go to the back of the queue. It leaves out any security review, which has no published time, and the time to reach 10 active workspaces.",
+   "wait_text": "Marketplace review: up to 2 weeks, then up to 10 weeks",
+   "wait_note": "Unlisted pilot: no Slack review, but reading is slow and commercial distribution needs an agreement. Marketplace: up to 10 business days for first feedback, then up to 10 weeks for functional feedback. That is Slack's estimate for one clean pass. Early resubmissions go to the back of the queue. It leaves out any security review, which has no published time, and the time to reach 10 active workspaces.",
    "wait_source": "official",
    "evidence": [
     "slack-01",
@@ -48,6 +48,19 @@
     "slack-23",
     "slack-26",
     "slack-40"
+   ]
+  },
+  "customer_gate": {
+   "review_before_customers": "yes",
+   "what": "That is for a commercial product: Slack's API terms bar distributing an app commercially without a separate agreement, which usually means Marketplace review. An unlisted pilot needs no Slack review.",
+   "unlisted_limits": "An unlisted app shared outside your own workspace reads history at 1 request a minute and 15 messages a request, and cannot use the Slack MCP server.",
+   "listing_review": "",
+   "evidence": [
+    "slack-01",
+    "slack-12",
+    "slack-13",
+    "slack-14",
+    "slack-17"
    ]
   },
   "prerequisites": [
@@ -62,10 +75,12 @@
    },
    {
     "item": "An HTTPS redirect URL",
-    "why": "Slack asks for HTTPS on OAuth redirect URLs. With Composio, copy the one shown in its dashboard.",
+    "why": "Slack asks for HTTPS on OAuth redirect URLs. With Composio, copy the one shown in its dashboard. If you turn on PKCE, http://localhost counts as a desktop redirect, which cannot ask for bot permissions.",
     "needed_for": "test",
     "evidence": [
-     "slack-08"
+     "slack-08",
+     "slack-42",
+     "slack-43"
     ]
    },
    {
@@ -467,11 +482,11 @@
   {
    "id": "slack-08",
    "topic": "prerequisite",
-   "claim": "Slack says OAuth redirect URLs must use HTTPS. Its PKCE page also accepts http://localhost while you develop.",
+   "claim": "Slack says OAuth redirect URLs must use HTTPS.",
    "label": "official",
    "url": "https://docs.slack.dev/authentication/installing-with-oauth",
    "quote": "A Redirect URL must also use HTTPS.",
-   "note": "Possible exception: the PKCE page treats http://localhost redirects as desktop redirects for PKCE apps, which cannot request bot scopes: https://docs.slack.dev/authentication/using-pkce",
+   "note": "PKCE apps treat http://localhost differently: see slack-42 and slack-43.",
    "check": "found"
   },
   {
@@ -803,11 +818,32 @@
    "quote": "you’ll be able to publish at your own convenience from the app settings page",
    "note": "",
    "check": "found"
+  },
+  {
+   "id": "slack-42",
+   "topic": "prerequisite",
+   "claim": "If an app has turned on PKCE, Slack treats http://localhost redirects as desktop redirects.",
+   "label": "official",
+   "url": "https://docs.slack.dev/authentication/using-pkce",
+   "quote": "are treated as desktop redirects if the app has opted into PKCE",
+   "note": "If the app has never turned on PKCE, localhost is treated like any server redirect.",
+   "check": "found"
+  },
+  {
+   "id": "slack-43",
+   "topic": "limit",
+   "claim": "Desktop redirects can't ask for bot permissions.",
+   "label": "official",
+   "url": "https://docs.slack.dev/authentication/using-pkce",
+   "quote": "Desktop redirects are not allowed to request bot scopes.",
+   "note": "",
+   "check": "found"
   }
  ],
  "directory": {
   "status": "managed",
   "name": "Slack",
+  "match": "exact",
   "url": "https://docs.composio.dev/toolkits/slack",
   "fetched": "2026-12-22"
  },

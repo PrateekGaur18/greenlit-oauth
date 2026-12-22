@@ -1,0 +1,303 @@
+{
+"app": "HubSpot",
+"website": "https://www.hubspot.com",
+"guide": {
+"headline": "Use HubSpot OAuth for any multi-account app or public marketplace listing, requiring app certification for official distribution.",
+"biggest_blocker": "Meeting the 60 active, unique install requirement for marketplace certification.",
+"biggest_blocker_evidence": [
+"e10"
+],
+"own_app_advice": "While Composio manages token storage and refreshing for you, building your own app allows for deep integration. Use managed apps only for testing or internal tools to avoid shared rate limits.",
+"test": {
+"difficulty": "Easy",
+"rule": "Testing with your own account requires no review and can be done immediately after setting up OAuth credentials.",
+"hands_on_min_minutes": 20,
+"hands_on_max_minutes": 40,
+"hands_on_basis": "Our estimate: creating the developer account, configuring OAuth scopes, and testing the flow.",
+"wait_min_days": null,
+"wait_max_days": null,
+"wait_text": "No waiting period",
+"wait_note": null,
+"wait_source": "no_review",
+"evidence": []
+},
+"launch": {
+"difficulty": "Hard",
+"rule": "Public distribution via the HubSpot Marketplace requires certification, which includes a demo video and a 60-active-install minimum.",
+"hands_on_min_minutes": 120,
+"hands_on_max_minutes": 300,
+"hands_on_basis": "Our estimate: preparing documentation, recording a demo video, and submitting the certification request.",
+"wait_min_days": null,
+"wait_max_days": null,
+"wait_text": "Provider doesn't say",
+"wait_note": "Waiting time is determined by the Ecosystem Quality team's review speed.",
+"wait_source": "not_stated",
+"evidence": [
+"e6",
+"e7"
+]
+},
+"prerequisites": [
+{
+"item": "HubSpot Developer Account",
+"why": "Required to create apps and register OAuth credentials.",
+"needed_for": "test",
+"evidence": []
+},
+{
+"item": "Super Admin or Marketplace Access permissions",
+"why": "Necessary for installing apps in the HubSpot account.",
+"needed_for": "test",
+"evidence": [
+"e2"
+]
+},
+{
+"item": "Demo video",
+"why": "Mandatory submission material for the certification review process.",
+"needed_for": "launch",
+"evidence": [
+"e7"
+]
+}
+],
+"steps": [
+{
+"title": "Register App",
+"detail": "Create an app in your HubSpot Developer portal to receive Client ID and Client Secret.",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": []
+},
+{
+"title": "Configure Redirect URL",
+"detail": "Set the redirect URL in your HubSpot app settings. Use HTTPS for production; localhost is allowed for testing. Do not use IP addresses.",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": [
+"e12"
+]
+},
+{
+"title": "Set Scopes",
+"detail": "Edit the auth property in your app-hsmeta.json file locally to define requested permissions, then run the hs project upload command.",
+"stage": "test",
+"who": "agent",
+"link": null,
+"evidence": [
+"e3"
+]
+},
+{
+"title": "Implement OAuth Flow",
+"detail": "Direct users to the HubSpot install URL. Upon authorization, HubSpot redirects to your URL with a code. Exchange this code for an access token.",
+"stage": "test",
+"who": "agent",
+"link": null,
+"evidence": []
+},
+{
+"title": "Submit for Certification",
+"detail": "Submit your app via the Marketplace certification portal, ensuring you include your demo video.",
+"stage": "launch",
+"who": "you",
+"link": null,
+"evidence": [
+"e7"
+]
+}
+],
+"approval_trigger": {
+"text": "HubSpot requires certification for any app listed on the Marketplace.",
+"evidence": [
+"e1"
+]
+},
+"approval_submit": [
+{
+"text": "Submit one app at a time to avoid automatic rejection.",
+"evidence": [
+"e8",
+"e9"
+]
+}
+],
+"approval_rejections": [
+{
+"text": "Apps are rejected if they lack the required 60 unique active installs or fail to meet standards, including excessive error rates (over 5%).",
+"evidence": [
+"e5",
+"e10",
+"e13"
+]
+}
+],
+"blockers": [
+{
+"see": "Marketplace certification rejection",
+"do": "Review the feedback provided by the Ecosystem Quality team.",
+"contact": "HubSpot Developer Support",
+"evidence": [
+"e13"
+]
+},
+{
+"see": "Low install count",
+"do": "Promote your app to reach the 60 unique install threshold before re-submitting.",
+"contact": null,
+"evidence": [
+"e10"
+]
+}
+],
+"message": {
+"send_to": "HubSpot Developer Support",
+"subject": "Inquiry regarding certification timeline for [App Name]",
+"body": "Hi, I am preparing [App Name] for Marketplace certification. Could you clarify the current estimated review turnaround time for new apps once the demo video and requirements are submitted? Thank you."
+},
+"next_action": "Log in to your HubSpot Developer portal and configure the initial OAuth settings.",
+"unknowns": [
+"Exact number of business days for certification review."
+]
+},
+"claims": [
+{
+"topic": "need_own_app",
+"claim": "Any app designed for installation by multiple HubSpot accounts or listing on the HubSpot Marketplace must use OAuth.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth.md",
+"quote": "Any app designed for installation by multiple HubSpot accounts or listing on the HubSpot Marketplace must use OAuth.",
+"id": "e1",
+"check": "found"
+},
+{
+"topic": "prerequisite",
+"claim": "Users installing apps in their HubSpot account must either be a Super Admin or have HubSpot Marketplace Access permissions.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth.md",
+"quote": "Users installing apps in their HubSpot account must either be a Super Admin",
+"id": "e2",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "To update your app's scopes, edit the corresponding scopes within the auth property of your app's app-hsmeta.json file locally, then run the hs project upload command.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth.md",
+"quote": "To update your app's scopes, edit the corresponding scopes within the auth property of your app's app-hsmeta.json",
+"id": "e3",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Each HubSpot account that installs a publicly distributed OAuth app via the marketplace is limited to 110 requests every 10 seconds, excluding the CRM Search API.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines",
+"quote": "each HubSpot account that installs your app is limited to 110 requests every 10 seconds. This excludes the CRM Search API.",
+"id": "e4",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Requests resulting in an error response must not exceed 5% of total daily requests to pass Marketplace certification.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines",
+"quote": "Requests resulting in an error response shouldn’t exceed 5% of your total daily requests. If you plan on listing your app in the HubSpot Marketplace",
+"id": "e5",
+"check": "found"
+},
+{
+"topic": "review_wait",
+"claim": "We did not find official documentation for the exact review wait time beyond the Ecosystem Quality team response time.",
+"label": "unknown",
+"url": null,
+"quote": null,
+"id": "e6",
+"check": "not_applicable"
+},
+{
+"topic": "review_trigger",
+"claim": "HubSpot will not review your app unless you submit a demo video as instructed when applying for app certification.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements.md",
+"quote": "HubSpot will not review your app unless you submit a demo video as instructed",
+"id": "e7",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "You can only submit one app at a time for certification.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements.md",
+"quote": "You can only submit one app at a time for certification.",
+"id": "e8",
+"check": "found"
+},
+{
+"topic": "rejection",
+"claim": "If you submit more than one app for certification at the same time, they will be rejected based on the order of submission.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements.md",
+"quote": "If you submit more than one app for certification at the same time, they will be rejected based on the order of submission.",
+"id": "e9",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Your app must have at least 60 active, unique installs to qualify for and retain certification.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements.md",
+"quote": "Your app must have at least 60 active,",
+"id": "e10",
+"check": "found"
+},
+{
+"topic": "cost",
+"claim": "HubSpot does not charge a fee to list or certify apps in the HubSpot Marketplace, nor a fee for installs generated through the Marketplace.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements.md",
+"quote": "No, we do not charge you a fee to list or certify your apps in the HubSpot Marketplace",
+"id": "e11",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "For security reasons, the redirect URL must use https in production, though http can be used when testing using localhost, and IP addresses are not supported.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth.md",
+"quote": "For security reasons, this URL must use https in production. (When testing using localhost, http can be used.)",
+"id": "e12",
+"check": "found"
+},
+{
+"topic": "rejection",
+"claim": "HubSpot can reject an app certification request at their discretion if it doesn't meet the set standards.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements.md",
+"quote": "HubSpot can reject an app certification request at their discretion if it doesn't meet the set standards.",
+"id": "e13",
+"check": "found"
+},
+{
+"topic": "automation",
+"claim": "Apps must use APIs to create properties, workflows, and custom workflow actions instead of requiring user action.",
+"label": "official",
+"url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements.md",
+"quote": "Using APIs to create properties, workflows, and custom workflow actions instead of requiring user action.",
+"id": "e14",
+"check": "found"
+}
+],
+"directory": {
+"status": "managed",
+"name": "HubSpot",
+"url": "https://docs.composio.dev/toolkits/hubspot",
+"fetched": "2026-12-22"
+},
+"kind": "live",
+"checked": "2026-12-22",
+"model": "gemini-3.5-flash-lite (finding pages), gemini-3.1-flash-lite (reading and writing)",
+"light": true
+}

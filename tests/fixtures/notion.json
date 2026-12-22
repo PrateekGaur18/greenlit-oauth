@@ -1,0 +1,348 @@
+{
+"app": "Notion",
+"website": "https://www.notion.so",
+"guide": {
+"headline": "Set up Notion OAuth to let AI agents act on behalf of users across Notion workspaces.",
+"biggest_blocker": "Listings cannot be edited while a submission is pending review by the Notion team.",
+"biggest_blocker_evidence": [
+"e17"
+],
+"own_app_advice": "Composio stores and refreshes tokens for your own app, while managed apps share provider rate limits with other customers.",
+"test": {
+"difficulty": "Easy",
+"rule": "Self-serve with no review required to test using your own account and client credentials.",
+"hands_on_min_minutes": 5,
+"hands_on_max_minutes": 15,
+"hands_on_basis": "Our estimate: 5 form fields plus client ID and secret copying.",
+"wait_min_days": 0.0,
+"wait_max_days": 0.0,
+"wait_text": "Instant",
+"wait_note": "No waiting required for testing.",
+"wait_source": "no_review",
+"evidence": [
+"e9"
+]
+},
+"launch": {
+"difficulty": "Medium",
+"rule": "A review is needed only for a Marketplace listing, but real users can connect without it via an unlisted or private route.",
+"hands_on_min_minutes": 10,
+"hands_on_max_minutes": 20,
+"hands_on_basis": "Our estimate: filling out listing details and uploading branding assets.",
+"wait_min_days": 7.0,
+"wait_max_days": 14.0,
+"wait_text": "5-10 business days",
+"wait_note": "After submission, expect to hear back from our team within 5-10 business days via email.",
+"wait_source": "official",
+"evidence": [
+"e8",
+"e12"
+]
+},
+"prerequisites": [
+{
+"item": "Workspace owner status",
+"why": "You are required to be a workspace owner to create a connection.",
+"needed_for": "test",
+"evidence": [
+"e2"
+]
+},
+{
+"item": "Marketplace profile owner or admin",
+"why": "To publish a connection, you need to be one of its connection owners and an owner or admin of your Marketplace profile.",
+"needed_for": "launch",
+"evidence": [
+"e11"
+]
+}
+],
+"steps": [
+{
+"title": "Create connection",
+"detail": "Navigate to Notion's Developer portal and register your connection details.",
+"stage": "test",
+"who": "you",
+"link": "https://developers.notion.com",
+"evidence": [
+"e2",
+"e3"
+]
+},
+{
+"title": "Configure redirect URI",
+"detail": "Under the OAuth configuration section in the Developer portal, copy the redirect URI shown in the Composio dashboard.",
+"stage": "test",
+"who": "prepare",
+"link": "https://developers.notion.com",
+"evidence": [
+"e3"
+]
+},
+{
+"title": "Set installation scope",
+"detail": "Set the installation scope at creation time, noting it cannot be changed later.",
+"stage": "test",
+"who": "you",
+"link": "https://developers.notion.com",
+"evidence": [
+"e6"
+]
+},
+{
+"title": "Implement token exchange",
+"detail": "Exchange the temporary code for an access token via a POST request to https://api.notion.com/v1/oauth/token using HTTP Basic Authentication.",
+"stage": "test",
+"who": "agent",
+"link": "https://developers.notion.com",
+"evidence": [
+"e4"
+]
+},
+{
+"title": "Implement token refresh",
+"detail": "Send the refresh_token in a POST request to https://api.notion.com/v1/oauth/token using HTTP Basic Authentication.",
+"stage": "test",
+"who": "agent",
+"link": "https://developers.notion.com",
+"evidence": [
+"e5"
+]
+},
+{
+"title": "Prepare Marketplace listing",
+"detail": "Provide a listing name, description, category, tags, listing images, logo, and associate a public connection.",
+"stage": "launch",
+"who": "prepare",
+"link": "https://developers.notion.com",
+"evidence": [
+"e10"
+]
+},
+{
+"title": "Submit for Marketplace review",
+"detail": "Submit your public connection for review to list it on the Notion Marketplace.",
+"stage": "launch",
+"who": "you",
+"link": "https://developers.notion.com",
+"evidence": [
+"e8"
+]
+}
+],
+"approval_trigger": {
+"text": "Public Notion OAuth connections are required to undergo a Notion security review before they can be listed on the Marketplace.",
+"evidence": [
+"e8"
+]
+},
+"approval_submit": [
+{
+"text": "Fill in the listing details, including name, description, category, tags, images, logo, and associated public connection.",
+"evidence": [
+"e10"
+]
+}
+],
+"approval_rejections": [
+{
+"text": "Connections are rejected for brand or trademark issues, quality concerns, or failure to meet baseline criteria.",
+"evidence": [
+"e13"
+]
+}
+],
+"blockers": [
+{
+"see": "Cannot edit listing while waiting for review",
+"do": "Wait for the review to complete before attempting to modify listing details.",
+"contact": null,
+"evidence": [
+"e17"
+]
+},
+{
+"see": "Scope change required after creation",
+"do": "Create a new integration since installation scope cannot be changed after creation.",
+"contact": null,
+"evidence": [
+"e6"
+]
+}
+],
+"message": {
+"send_to": "Notion Developer Support",
+"subject": "Question regarding Notion Marketplace review timeline",
+"body": "Hello, we are preparing our public connection for the Notion Marketplace. Could you confirm if our current submission is within the normal review window of 5 to 10 business days? Thank you, [Developer Name]"
+},
+"next_action": "Create an OAuth integration in the Notion Developer portal.",
+"unknowns": [
+"Exact automated verification checks performed during security review"
+]
+},
+"claims": [
+{
+"topic": "need_own_app",
+"claim": "You must create an OAuth integration if your app needs to act on behalf of each individual user who authorizes it across their own Notion workspaces.",
+"label": "official",
+"url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+"quote": "Use an OAuth integration when your internal tool needs to act on behalf of each person who uses it.",
+"id": "e1",
+"check": "found"
+},
+{
+"topic": "prerequisite",
+"claim": "You must be a workspace owner to create an internal connection in Notion's Developer portal.",
+"label": "official",
+"url": "https://developers.notion.com/guides/authorization/overview",
+"quote": "You are required to be a workspace owner to create a connection.",
+"id": "e2",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "To set up an OAuth integration, you must register your connection details and set its redirect URIs in the Developer portal.",
+"label": "official",
+"url": "https://developers.notion.com/guides/authorization/overview",
+"quote": "Fill out the form with your connection details, including your redirect URI(s) under the OAuth configuration section",
+"id": "e3",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "When authorizing an OAuth connection, you exchange the temporary authorization code for an access token by making a POST request to https://api.notion.com/v1/oauth/token using HTTP Basic Authentication.",
+"label": "official",
+"url": "https://developers.notion.com/guides/authorization/overview",
+"quote": "send the code as part of a POST request to Notion’s token endpoint: https://api.notion.com/v1/oauth/token",
+"id": "e4",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "To refresh an expired access token, send the refresh_token in a POST request to https://api.notion.com/v1/oauth/token using HTTP Basic Authentication.",
+"label": "official",
+"url": "https://developers.notion.com/guides/authorization/overview",
+"quote": "Send the refresh_token provided from Step 4 as part of a POST request to Notion’s token endpoint: https://api.notion.com/v1/oauth/token",
+"id": "e5",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "An OAuth integration's installation scope is configured at creation time and cannot be changed later.",
+"label": "official",
+"url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+"quote": "Installation scope is set once, at creation time, and can’t be changed afterward.",
+"id": "e6",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "OAuth integrations created for selected workspaces cannot be listed on the Notion Marketplace.",
+"label": "official",
+"url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+"quote": "Only public connections with an installation scope of Any workspace can be listed on the Marketplace.",
+"id": "e7",
+"check": "found"
+},
+{
+"topic": "review_trigger",
+"claim": "Public Notion OAuth connections are required to undergo a Notion security review before they can be listed on the Marketplace.",
+"label": "official",
+"url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+"quote": "Public connections must undergo a Notion security review before being listed on the Marketplace",
+"id": "e8",
+"check": "found"
+},
+{
+"topic": "review_trigger",
+"claim": "Marketplace submission or review is not required to create, test, or use a public OAuth integration via its OAuth flow.",
+"label": "official",
+"url": "https://developers.notion.com/guides/authorization/overview",
+"quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required.",
+"id": "e9",
+"check": "found"
+},
+{
+"topic": "review_submission",
+"claim": "To submit a public connection for a Marketplace listing, you must provide a listing name, description, category, tags, listing images, logo, and associate a public connection.",
+"label": "official",
+"url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+"quote": "Fill in the listing details, including: Listing name and description Category and tags Listing images and logo The public connection to associate with this listing",
+"id": "e10",
+"check": "found"
+},
+{
+"topic": "prerequisite",
+"claim": "To publish a connection listing on the Marketplace, you must be a connection owner as well as an owner or admin of your Marketplace profile.",
+"label": "official",
+"url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+"quote": "To publish a connection, you need to be one of its connection owners and an owner or admin of your Marketplace profile.",
+"id": "e11",
+"check": "found"
+},
+{
+"topic": "review_wait",
+"claim": "After submitting a connection for Marketplace review, Notion responds via email within 5 to 10 business days.",
+"label": "official",
+"url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+"quote": "After submission, expect to hear back from our team within 5-10 business days via email.",
+"id": "e12",
+"check": "found"
+},
+{
+"topic": "rejection",
+"claim": "Marketplace listing submissions can be rejected for reasons such as brand or trademark issues, quality concerns, or failure to meet baseline criteria.",
+"label": "official",
+"url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+"quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn’t met.",
+"id": "e13",
+"check": "found"
+},
+{
+"topic": "automation",
+"claim": "Notion supports an optional template input URL in connection settings to automatically create and share a duplicate template page with the connection upon user authorization.",
+"label": "official",
+"url": "https://developers.notion.com/guides/authorization/overview",
+"quote": "OAuth integrations offer the option of providing a public Notion page to use as a template during the auth flow.",
+"id": "e14",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "When multiple workspace members want to use an OAuth integration, each user must individually complete the authorization flow.",
+"label": "official",
+"url": "https://developers.notion.com/guides/authorization/overview",
+"quote": "If multiple members in a workspace want to use an OAuth integration, each prospective user needs to individually follow the auth flow for the connection.",
+"id": "e15",
+"check": "found"
+},
+{
+"topic": "cost",
+"claim": "Creating and using public connections or building badges via Notion Academy is free, but Administrator certifications cost between $100 and $150.",
+"label": "official",
+"url": "https://www.notion.com/en-gb/help/badges-and-certifications",
+"quote": "A certification can cost between $100 and $150, depending on the track.",
+"id": "e16",
+"check": "found"
+},
+{
+"topic": "blocker",
+"claim": "Listing details cannot be edited while a submission is pending review by the Notion team.",
+"label": "official",
+"url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+"quote": "You can’t edit a listing while its submission is waiting for review.",
+"id": "e17",
+"check": "found"
+}
+],
+"directory": {
+"status": "managed",
+"name": "Notion",
+"url": "https://docs.composio.dev/toolkits/notion",
+"fetched": "2026-12-22"
+},
+"kind": "live",
+"checked": "2026-12-22",
+"model": "gemini-3.5-flash-lite (finding pages), gemini-3.5-flash-lite (reading and writing)",
+"light": true
+}

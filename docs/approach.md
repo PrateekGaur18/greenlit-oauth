@@ -50,6 +50,14 @@ So a guide should not count as finished until someone has tried it.
 - An email address must appear on the page. The model once invented one for Pipedrive, where the page hides the real address.
 - A live guide links only to the provider's own pages that the agent read, and to Composio. Otherwise a web page could plant a link in it.
 - "This app has no OAuth" is not accepted until the agent has opened the provider's own docs.
+- A review counts as the gate for customers only if a quoted fact says so. A review for a marketplace or store listing goes on its own line, marked optional. With no proof either way, the guide says "We could not establish what a developer must pass before customers can connect".
+- A wait is shown only when a quoted fact about review time states that same number. The model once added two figures together and called the sum official.
+- Facts about the provider's other products are left out and do not count towards the minimum. If no fact mentions registering an app, no OAuth guide is written.
+- Steps for work Composio does (exchanging the code, refreshing tokens) are removed, and "copy the redirect URL" is moved ahead of "create the app".
+- A name is matched to Composio's list by name, slug and other known names. A loose match is marked as one. No match reads "we could not match this name", never "Composio has no app for it".
+- A library app typed under another name ("Intuit QuickBooks") opens the library guide. No second guide is written.
+
+These rules came from an audit on 22 December 2026, which found live guides that passed the quote check and still gave the wrong answer. A found quote proves the words exist. It does not prove the guide answers the right question. The library guides are held to the same questions by hand, not by these rules.
 
 **Free services.** The live agent uses Google Gemini's free tier and Tavily's free search, so anyone can run this repo at no cost. The price is daily limits: the strong models allow 20 requests a day each, and the light ones 500. That is why finding pages goes to the light models. On Gemini's free tier Google may use what is sent, so the form asks for an app name only.
 

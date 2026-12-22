@@ -43,7 +43,7 @@ We had checked claims closely and steps too little. No claim turned out to be fa
 | QuickBooks | The sandbox address ended in /v3, and we said to enter it in the wrong place | Composio's address, entered when you connect |
 | QuickBooks | Nothing on the insurance Intuit's terms require, or its ban on using customer data for evaluation and analytics | Both are in the steps |
 | Slack | "Choose bot or user" didn't say that each needs a different Composio toolkit | The first step says which is which |
-| Slack | "2 to 12 weeks". Slack gives no minimum, and its figures are estimates | "Up to 2 weeks, then up to 10 weeks" |
+| Slack | "2 to 12 weeks". Slack gives no minimum, and its figures are estimates | "Marketplace review: up to 2 weeks, then up to 10 weeks" |
 | Gmail | Composio's default setup asks for full mailbox access, which means Google's long review | The step says to remove it first |
 | Gmail | No separate production project, terms of service link or Limited Use statement | All three are in the steps |
 | LinkedIn | Step 1 used a form that asks for a client ID, before the step that creates the app | Moved to after you have the ID |

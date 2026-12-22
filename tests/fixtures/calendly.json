@@ -1,0 +1,324 @@
+{
+"app": "Calendly",
+"website": "https://calendly.com",
+"guide": {
+"headline": "Create your Calendly OAuth app in the Developer tools, but secure your client secret immediately as it cannot be retrieved later.",
+"biggest_blocker": "You cannot view the client secret or webhook signing key again after leaving the creation screen.",
+"biggest_blocker_evidence": [
+"e10"
+],
+"own_app_advice": "Implement PKCE with the S256 method for all OAuth connections. Composio stores and refreshes tokens for your own apps automatically.",
+"test": {
+"difficulty": "Easy",
+"rule": "No review requirement was found for standard app setup in the provided documentation.",
+"hands_on_min_minutes": 5,
+"hands_on_max_minutes": 10,
+"hands_on_basis": "Our estimate: 3-5 form fields and setting up credential storage.",
+"wait_min_days": 0.0,
+"wait_max_days": 0.0,
+"wait_text": "No waiting required",
+"wait_note": null,
+"wait_source": "no_review",
+"evidence": [
+"e1",
+"e12"
+]
+},
+"launch": {
+"difficulty": "Medium",
+"rule": "Not rated Easy, because we could not find whether a review applies before launch.",
+"hands_on_min_minutes": 15,
+"hands_on_max_minutes": 60,
+"hands_on_basis": "Our estimate: asking the provider whether a review applies, and preparing what it asks for.",
+"wait_min_days": null,
+"wait_max_days": null,
+"wait_text": "Provider doesn't say",
+"wait_note": "We could not find whether a review applies.",
+"wait_source": "not_stated",
+"evidence": [
+"e1",
+"e2",
+"e12"
+]
+},
+"prerequisites": [
+{
+"item": "HTTPS URL",
+"why": "Required for all production redirect URIs.",
+"needed_for": "launch",
+"evidence": [
+"e2"
+]
+},
+{
+"item": "Privacy Policy",
+"why": "Developers must have an industry-standard policy describing data usage.",
+"needed_for": "launch",
+"evidence": [
+"e7"
+]
+},
+{
+"item": "PKCE Implementation",
+"why": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with S256.",
+"needed_for": "test",
+"evidence": [
+"e3"
+]
+}
+],
+"steps": [
+{
+"title": "Log into Calendly",
+"detail": "Sign in to your Calendly account.",
+"stage": "test",
+"who": "you",
+"link": "https://calendly.com",
+"evidence": [
+"e1"
+]
+},
+{
+"title": "Access Developer Tools",
+"detail": "Open the Profile menu and select Developer.",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": [
+"e1"
+]
+},
+{
+"title": "Create OAuth App",
+"detail": "Follow the prompts to register your new OAuth application.",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": [
+"e1"
+]
+},
+{
+"title": "Save Client Secret",
+"detail": "Copy your client secret and webhook signing key immediately; they will not be displayed again.",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": [
+"e10"
+]
+},
+{
+"title": "Configure Redirect URIs",
+"detail": "Add your redirect URIs. Sandbox mode allows [link removed: not a page we read] but production requires [link removed: not a page we read]",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": [
+"e2"
+]
+},
+{
+"title": "Integrate PKCE",
+"detail": "Configure your application to use PKCE with the S256 method for all authentication requests.",
+"stage": "test",
+"who": "agent",
+"link": null,
+"evidence": [
+"e3"
+]
+},
+{
+"title": "Copy Redirect URL",
+"detail": "Copy the redirect URL shown in the Composio dashboard to use in your app settings.",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": []
+}
+],
+"approval_trigger": {
+"text": "We could not find whether a review applies. Ask the provider before you launch to customers.",
+"evidence": []
+},
+"approval_submit": [],
+"approval_rejections": [],
+"blockers": [
+{
+"see": "Cannot see client secret",
+"do": "Immediately save it securely; you cannot recover it if lost.",
+"contact": null,
+"evidence": [
+"e10"
+]
+},
+{
+"see": "Rate limit errors",
+"do": "Check if you are exceeding 8 tokens/min or 50-500 requests/min; cache your access tokens.",
+"contact": null,
+"evidence": [
+"e4",
+"e5"
+]
+}
+],
+"message": {
+"send_to": "support+developer@calendly.com",
+"subject": "Inquiry regarding application review and listing process",
+"body": "Hi Calendly support, I am building an integration and could not find information on a formal app review process. Are there any requirements for listing our integration, or are we free to connect users without review?"
+},
+"next_action": "Log into your Calendly profile and locate the Developer tools menu to create your app.",
+"unknowns": [
+"Whether the provider reviews an app before customers can use it.",
+"Specific requirements for marketplace listing, if any.",
+"Wait time for any potential review process."
+]
+},
+"claims": [
+{
+"topic": "step",
+"claim": "Create your OAuth app by logging into Calendly and using the Developer tools in the Profile menu.",
+"label": "official",
+"url": "https://developer.calendly.com/creating-an-oauth-app",
+"quote": "Open Developer tools . In Calendly, open the Profile menu and select Developer .",
+"id": "e1",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "Redirect URIs for Sandbox apps can use https or http on localhost, while Production apps require https only.",
+"label": "official",
+"url": "https://developer.calendly.com/creating-an-oauth-app",
+"quote": "Sandbox https URIs, and http URIs on localhost . Example: http://localhost:1234/callback",
+"id": "e2",
+"check": "found"
+},
+{
+"topic": "prerequisite",
+"claim": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the S256 method.",
+"label": "official",
+"url": "https://developer.calendly.com/creating-an-oauth-app",
+"quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the S256 method.",
+"id": "e3",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Only 8 OAuth tokens per user can be requested within a span of 1 minute.",
+"label": "official",
+"url": "https://developer.calendly.com/api-docs/overview/rate-limits",
+"quote": "Only 8 OAuth tokens per user can be requested within a span of 1 minute.",
+"id": "e4",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Paid plans have a rate limit of 500 requests per user per minute, while the Free plan is limited to 50 requests.",
+"label": "official",
+"url": "https://developer.calendly.com/api-docs/overview/rate-limits",
+"quote": "Paid Plans 500 requests per user per minute Free Plan 50 requests per user per minute",
+"id": "e5",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Access tokens expire after 2 hours, but refresh tokens do not expire until they are used.",
+"label": "official",
+"url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+"quote": "Access Tokens expire after 2 hours. Refresh Tokens don’t expire until they are used.",
+"id": "e6",
+"check": "found"
+},
+{
+"topic": "prerequisite",
+"claim": "Developers must have an industry standard privacy policy that accurately describes data usage.",
+"label": "official",
+"url": "https://developer.calendly.com/developer-policy",
+"quote": "All Developers must have an industry standard privacy policy in place that accurately describes",
+"id": "e7",
+"check": "found"
+},
+{
+"topic": "automation",
+"claim": "Calendly provides a documentation index at the root level for AI agents via /llms.txt.",
+"label": "official",
+"url": "https://developer.calendly.com/api-docs/overview/rate-limits",
+"quote": "For AI agents: a documentation index is available at the root level at /llms.txt.",
+"id": "e8",
+"check": "found"
+},
+{
+"topic": "automation",
+"claim": "Calendly offers an MCP server and tools to help developers build AI agents.",
+"label": "official",
+"url": "https://developer.calendly.com/creating-an-oauth-app",
+"quote": "Calendly MCP server Supported tools",
+"id": "e9",
+"check": "found"
+},
+{
+"topic": "blocker",
+"claim": "You cannot view the client secret or webhook signing key again after leaving the creation screen.",
+"label": "official",
+"url": "https://developer.calendly.com/creating-an-oauth-app",
+"quote": "You cannot view the client secret or the webhook signing key again.",
+"id": "e10",
+"check": "found"
+},
+{
+"topic": "prerequisite",
+"claim": "A write scope implicitly includes the corresponding read scope within the same domain.",
+"label": "official",
+"url": "https://developer.calendly.com/scopes",
+"quote": "A :write scope implicitly includes the corresponding :read scope within the same domain.",
+"id": "e11",
+"check": "found"
+},
+{
+"topic": "review_trigger",
+"claim": "We did not find any specific requirements for app review or approval triggers for public listing.",
+"label": "unknown",
+"url": null,
+"quote": null,
+"id": "e12",
+"check": "not_applicable"
+},
+{
+"topic": "review_wait",
+"claim": "We did not find any information about the expected wait time for app review.",
+"label": "unknown",
+"url": null,
+"quote": null,
+"id": "e13",
+"check": "not_applicable"
+},
+{
+"topic": "contact",
+"claim": "In the event of a data breach, developers must inform affected users and Calendly at support+developer@calendly.com.",
+"label": "official",
+"url": "https://developer.calendly.com/developer-policy",
+"quote": "you must inform all affected users and Calendly immediately at support+developer@calendly.com",
+"id": "e14",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "The Create Event Invitee endpoint has specific daily and hourly limits depending on the billing tier.",
+"label": "official",
+"url": "https://developer.calendly.com/api-docs/overview/rate-limits",
+"quote": "Create Event Invitee Paid, Non-Enterprise 50 requests per user per hour",
+"id": "e15",
+"check": "found"
+}
+],
+"directory": {
+"status": "managed",
+"name": "Calendly",
+"url": "https://docs.composio.dev/toolkits/calendly",
+"fetched": "2026-12-22"
+},
+"kind": "live",
+"checked": "2026-12-22",
+"model": "gemini-3.5-flash-lite (finding pages), gemini-3.1-flash-lite (reading and writing)",
+"light": true
+}

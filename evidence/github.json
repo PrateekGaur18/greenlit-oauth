@@ -316,6 +316,87 @@
    "quote": "You can bring your own GitHub App by configuring its client ID and client secret",
    "url": "https://docs.composio.dev/toolkits/github",
    "note": "Its permissions come from the app's own GitHub settings, not from auth config scopes."
+  },
+  {
+   "id": "github-36",
+   "topic": "step",
+   "label": "official",
+   "claim": "Composio's GitHub page says GitHub shows the client secret only once.",
+   "quote": "a new client secret and copy it right away. GitHub shows it only once.",
+   "url": "https://docs.composio.dev/toolkits/github",
+   "note": "Source is Composio, not GitHub."
+  },
+  {
+   "id": "github-37",
+   "topic": "step",
+   "label": "official",
+   "claim": "The repo scope gives full access to public and private repositories, including reading and writing code.",
+   "quote": "full access to public and private repositories including read and write access to code",
+   "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+   "note": ""
+  },
+  {
+   "id": "github-38",
+   "topic": "limit",
+   "label": "official",
+   "claim": "OAuth apps can't ask for read-only access to source code.",
+   "quote": "you can't scope source code access to read-only",
+   "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+   "note": ""
+  },
+  {
+   "id": "github-39",
+   "topic": "step",
+   "label": "official",
+   "claim": "The public_repo scope limits access to public repositories, including reading and writing code.",
+   "quote": "Limits access to public repositories. That includes read/write access to code",
+   "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+   "note": ""
+  },
+  {
+   "id": "github-40",
+   "topic": "step",
+   "label": "official",
+   "claim": "In Composio, click Connect Account, enter a user ID and click Authorize on GitHub. The account should then show as Active.",
+   "quote": "click Authorize on the GitHub consent screen. Confirm the account shows as Active",
+   "url": "https://docs.composio.dev/toolkits/github",
+   "note": ""
+  },
+  {
+   "id": "github-41",
+   "topic": "blocker",
+   "label": "official",
+   "claim": "If an organisation uses SAML, a user may need to revoke the app, sign in to the organisation, then authorise the app again.",
+   "quote": "you may need to revoke the app from your Authorized GitHub Apps",
+   "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+   "note": "GitHub names the Authorized OAuth apps page too."
+  },
+  {
+   "id": "github-42",
+   "topic": "step",
+   "label": "official",
+   "claim": "A member asks for approval in Settings, Applications, Authorized OAuth Apps: click the app, then Request access, then Request approval from owners.",
+   "quote": "you review the information about requesting OAuth app access, click Request approval from owners",
+   "url": "https://docs.github.com/en/account-and-profile/how-tos/organization-membership/requesting-organization-approval-for-oauth-apps",
+   "note": ""
+  },
+  {
+   "id": "github-43",
+   "topic": "step",
+   "label": "official",
+   "claim": "An owner approves in the organisation's Settings, Third-party Access, OAuth app policy: click Review, then Grant access.",
+   "quote": "you review the information about the requested application, click Grant access",
+   "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+   "note": ""
+  },
+  {
+   "id": "github-44",
+   "topic": "limit",
+   "label": "official",
+   "claim": "GitHub allows one person or legal entity no more than one free account, apart from a machine account.",
+   "quote": "One person or legal entity may maintain no more than one free Account",
+   "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+   "note": "A machine account may only be used for running a machine."
   }
  ],
  "composio_guide": {
@@ -345,7 +426,7 @@
   "Any wait time for organization owner approval.",
   "An opened first-hand community report of publisher verification wait times (only an unverified search summary, not recorded).",
   "A documented API, manifest or URL-parameter way to create an OAuth app.",
-  "An official page on client secret generation or whether it is shown only once."
+  "A GitHub page on client secret generation or whether it is shown only once (Composio's GitHub page says only once)."
  ],
  "attempt": "On 22 December 2026 an AI agent followed this guide in a real, personal GitHub account, with the owner's permission. It registered an OAuth app and opened the sign-in screen, then tried a wrong redirect address to see the error. It stopped there. Approving the connection and creating the client secret are for the account owner. We have not tested the token exchange, the Composio connection or an organisation's approval."
 }

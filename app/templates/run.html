@@ -5,8 +5,11 @@
 <p class="hint">You can close this page. This link will open the guide when it's ready.</p>
 {% elif r.status == 'ambiguous' %}<h1>Which “{{ r.query }}” do you mean?</h1><p>{{ result.reason }}</p><div class="pick">
 {% for a in result.alternatives %}<form action="/new" method="post"><input type="hidden" name="q" value="{{ (a.name ~ ' ' ~ a.website)[:120] }}"><button><b>{{ a.name }}</b><span>{{ a.what }}</span><small>{{ a.website|host }}</small></button></form>{% endfor %}</div>
-{% elif r.status == 'no_oauth' %}<h1>{{ result.name }} doesn't offer OAuth to outside developers</h1><p>{{ result.reason }}</p>
-{% if result.source_url|web %}<p><a href="{{ result.source_url }}" rel="nofollow noopener">See the page that says so</a></p>{% endif %}<p class="hint">Agent-generated, not reviewed by a person.</p>
+{% elif r.status == 'library' %}<h1>“{{ r.query }}” looks like {{ result.app }}</h1><p>The agent identified this as {{ result.found }}. Our library already has a reviewed guide for {{ result.app }}, checked against its sources.</p>
+<p><a class="btn" href="/g/{{ result.guide }}">Open the {{ result.app }} guide</a></p><form action="/new" method="post"><input type="hidden" name="q" value="{{ r.query }}"><input type="hidden" name="again" value="1"><button class="plain">It is a different product. Research it</button></form>
+{% elif r.status == 'no_oauth' %}<h1>We found no way to register an OAuth app with {{ result.name }}</h1><p>{{ result.reason }}</p>
+{% if result.source_url|web %}<p><a href="{{ result.source_url }}" rel="nofollow noopener">See the page we read</a></p>{% endif %}
+{% if listing and listing.status != 'not_listed' %}<p>Composio lists <a href="{{ listing.url }}">{{ listing.name }}</a>{{ ", the closest name in its directory" if listing.match == 'close' else "" }}: {{ "it provides a managed app, so you may not need your own." if listing.status == 'managed' else "it has no managed OAuth app. Its page says what to enter instead." }}</p>{% endif %}<p class="hint">Agent-generated, not reviewed by a person.</p>
 {% elif r.status == 'not_found' %}<h1>We couldn't find “{{ r.query }}”</h1><p>{{ result.reason }}</p>{% include "_search.html" %}
 {% else %}<h1>This guide didn't get finished</h1><p>{{ result.message }}</p>{% include "_search.html" %}{% endif %}
 <ol id="log" class="log"></ol></section>{% endblock %}

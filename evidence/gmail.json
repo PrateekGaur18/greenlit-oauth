@@ -424,6 +424,249 @@
    "quote": "REST API usage is billed after exceeding daily no-charge allowances",
    "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
    "note": "Google expects under 1% of developers to need more than the free Standard Tier."
+  },
+  {
+   "id": "gmail-48",
+   "topic": "step",
+   "label": "official",
+   "claim": "In the Google Cloud console, you can turn on an API under APIs & Services, Library, by clicking the API and then Enable.",
+   "quote": "Click the API that you want to turn on. Click Enable.",
+   "url": "https://developers.google.com/workspace/guides/enable-apis",
+   "note": ""
+  },
+  {
+   "id": "gmail-49",
+   "topic": "prerequisite",
+   "label": "official",
+   "claim": "The command line route needs the Google Cloud CLI installed.",
+   "quote": "Install or open the Google Cloud Command Line Interface (CLI)",
+   "url": "https://developers.google.com/workspace/guides/enable-apis",
+   "note": ""
+  },
+  {
+   "id": "gmail-50",
+   "topic": "step",
+   "label": "official",
+   "claim": "Only a project that belongs to a Google Cloud organization can use the Internal audience.",
+   "quote": "Projects associated with a Google Cloud Organization can configure Internal users to limit authorization",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "note": "A personal Gmail account has no organization, so it uses External. That step is our reading."
+  },
+  {
+   "id": "gmail-51",
+   "topic": "step",
+   "label": "official",
+   "claim": "In Data Access, after choosing permissions under Add or remove scopes, click Update.",
+   "quote": "button after selecting all scopes you want to add to your app",
+   "url": "https://support.google.com/cloud/answer/15549135",
+   "note": ""
+  },
+  {
+   "id": "gmail-52",
+   "topic": "step",
+   "label": "official",
+   "claim": "After choosing the permissions your app needs, click Save.",
+   "quote": "After selecting the scopes required by your app, click Save",
+   "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+   "note": ""
+  },
+  {
+   "id": "gmail-53",
+   "topic": "step",
+   "label": "official",
+   "claim": "Google shows a warning before a listed test user can approve the app.",
+   "quote": "Google will display a warning message before allowing a specified test user",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "note": ""
+  },
+  {
+   "id": "gmail-54",
+   "topic": "step",
+   "label": "official",
+   "claim": "The redirect URL in the Google client must exactly match the Redirect URI in the Composio auth config.",
+   "quote": "must exactly match oauth_redirect_uri in your Composio auth config",
+   "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+   "note": "The field is called Redirect URI in the Composio dashboard."
+  },
+  {
+   "id": "gmail-55",
+   "topic": "step",
+   "label": "official",
+   "claim": "In Composio, click Connect Account, sign in with a Google account that can use the app and approve. The connection should then show Active under Accounts.",
+   "quote": "and approve the consent screen. Under Accounts, confirm the connection shows Active",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "note": ""
+  },
+  {
+   "id": "gmail-56",
+   "topic": "cost",
+   "label": "official",
+   "claim": "Google's Standard Tier, the default, never charges. Over its limits, requests are held back until the limit resets.",
+   "quote": "Usage on the Standard Tier never produces a charge on a Google Cloud bill",
+   "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+   "note": "Charges apply only to projects that opt in to the Scaled Tier."
+  },
+  {
+   "id": "gmail-57",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "External production apps must have homepage, privacy policy and terms of service links on the Branding page. Without them, you can't submit for verification.",
+   "quote": "These links are required for all external production apps.",
+   "url": "https://support.google.com/cloud/answer/15549049",
+   "note": ""
+  },
+  {
+   "id": "gmail-58",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "The demo video must be uploaded to YouTube with its visibility set to Unlisted.",
+   "quote": "Upload the video to YouTube Studio and set Visibility as Unlisted",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "note": ""
+  },
+  {
+   "id": "gmail-59",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "The demo video must show the sign-in and consent flow in English.",
+   "quote": "Show the OAuth grant process that users will experience, in English",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "note": ""
+  },
+  {
+   "id": "gmail-60",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "The demo video must show the app name on the consent screen.",
+   "quote": "Show that the OAuth consent screen correctly displays the App Name",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "note": ""
+  },
+  {
+   "id": "gmail-61",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "The demo video must show the app's client ID in the browser's address bar on the consent screen.",
+   "quote": "browser address bar of the OAuth consent screen correctly includes your app's OAuth client",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "note": ""
+  },
+  {
+   "id": "gmail-62",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "If the app uses several OAuth clients, the demo video must show how data is accessed on each one.",
+   "quote": "show how the data is accessed on each OAuth client",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "note": ""
+  },
+  {
+   "id": "gmail-63",
+   "topic": "step",
+   "label": "official",
+   "claim": "The Publish app button moves a project from Testing to In production.",
+   "quote": "considered In production after selecting the Publish app button",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "note": ""
+  },
+  {
+   "id": "gmail-64",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "The Verify Branding button on the Branding page starts the brand check.",
+   "quote": "Click the Verify Branding button to start the evaluation process",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "note": ""
+  },
+  {
+   "id": "gmail-65",
+   "topic": "limit",
+   "label": "official",
+   "claim": "A passed brand check is valid for 7 days. If you don't click Publish branding in that time, you must run the check again.",
+   "quote": "Compliant verification results are valid for 7 days",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "note": ""
+  },
+  {
+   "id": "gmail-66",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "Your branding must be published before you can ask Google to verify permissions.",
+   "quote": "must have a published branding status before you can request verification for data access",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "note": ""
+  },
+  {
+   "id": "gmail-67",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "The Verification Center shows the status of your permission request, and is where you give extra information such as a demo video.",
+   "quote": "navigate to the OAuth Verification Center to track your Data access status",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "note": ""
+  },
+  {
+   "id": "gmail-68",
+   "topic": "blocker",
+   "label": "official",
+   "claim": "Google shows redirect_uri_mismatch when the redirect URL in the request is not one of the client's authorized redirect URIs.",
+   "quote": "does not match an authorized redirect URI for the OAuth client ID",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "note": ""
+  },
+  {
+   "id": "gmail-69",
+   "topic": "blocker",
+   "label": "official",
+   "claim": "Changes to a client's redirect URIs can take 5 minutes to a few hours to work.",
+   "quote": "It may take 5 minutes to a few hours for changes",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "note": ""
+  },
+  {
+   "id": "gmail-70",
+   "topic": "blocker",
+   "label": "official",
+   "claim": "The error 'Gmail API has not been used in project' means the Gmail API is off in the project that owns your client. Turn it on, wait a few minutes and try again.",
+   "quote": "Gmail API must be enabled in the Google Cloud project that owns those credentials",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "note": ""
+  },
+  {
+   "id": "gmail-71",
+   "topic": "blocker",
+   "label": "official",
+   "claim": "'Error 400: invalid_scope' means a requested permission is not valid or is written wrongly.",
+   "quote": "The requested scopes are invalid or incorrectly formatted in the authorization URL",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "note": ""
+  },
+  {
+   "id": "gmail-72",
+   "topic": "step",
+   "label": "official",
+   "claim": "After filling in the client form, click Create to make the OAuth client.",
+   "quote": "client type and click the CREATE button to create the client",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "note": ""
+  },
+  {
+   "id": "gmail-73",
+   "topic": "step",
+   "label": "official",
+   "claim": "You publish the app from the Audience page.",
+   "quote": "To let any Google account connect, publish the app under Audience",
+   "url": "https://docs.composio.dev/toolkits/gmail",
+   "note": ""
+  },
+  {
+   "id": "gmail-74",
+   "topic": "blocker",
+   "label": "official",
+   "claim": "Until an app completes brand verification, Google does not show its name and logo on the consent screen.",
+   "quote": "the app's name and logo are not displayed on the consent screen",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+   "note": null
   }
  ],
  "composio_guide": {

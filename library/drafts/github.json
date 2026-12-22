@@ -1,5 +1,5 @@
 {
- "headline": "Trying it yourself takes under an hour by our estimate. Once customers use it, the main delay is the owners of their organisations approving your app.",
+ "headline": "Trying it yourself takes under an hour by our estimate. Once customers use it, the main delay is approval by organisation owners. It is needed only where an organisation restricts OAuth apps and your agent must reach its private resources or change its public ones.",
  "biggest_blocker": "Organisation owners. New GitHub organisations restrict OAuth apps by default. Until an owner approves yours, it can only reach that organisation's public resources, even after a member has connected.",
  "biggest_blocker_evidence": [
   "github-12",
@@ -110,7 +110,7 @@
   },
   {
    "title": "Open the GitHub setup in Composio",
-   "detail": "In the Composio dashboard, open Auth Configs, click Create Auth Config and choose GitHub. Turn on 'Use your own developer credentials' and copy the redirect URL shown there. Keep the page open for step 5. Don't take the URL from a guide or screenshot, since Composio's own pages show more than one.",
+   "detail": "Sign in to your Composio account. In the dashboard, open Auth Configs, click Create Auth Config and choose GitHub. Turn on 'Use your own developer credentials' and copy the redirect URL shown there. Keep the page open for step 5. Don't take the URL from a guide or screenshot, since Composio's own pages show more than one.",
    "stage": "test",
    "who": "you",
    "link": null,
@@ -137,7 +137,7 @@
   },
   {
    "title": "Put the client ID and secret into Composio",
-   "detail": "Open your new app in GitHub, copy the client ID, then click 'Generate a new client secret'. The app doesn't come with one. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Remove the scopes your agent doesn't need: Composio starts with seven. Private repositories need 'repo'. Then create the auth config and copy its ID.",
+   "detail": "Open your new app in GitHub, copy the client ID, then click 'Generate a new client secret'. The app doesn't come with one. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Composio says GitHub shows the secret only once, so save it in a password manager or secret store straight away, and never in your code. Remove the scopes your agent doesn't need: Composio starts with seven. Private repositories need 'repo', which lets your agent read and write code. There is no read-only version. If public repositories are enough, use 'public_repo'. Then create the auth config and copy its ID.",
    "stage": "test",
    "who": "you",
    "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
@@ -145,18 +145,23 @@
     "github-09",
     "github-29",
     "github-33",
-    "github-34"
+    "github-34",
+    "github-36",
+    "github-37",
+    "github-38",
+    "github-39"
    ]
   },
   {
    "title": "Connect your own account",
-   "detail": "Start a connection from Composio with your auth config ID, approve it in GitHub, then have your agent make one read call, such as listing your repositories. If you are testing your own sign-in code on your computer instead, register a callback on 127.0.0.1; the port you use can differ from the registered one.",
+   "detail": "In Composio, open the auth config you created and click Connect Account. Enter a user ID, then click Authorize on GitHub's screen. Check that the account shows as Active. Then have your agent make one read call, such as listing your repositories. If you are testing your own sign-in code on your computer instead, register a callback on 127.0.0.1; the port you use can differ from the registered one.",
    "stage": "test",
    "who": "you",
    "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
    "evidence": [
     "github-08",
-    "github-30"
+    "github-30",
+    "github-40"
    ]
   },
   {
@@ -185,23 +190,26 @@
   },
   {
    "title": "Test with an organisation that restricts apps",
-   "detail": "Create a new GitHub organisation, where OAuth app restrictions are on by default, and add a private repository. Don't let that organisation own your app, or it is approved automatically. Use a second GitHub account that is a member but not an owner. Connect it with the 'repo' scope and check that your agent cannot see that repository. Then request approval, approve it as an owner, and check that it can. Save screenshots for your user instructions.",
+   "detail": "Create a new GitHub organisation, where OAuth app restrictions are on by default, and add a private repository. Don't let that organisation own your app, or it is approved automatically. Ask a colleague to help who is a member but not an owner, because GitHub allows only one free account per person. First have them open the private repository on github.com, and give them access if they can't. Otherwise the test fails for the wrong reason. Then connect their account with the 'repo' scope and check that your agent cannot see that repository. Then request approval, approve it as an owner, and check that it can. Save screenshots for your user instructions.",
    "stage": "launch",
    "who": "you",
    "link": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
    "evidence": [
     "github-12",
-    "github-13"
+    "github-13",
+    "github-44"
    ]
   },
   {
    "title": "Write approval instructions for your customers",
-   "detail": "Have an agent draft two short texts for you to check. For users: connect your account first, then request approval from your organisation's owners. For owners: the app's name, what it does, each scope and why it is needed, and a contact. Show the user text inside your product whenever an organisation's private repositories are missing.",
+   "detail": "Have an agent draft two short texts for you to check. For users: connect your account first, then go to Settings, Applications, Authorized OAuth Apps, click the app, then Request access and Request approval from owners. For owners: open the organisation's Settings, then OAuth app policy under Third-party Access, click Review, then Grant access. Also tell owners the app's name, what it does, each scope and why it is needed, and a contact. Show the user text inside your product whenever an organisation's private repositories are missing.",
    "stage": "launch",
    "who": "prepare",
    "link": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
    "evidence": [
-    "github-13"
+    "github-13",
+    "github-42",
+    "github-43"
    ]
   },
   {
@@ -268,10 +276,11 @@
   },
   {
    "see": "A user whose company uses SAML single sign-on cannot authorise the app for that organisation.",
-   "do": "Ask them to sign in through their company's single sign-on first, then connect again while that session is active.",
+   "do": "Ask them to sign in through their company's single sign-on first, then connect again while that session is active. If that fails, they may need to remove your app from Authorized OAuth Apps in their GitHub settings, sign in through single sign-on, then connect again.",
    "contact": "The customer's IT administrator",
    "evidence": [
-    "github-14"
+    "github-14",
+    "github-41"
    ]
   },
   {
@@ -311,7 +320,21 @@
   "How long organisation owners take to approve an app. GitHub gives no figure.",
   "How long GitHub takes to review publisher verification or a Marketplace listing. We found no official figure and no first-hand report we could confirm.",
   "Whether an OAuth app can be created through an API, a manifest or URL parameters. We found this documented only for GitHub Apps.",
-  "How GitHub creates the client secret and whether it is shown only once. We found no official page, so save it as soon as you see it.",
+  "Whether GitHub itself says the client secret is shown only once. Composio's page says so, but we found no GitHub page on it.",
   "Exactly when a refresh token lapses. One GitHub page says after six months without use; another says after six months."
- ]
+ ],
+ "customer_gate": {
+  "review_before_customers": "no",
+  "what": "GitHub documents no review of its own before other people can authorise an OAuth app, though it does not say outright that there is none. The approval that can slow you down comes from your customer: owners of an organisation that restricts OAuth apps must approve yours.",
+  "unlisted_limits": "Until an organisation's owners approve your app, it reaches only that organisation's public resources.",
+  "listing_review": "Publisher verification and a Marketplace listing are optional. GitHub publishes no time for either.",
+  "evidence": [
+   "github-10",
+   "github-11",
+   "github-12",
+   "github-13",
+   "github-21",
+   "github-22"
+  ]
+ }
 }

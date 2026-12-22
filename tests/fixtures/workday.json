@@ -1,0 +1,286 @@
+{
+"app": "Workday",
+"website": "https://developer.workday.com/",
+"guide": {
+"headline": "Set up Workday OAuth by registering an API Client on the Developer Site and using authorization code grant with PKCE.",
+"biggest_blocker": "No review or approval wait time details are published for Workday API clients.",
+"biggest_blocker_evidence": [
+"e15"
+],
+"own_app_advice": "You must register your own API Client on the Workday Developer Site to obtain a Client ID and Client Secret.",
+"test": {
+"difficulty": "Medium",
+"rule": "No official review requirement was found in the documentation, but enterprise setup requires tenant administration.",
+"hands_on_min_minutes": 15,
+"hands_on_max_minutes": 30,
+"hands_on_basis": "Our estimate: developer console sign-up, API client registration, and credential encoding setup.",
+"wait_min_days": null,
+"wait_max_days": null,
+"wait_text": "Provider doesn't say",
+"wait_note": "Workday does not publish official review or waiting times for API client registrations.",
+"wait_source": "not_stated",
+"evidence": [
+"e15"
+]
+},
+"launch": {
+"difficulty": "Hard",
+"rule": "Enterprise applications require tenant administrator permissions and strict configuration before real users can connect.",
+"hands_on_min_minutes": 30,
+"hands_on_max_minutes": 60,
+"hands_on_basis": "Our estimate: production tenant configuration and tenant administrator coordination.",
+"wait_min_days": null,
+"wait_max_days": null,
+"wait_text": "Provider doesn't say",
+"wait_note": "We could not find whether a review applies.",
+"wait_source": "not_stated",
+"evidence": [
+"e15"
+]
+},
+"prerequisites": [
+{
+"item": "Workday Developer Account",
+"why": "Required to access the Console and register an API Client.",
+"needed_for": "test",
+"evidence": [
+"e4"
+]
+}
+],
+"steps": [
+{
+"title": "Log in to the Workday Developer Console",
+"detail": "Navigate to the Workday Developer Site and access the Console.",
+"stage": "test",
+"who": "you",
+"link": "https://developer.workday.com/",
+"evidence": [
+"e4"
+]
+},
+{
+"title": "Register an API Client",
+"detail": "Create a new API Client in the Console to receive your Client ID and Client Secret.",
+"stage": "test",
+"who": "prepare",
+"link": "https://developer.workday.com/",
+"evidence": [
+"e4"
+]
+},
+{
+"title": "Configure PKCE and Grant Type",
+"detail": "Configure your API Client to authenticate using PKCE with the authorization code grant type.",
+"stage": "test",
+"who": "prepare",
+"link": null,
+"evidence": [
+"e1"
+]
+},
+{
+"title": "Copy the Redirect URL from Composio",
+"detail": "Copy the specific redirect URL shown in the Composio dashboard for Workday.",
+"stage": "test",
+"who": "you",
+"link": null,
+"evidence": []
+},
+{
+"title": "Encode Client Credentials",
+"detail": "Encode your Client ID and Client Secret into Base64 format using the format [Client ID]:[Client Secret] without a space after the colon.",
+"stage": "test",
+"who": "agent",
+"link": null,
+"evidence": [
+"e5"
+]
+},
+{
+"title": "Configure Authorization Header",
+"detail": "Populate the request header with ID followed by a space and the Base64 encoded value.",
+"stage": "test",
+"who": "agent",
+"link": null,
+"evidence": [
+"e6"
+]
+}
+],
+"approval_trigger": {
+"text": "We could not find whether a review applies. Ask the provider before you launch to customers.",
+"evidence": []
+},
+"approval_submit": [],
+"approval_rejections": [],
+"blockers": [
+{
+"see": "Invalid client or authentication failure during token exchange",
+"do": "Verify that your Base64 encoding matches [Client ID]:[Client Secret] with an ID prefix and space in the header.",
+"contact": null,
+"evidence": [
+"e5",
+"e6"
+]
+}
+],
+"message": {
+"send_to": "Workday Developer Support",
+"subject": "Inquiry regarding API client review and wait times",
+"body": "Hello Workday Support, we are setting up an API client for our application [Application Name] and would like to know if there is any review process or expected wait time for production activation. Thank you!"
+},
+"next_action": "Log in to the Workday Developer Site Console to register your API Client.",
+"unknowns": [
+"Whether the provider reviews an app before customers can use it.",
+"Official review wait times for Workday API client applications"
+]
+},
+"claims": [
+{
+"topic": "step",
+"claim": "Workday recommends configuring your API Client to authenticate using PKCE with the authorization code grant type instead of the implicit grant type.",
+"label": "official",
+"url": "https://developer.workday.com/doc/xjp1528996953713.md",
+"quote": "Workday recommends that you configure your API Client to authenticate using PKCE with the authorization code grant type",
+"id": "e1",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "If no redirect_uri is specified in an implicit grant request, the first value specified for your client is used for redirection.",
+"label": "official",
+"url": "https://developer.workday.com/doc/xjp1528996953713.md",
+"quote": "If no redirect_uri is specified, the first value specified for your client is used for redirection",
+"id": "e2",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "The access token timeout is tied to the session timeout configured for the user by the Workday administrator.",
+"label": "official",
+"url": "https://developer.workday.com/doc/xjp1528996953713.md",
+"quote": "The token timeout is tied to the session timeout configured for the user by the Workday administrator",
+"id": "e3",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "For the authorization code grant flow, obtain the Client ID and Client Secret from the Console on the Workday Developer Site.",
+"label": "official",
+"url": "https://developer.workday.com/doc/yai1528997518068.md",
+"quote": "Get the Client ID and the Client Secret of the API Client from the Console on the Workday Developer Site",
+"id": "e4",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "Encode the Client ID and Client Secret into Base64 format using the format [Client ID]:[Client Secret] without a space after the colon.",
+"label": "official",
+"url": "https://developer.workday.com/doc/yai1528997518068.md",
+"quote": "Encode these values into Base64 format. Use the format [Client ID]:[Client Secret]. Do not add a space after the colon.",
+"id": "e5",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "Populate the authorization header for token requests with ID followed by a space and the Base64 encoded value.",
+"label": "official",
+"url": "https://developer.workday.com/doc/yai1528997518068.md",
+"quote": "Populate the header of the request with ID [Encoded Value]. You must add a space after ID.",
+"id": "e6",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Refresh tokens are tied to the specific Workday user who originally authorized the application and become invalid if the user is deactivated or their username changes.",
+"label": "official",
+"url": "https://developer.workday.com/doc/cqa1553122177664.md",
+"quote": "Refresh tokens are tied to the specific Workday user who originally authorized the application",
+"id": "e7",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "The refresh timeout begins at the first authorization step and does not get extended, even if you get a new refresh token.",
+"label": "official",
+"url": "https://developer.workday.com/doc/cqa1553122177664.md",
+"quote": "That refresh timeout begins at the first authorization step and doesn't get extended, even if you get a new refresh token",
+"id": "e8",
+"check": "found"
+},
+{
+"topic": "automation",
+"claim": "Developer Copilot for Orchestrate uses connected knowledge sources in read-only mode by default to find and read contents.",
+"label": "official",
+"url": "https://developer.workday.com/doc/GUID-ea670773-c234-4f8b-857e-29ff64d82ffa-enHYPHENus.md",
+"quote": "By default, Copilot's access to a connected source is read-only: it finds items (search or list) and reads their contents",
+"id": "e9",
+"check": "found"
+},
+{
+"topic": "automation",
+"claim": "To allow Copilot to create or change items in an external source, click the connector's name in Developer Copilot Settings and allow the specific actions.",
+"label": "official",
+"url": "https://developer.workday.com/doc/GUID-ea670773-c234-4f8b-857e-29ff64d82ffa-enHYPHENus.md",
+"quote": "To let Copilot create or change items in a source, such as drafting an email or creating a Jira issue, click the connector's name",
+"id": "e10",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Developer Copilot for Orchestrate features are available to Extend AI customers in the North America regions only.",
+"label": "official",
+"url": "https://developer.workday.com/doc/GUID-ea670773-c234-4f8b-857e-29ff64d82ffa-enHYPHENus.md",
+"quote": "Available to Extend AI customers in the North America regions only.",
+"id": "e11",
+"check": "found"
+},
+{
+"topic": "automation",
+"claim": "OAuth-based connectors for Copilot use the official Pipedream OAuth client, a single shared client per third-party provider across the Pipedream platform.",
+"label": "official",
+"url": "https://developer.workday.com/doc/GUID-ea670773-c234-4f8b-857e-29ff64d82ffa-enHYPHENus.md",
+"quote": "authentication uses the official Pipedream OAuth client, a single, shared client per third-party provider that's used across the entire Pipedream platform",
+"id": "e12",
+"check": "found"
+},
+{
+"topic": "step",
+"claim": "When developing a browser-based application accessing Workday REST APIs with CORS, add each domain to the Allowed Origins table on the Register API Client task.",
+"label": "official",
+"url": "https://developer.workday.com/doc/hug1381963967071.md",
+"quote": "Add each CORS domain to the Allowed Origins table on the Register API Client task",
+"id": "e13",
+"check": "found"
+},
+{
+"topic": "limit",
+"claim": "Workday supports CORS on Workday REST API requests only and does not support CORS on other types of API requests such as SOAP and RaaS.",
+"label": "official",
+"url": "https://developer.workday.com/doc/hug1381963967071.md",
+"quote": "Workday supports CORS on Workday REST API requests only. Workday doesn't support CORS on other types of API requests",
+"id": "e14",
+"check": "found"
+},
+{
+"topic": "review_wait",
+"claim": "We did not find official review wait times for Workday API client applications.",
+"label": "unknown",
+"url": null,
+"quote": null,
+"id": "e15",
+"check": "not_applicable"
+}
+],
+"directory": {
+"status": "bring_your_own",
+"name": "Workday",
+"url": "https://docs.composio.dev/toolkits/workday",
+"fetched": "2026-12-22"
+},
+"kind": "live",
+"checked": "2026-12-22",
+"model": "gemini-3.5-flash-lite (finding pages), gemini-3.5-flash-lite (reading and writing)",
+"light": true
+}

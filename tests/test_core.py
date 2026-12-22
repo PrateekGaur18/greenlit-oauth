@@ -22,13 +22,15 @@ def test_directory():
 FIN = dict(difficulty="Hard", rule="r", hands_on_min_minutes=30, hands_on_max_minutes=20, hands_on_basis="b", wait_min_days=5, wait_max_days=10, wait_text="10 days", wait_source="official", evidence=["e2", "zz"])
 
 def test_wait_needs_a_matching_source():
-    g = dict(test=copy.deepcopy(FIN), launch=copy.deepcopy(FIN), steps=[])
-    out = agent.tidy(g, [dict(id="e2", label="unconfirmed", topic="review_wait")])
+    gate = dict(review_before_customers="yes", what="Apps are reviewed.", unlisted_limits="", listing_review="", evidence=["e3"])
+    g = dict(test=copy.deepcopy(FIN), launch=copy.deepcopy(FIN), steps=[], customer_gate=gate)
+    out = agent.tidy(g, [dict(id="e2", label="unconfirmed", topic="review_wait"),
+                         dict(id="e3", label="official", topic="review_trigger", claim="Every app is reviewed before users can connect.", quote="q")])
     assert out["launch"]["wait_source"] == "estimate" and out["launch"]["evidence"] == ["e2"]
     assert out["launch"]["hands_on_max_minutes"] == 30
 
 def test_pages_and_limits(monkeypatch):
-    monkeypatch.setattr(agent, "run_job", lambda run, q: None)
+    monkeypatch.setattr(agent, "run_job", lambda run, q, anyway=False: None)
     with TestClient(main.app) as c:
         assert c.get("/").status_code == 200
         assert c.get("/g/nope").status_code == 404

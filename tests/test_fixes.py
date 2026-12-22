@@ -1,0 +1,240 @@
+"""One test for each problem in the 22 December product audit (private issue numbers I-01 to I-21).
+The fixtures are the guides the agent really wrote that day, so each test starts from a real failure."""
+import copy
+import json
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from app import agent, db, directory, library, main
+from tests.test_agent import CLAIMS, GUIDE, OK, PAGE, call, go, said  # noqa: F401 (go is a fixture)
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def old(name):
+    """A guide written before the rules, put through them the way the site does when it serves one."""
+    b = json.loads((FIX / f"{name}.json").read_text())
+    agent.live_rules(b["guide"])
+    agent.enforce(b["guide"], b["claims"])
+    return b["guide"]
+
+
+# I-02: another name for the same app
+@pytest.mark.parametrize("name,site,how,slug", [
+    ("Intuit QuickBooks", "https://quickbooks.intuit.com", "close", "quickbooks"), ("QuickBooks Online", None, "exact", "quickbooks"),
+    ("Google Mail", None, "exact", "gmail"), ("GitHub", "https://github.com", "exact", "github"), ("GitHub Copilot", None, "close", "github"),
+    ("HubSpot", "https://hubspot.com", None, None), ("Slackbot", None, None, None)])
+def test_another_name_finds_the_library_guide(name, site, how, slug):
+    got, g = library.match(name, site)
+    assert got == how and (g or {}).get("slug") == slug
+
+
+@pytest.mark.parametrize("name,status,toolkit", [
+    ("Intuit QuickBooks", "managed", "QuickBooks"), ("HubSpot CRM", "managed", "HubSpot"), ("Google Mail", "managed", "Gmail"),
+    ("Salesforce Platform", "managed", "Salesforce"), ("Microsoft Outlook", "managed", "Outlook"), ("Granola", "bring_your_own", "Granola MCP"),
+    ("Workday", "bring_your_own", "Workday"), ("Google", "not_listed", None), ("Microsoft", "not_listed", None), ("Some Unknown App", "not_listed", None)])
+def test_composio_list_is_matched_by_more_than_the_exact_name(name, status, toolkit):
+    d = directory.lookup(name)
+    assert d["status"] == status and d.get("name") == toolkit
+
+
+def test_every_toolkit_still_finds_itself_and_a_loose_match_is_marked():
+    for t in directory._raw["toolkits"]:
+        assert directory.find(t["name"]) == ("exact", directory._by_name[directory.norm(t["name"])])
+    assert directory.lookup("Intuit QuickBooks")["match"] == "close" and directory.lookup("QuickBooks")["match"] == "exact"
+
+
+def test_agent_stops_at_a_library_app_instead_of_writing_a_second_guide(go):
+    who = {**OK, "name": "Intuit QuickBooks", "website": "https://quickbooks.intuit.com"}
+    before = db.q("SELECT count(*) n FROM guides")[0]["n"] if db.q("SELECT name FROM sqlite_master WHERE name='guides'") else 0
+    r, res, seen = go("dup", [[call("identify", **who)]] * 2, query="intuit qb")
+    assert r["status"] == "library" and res["guide"] == "quickbooks" and len(seen) == 1  # no reading or writing was paid for
+    assert db.q("SELECT count(*) n FROM guides")[0]["n"] == before
+    r, res, _ = go("dup2", [[call("identify", **{**who, "name": "QuickBooks"})]] * 2, query="qb accounting")
+    assert r["status"] == "library" and res["slug"] == "quickbooks"                       # an exact match goes straight there
+    with TestClient(main.app) as c:
+        assert "looks like QuickBooks" in c.get("/run/dup").text
+        assert c.get("/run/dup2", follow_redirects=False).headers["location"] == "/g/quickbooks"
+        page = c.post("/new", data={"q": "Intuit QuickBooks"})                              # and typing it costs no run at all
+        assert page.status_code == 200 and "looks like QuickBooks" in page.text and "/g/quickbooks" in page.text
+
+
+def test_not_matched_is_said_as_not_matched():
+    g = {"app": "Zzz", "directory": directory.lookup("Zzz")}
+    assert main.own_app(g).startswith("We could not match this name")
+    assert "closest name" in main.own_app({"app": "Intuit QuickBooks", "directory": directory.lookup("Intuit QuickBooks")})
+
+
+# I-01 and I-07: the customer gate, and waits held to their quotes
+def test_a_marketplace_review_is_not_shown_as_the_wait_for_customers():
+    g = old("notion")
+    assert g["launch"]["wait_text"] == "Provider doesn't say" and g["launch"]["wait_min_days"] is None
+    assert "5-10" in g["customer_gate"]["listing_review"] and "Marketplace" in g["customer_gate"]["listing_review"]
+    assert g["customer_gate"]["review_before_customers"] == "not_found" and g["unknowns"][0].startswith("What a developer must pass")
+
+
+def test_a_number_the_agent_added_up_is_not_an_official_wait():
+    g = old("intuitqb")
+    assert "66" not in json.dumps(g["launch"]) and g["launch"]["wait_source"] == "not_stated" and g["launch"]["difficulty"] == "Medium"
+
+
+def test_a_start_up_delay_is_not_a_review_wait():
+    assert "15 minutes" not in old("salesforce")["test"]["wait_text"]
+
+
+CL = [dict(id="e1", topic="review_wait", label="official", claim="Review takes 10 business days.", quote="reviewed within ten business days"),
+      dict(id="e2", topic="review_trigger", label="official", claim="Every app is reviewed before outside users can connect.", quote="q"),
+      dict(id="e3", topic="limit", label="official", claim="An unlisted app can be installed in any workspace without a review, up to 25 accounts.", quote="q"),
+      dict(id="e4", topic="review_wait", label="official", claim="Marketplace listing review takes 5 to 10 business days.", quote="q"),
+      dict(id="e5", topic="cost", label="official", claim="The API is free.", quote="q")]
+
+
+def gated(answer, evidence, wait="10 business days", cites=("e1",), **more):
+    fin = dict(difficulty="Hard", rule="r", hands_on_min_minutes=10, hands_on_max_minutes=20, hands_on_basis="b", wait_min_days=14, wait_max_days=14,
+               wait_text=wait, wait_note=None, wait_source="official", evidence=list(cites))
+    gate = {**dict(review_before_customers=answer, what="w", unlisted_limits="", listing_review="", evidence=evidence), **more}
+    return agent.enforce(dict(test={**fin, "wait_source": "no_review", "wait_text": "None"}, launch=fin, customer_gate=gate, unknowns=[]), CL)
+
+
+def test_gate_answers_are_held_to_the_evidence():
+    assert gated("yes", ["e2"])["launch"]["wait_text"] == "10 business days"                         # a real gate with a real time stands
+    assert gated("yes", ["e2"], wait="3 weeks")["launch"]["wait_source"] == "not_stated"             # a number no quote states
+    assert gated("yes", ["e2"], cites=("e5",))["launch"]["wait_source"] == "not_stated"              # a quote that is not about review time
+    assert gated("yes", ["e4"])["customer_gate"]["review_before_customers"] == "not_found"           # only a listing review was cited
+    g = gated("yes", ["e2"], wait="5 to 10 business days", cites=("e4",))
+    assert g["launch"]["wait_source"] == "not_stated"                                                # a listing time is not the gate's time
+    g = gated("no", ["e3"], cites=("e4",), wait="5 to 10 business days")
+    assert g["launch"]["wait_text"] == "No review needed" and g["launch"]["difficulty"] == "Medium" and "5 to 10" in g["customer_gate"]["listing_review"]
+    assert gated("no", ["e5"])["customer_gate"]["review_before_customers"] == "not_found"            # "no" needs a claim that says so
+    assert gated("no", [])["launch"]["wait_text"] == "Provider doesn't say"
+    assert gated("no", ["e3"], unlisted_limits="Up to 25 accounts.")["customer_gate"]["unlisted_limits"] == "Up to 25 accounts."
+    assert gated("no", ["e3"], unlisted_limits="Up to 100 accounts.")["customer_gate"]["unlisted_limits"] == ""   # a limit no quote states
+
+
+# I-03 and I-06: the right part of the docs
+def other(n):
+    return [dict(topic="limit", claim=f"The assistant product has feature {i}.", label="official", url="https://docs.example.com/a",
+                 quote="Ordinary words to fill the page out", about="other") for i in range(n)]
+
+
+def test_off_topic_facts_are_left_out_and_do_not_count(go):
+    replies = [[call("identify", **OK)], said("done"), said("done"), said("done"), said(dict(claims=CLAIMS[:3] + other(6))), said(dict(claims=CLAIMS[:3] + other(6)))]
+    r, res, _ = go("offtopic", replies)
+    assert r["status"] == "failed" and "too little" in res["message"]
+    notes = [json.loads(e["body"])["text"] for e in db.q("SELECT body FROM events WHERE run='offtopic'")]
+    assert any("not about setting up an OAuth app" in n for n in notes)
+
+
+def test_facts_with_no_app_to_register_do_not_become_an_oauth_guide(go):
+    keys = [dict(topic="step", claim=f"Fact {i}: every new app is reviewed.", label="official", url="https://docs.example.com/a", quote="Every new app is reviewed") for i in range(5)]
+    r, res, _ = go("keys", [[call("identify", **OK)], said("done"), said("done"), said("done"), said(dict(claims=keys)), said(dict(claims=keys))])
+    assert r["status"] == "no_oauth" and "no way for an outside developer to register an OAuth app" in res["reason"]
+    with TestClient(main.app) as c:
+        assert "We found no way to register an OAuth app with Example" in c.get("/run/keys").text
+
+
+def test_composio_page_is_read_first_and_its_facts_are_labelled(go, monkeypatch):
+    theirs = "https://docs.composio.dev/toolkits/workday"
+    fact = dict(topic="step", claim="Composio says to register an API client in your own tenant.", label="official", url=theirs, quote="Create an OAuth app to get a client ID")
+    r, res, seen = go("wd", [[call("read_page", url="https://docs.example.com/a")], [call("identify", **{**OK, "name": "Workday", "website": "https://workday.com"})], said("done"), said("done"), said("done"),
+                             said(dict(claims=CLAIMS + [fact])), said(dict(claims=CLAIMS + [fact])), said(GUIDE)], query="Workday")
+    reads = [json.loads(e["body"]) for e in db.q("SELECT body FROM events WHERE run='wd' ORDER BY n")]
+    assert next(e for e in reads if e["kind"] == "read")["url"] == theirs                      # before any provider page
+    assert "Its own page for Workday" in json.dumps(seen[0][1])                                   # and the finder is shown it
+    g = json.loads(db.q("SELECT body FROM guides WHERE slug=?", res["slug"])[0]["body"])
+    assert [c["label"] for c in g["claims"] if c["url"] == theirs] == ["composio"] and g["rules"] == agent.RULES
+    with TestClient(main.app) as c:
+        assert "Composio's own page for Workday says:" in c.get(f"/g/{res['slug']}").text
+        assert "Composio's own page for Workday says:" in c.get(f"/g/{res['slug']}.md").text
+
+
+# I-08, I-09, I-12: steps
+def test_composios_own_work_is_not_listed_as_the_developers_steps():
+    for name in ("notion", "workday", "hubspot", "calendly"):
+        text = " | ".join(s["title"] + " " + s["detail"] for s in old(name)["steps"] if s["who"] == "agent").lower()
+        assert "base64" not in text and "exchange" not in text and "refresh token" not in text, name
+    assert old("notion")["own_app_advice"] == ""          # the page answers "do you need your own app?" from Composio's list
+
+
+def test_copying_the_redirect_url_comes_before_creating_the_app():
+    titles = [s["title"] for s in old("calendly")["steps"]]
+    assert titles.index("Copy Redirect URL") < titles.index("Create OAuth App")
+
+
+# I-10: example addresses are not cut out of sentences
+def test_example_addresses_survive_the_link_rule():
+    g = json.loads((FIX / "calendly.json").read_text())["guide"]
+    g["headline"] = "Use http://localhost:1234/callback for testing, never https://evil.example.net.attacker.io/x or https://bad.io/y."
+    agent.only_known_sites(g, {}, dict(name="Calendly", website="https://calendly.com"))
+    assert "http://localhost:1234/callback" in g["headline"] and g["headline"].count("[link removed") == 2
+
+
+# I-14, I-21, I-16, I-05, I-04, I-18: what the pages show
+def test_pages_show_the_fixes(monkeypatch):
+    db.init()
+    body = json.loads((FIX / "calendly.json").read_text())
+    db.x("INSERT OR REPLACE INTO guides(slug, body, created) VALUES('calendly-old', ?, 0)", json.dumps(body))
+    with TestClient(main.app) as c:
+        web, md, home = c.get("/g/calendly-old"), c.get("/g/calendly-old.md").text, c.get("/").text
+        assert "No extra steps found for this stage" in web.text and '<ol class="todo"></ol>' not in web.text       # I-14
+        assert "written before our current checks" in web.text and "Written by the lighter model" in web.text       # I-05, and old guides say so
+        assert "Not necessarily. Composio already provides an OAuth app for Calendly" in md                          # I-21
+        assert "Your time (our estimate)" in md and main.REDIRECTS[0] in md and main.REDIRECTS[1] in web.text       # I-16
+        assert "error code 7800" in web.text and "This app is blocked" in md                                        # I-11
+        assert "Before customers can connect" in web.text and "We could not establish" in web.text                  # I-01
+        assert "Recently written by the agent" not in home                                                          # I-04
+        for h in ("content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy"):        # I-18
+            assert h in web.headers and h in home.lower() or h in web.headers
+        lib = c.get("/g/gmail")
+        assert "Before customers can connect" in lib.text and "error code 7800" in lib.text
+
+
+def test_an_old_guide_is_not_offered_as_current(monkeypatch):
+    db.init()
+    monkeypatch.setattr(agent, "run_job", lambda run, q, anyway=False: None)
+    db.x("INSERT OR REPLACE INTO runs(id,query,who,status,result,started,finished) VALUES('o1','oldapp','x','done',?,0,strftime('%s','now'))", json.dumps({"slug": "oldapp-1", "app": "Oldapp"}))
+    db.x("INSERT OR REPLACE INTO runs(id,query,who,status,result,started,finished) VALUES('o2','newapp','x','done',?,0,strftime('%s','now'))", json.dumps({"slug": "newapp-1", "app": "Newapp", "rules": agent.RULES}))
+    with TestClient(main.app) as c:
+        assert c.post("/new", data={"q": "oldapp"}, follow_redirects=False).status_code == 303     # a fresh run, not the old guide
+        assert "already have a recent guide" in c.post("/new", data={"q": "newapp"}).text
+
+
+# I-17: private addresses typed without http
+@pytest.mark.parametrize("q", ["10.0.0.1", "localhost:8021", "127.0.0.1:8000/x", "192.168.1.1"])
+def test_bare_private_addresses_are_refused_not_searched(go, q):
+    r, res, seen = go("priv", [], query=q)
+    assert r["status"] == "failed" and "can't open that address" in res["message"] and not seen
+
+
+# I-05: which models can answer this morning
+def test_allowance_script_names_the_models_that_are_used_up(monkeypatch):
+    from app import llm
+    from scripts import check_allowance
+
+    def fake(model, *a, **k):
+        if model in agent.WRITERS:
+            raise llm.Unavailable("limit", "Quota exceeded: requests per day")
+        return {}
+    monkeypatch.setattr(llm, "gemini", fake)
+    rows = dict((m, s) for m, s, _ in check_allowance.check())
+    assert all(rows[m] == "used up for today" for m in agent.WRITERS) and all(rows[m] == "ready" for m in agent.READERS)
+
+
+# The four names from the audit, end to end with scripted AI replies
+@pytest.mark.parametrize("typed,toolkit", [("HubSpot CRM", "HubSpot"), ("Salesforce Platform", "Salesforce")])
+def test_a_longer_name_gets_the_right_composio_status(go, typed, toolkit):
+    rid = "n" + toolkit.lower()
+    r, res, _ = go(rid, [[call("read_page", url="https://docs.example.com/a")], [call("identify", **{**OK, "name": typed, "website": "https://example.com"})],
+                         said("done"), said("done"), said("done"), said(dict(claims=CLAIMS)), said(dict(claims=CLAIMS)), said(GUIDE)], query=typed)
+    g = json.loads(db.q("SELECT body FROM guides WHERE slug=?", res["slug"])[0]["body"])
+    assert g["directory"]["status"] == "managed" and g["directory"]["name"] == toolkit and g["directory"]["match"] == "close"
+    with TestClient(main.app) as c:
+        text = c.get(f"/g/{res['slug']}.md").text
+        assert f"Composio already provides an OAuth app for {toolkit}" in text and "closest name in Composio's list" in text
+
+
+@pytest.mark.parametrize("typed,where", [("Google Mail", "/g/gmail"), ("google mail", "/g/gmail"), ("QuickBooks Online", "/g/quickbooks")])
+def test_other_names_of_library_apps_open_the_library_guide(typed, where):
+    with TestClient(main.app) as c:
+        assert c.post("/new", data={"q": typed}, follow_redirects=False).headers["location"] == where

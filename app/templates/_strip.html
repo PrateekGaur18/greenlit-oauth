@@ -1,6 +1,6 @@
 {% macro stage(g, k) %}{% set f = g.guide[k] %}
 <div class="lane"><h3>{{ STAGE[k][0] }}</h3><p class="who-for">{{ STAGE[k][1] }}</p>
-<div class="two"><div><b class="lab">What you do</b><ol class="todo">{% for s in g.guide.steps %}{% if s.stage == k %}<li value="{{ loop.index }}"><a href="#step-{{ loop.index }}">{{ s.title }}</a></li>{% endif %}{% endfor %}</ol></div>
+<div class="two"><div><b class="lab">What you do</b>{% if g.guide.steps|selectattr('stage','equalto',k)|list %}<ol class="todo">{% for s in g.guide.steps %}{% if s.stage == k %}<li value="{{ loop.index }}"><a href="#step-{{ loop.index }}">{{ s.title }}</a></li>{% endif %}{% endfor %}</ol>{% else %}<p class="none">{{ "No extra steps found for this stage. See Approval below for what gates it." if k == "launch" else "No steps found for this stage." }}</p>{% endif %}</div>
 <dl><dt>Your time</dt><dd><b>{{ mins(f.hands_on_min_minutes, f.hands_on_max_minutes) }}</b><small>{{ f.hands_on_basis }}</small></dd>
 <dt>Time you wait for approval</dt><dd><b>{{ wait_words(f, g.app) }}</b><small>{{ wait_why(f, g.app) }}</small></dd>
 <dt>Difficulty</dt><dd><span class="diff {{ f.difficulty|lower }}">{{ f.difficulty }}</span><small>{{ f.rule }}</small></dd></dl></div></div>{% endmacro %}

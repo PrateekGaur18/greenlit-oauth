@@ -17,6 +17,7 @@ class Claim(M):
     label: Literal["official", "community", "unknown"]
     url: Optional[str]
     quote: Optional[str]
+    about: Literal["oauth_app", "other"] = "oauth_app"  # "other": true, but not about setting up or approving an OAuth app
 
 
 class Finish(M):
@@ -31,6 +32,15 @@ class Finish(M):
     wait_text: str
     wait_note: Optional[str] = None
     wait_source: Literal["official", "community", "estimate", "not_stated", "no_review"]
+    evidence: list[str]
+
+
+class Gate(M):
+    """The one question the page exists to answer: what must be passed before customers can connect?"""
+    review_before_customers: Literal["yes", "no", "not_found"]
+    what: str
+    unlisted_limits: str
+    listing_review: str
     evidence: list[str]
 
 
@@ -75,6 +85,7 @@ class Guide(M):
     own_app_advice: str
     test: Finish
     launch: Finish
+    customer_gate: Gate
     prerequisites: list[Prereq]
     steps: list[Step]
     approval_trigger: Item

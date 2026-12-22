@@ -348,5 +348,16 @@
   "What happens if you are still on the Development tier after twelve months.",
   "Whether LinkedIn charges any fee for API access. We found none stated.",
   "Whether app creation or product requests can be automated. We found no official way."
- ]
+ ],
+ "customer_gate": {
+  "review_before_customers": "no",
+  "what": "That is for sign-in and posting as a member: both products are self-serve. Company Page management and ads are different: LinkedIn must approve that access first.",
+  "unlisted_limits": "",
+  "listing_review": "",
+  "evidence": [
+   "linkedin-05",
+   "linkedin-06",
+   "linkedin-09"
+  ]
+ }
 }

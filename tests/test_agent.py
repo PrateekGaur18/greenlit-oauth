@@ -3,16 +3,17 @@ import json
 import pytest
 from app import agent, check, db, llm
 
-PAGE = "<p>Every new app is reviewed within ten business days of submission.</p>" + "<p>Ordinary words to fill the page out.</p>" * 40
+PAGE = "<p>Every new app is reviewed within ten business days of submission.</p><p>Create an OAuth app to get a client ID and a client secret.</p>" + "<p>Ordinary words to fill the page out.</p>" * 40
 CLAIMS = [dict(topic="review_wait", claim="Review takes ten business days.", label="official", url="https://docs.example.com/a", quote="reviewed within ten business days"),
           dict(topic="cost", claim="It is free.", label="official", url="https://docs.example.com/a", quote="completely free of any charge"),
           dict(topic="step", claim="Every new app is reviewed.", label="official", url="https://docs.example.com/a", quote="Every new app is reviewed"),
-          dict(topic="limit", claim="Reviews are counted from submission.", label="official", url="https://docs.example.com/a", quote="within ten business days of submission"),
+          dict(topic="step", claim="Create an OAuth app to get a client ID.", label="official", url="https://docs.example.com/a", quote="Create an OAuth app to get a client ID"),
           dict(topic="blocker", claim="New apps wait for review.", label="official", url="https://docs.example.com/a", quote="new app is reviewed within ten business days"),
           dict(topic="contact", claim="No contact is published.", label="unknown", url=None, quote=None)]
 FIN = dict(difficulty="Hard", rule="Review first.", hands_on_min_minutes=20, hands_on_max_minutes=40, hands_on_basis="Our estimate",
            wait_min_days=14, wait_max_days=14, wait_text="10 business days", wait_source="official", evidence=["e1", "nope"])
-GUIDE = dict(headline="h", biggest_blocker="b", biggest_blocker_evidence=["e1"], own_app_advice="a", test=FIN, launch=FIN, prerequisites=[],
+GATE = dict(review_before_customers="yes", what="Every new app is reviewed first.", unlisted_limits="", listing_review="", evidence=["e1"])
+GUIDE = dict(headline="h", biggest_blocker="b", biggest_blocker_evidence=["e1"], own_app_advice="a", test=FIN, launch=FIN, customer_gate=GATE, prerequisites=[],
              steps=[dict(title="t", detail="d", stage="test", who="you", link="javascript:alert(1)", evidence=[])],
              approval_trigger=dict(text="x", evidence=[]), approval_submit=[], approval_rejections=[], blockers=[],
              message=dict(send_to="s", subject="s", body="b"), next_action="n", unknowns=[])

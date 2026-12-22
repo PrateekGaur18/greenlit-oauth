@@ -253,7 +253,7 @@ def md(g):
           else [f"- {label}: " + ", ".join(f"step {n}" for n in nums) for label, nums in split["rows"]] or ["We found no steps to split."])
     o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{'' if G['biggest_blocker'].startswith('We could not') else ev(G['biggest_blocker_evidence'])}", ""]
     if (G.get("customer_gate") or {}).get("unlisted_limits"):
-        o += [f"Before approval: {G['customer_gate']['unlisted_limits']}", ""]
+        o += [f"Before approval: {G['customer_gate']['unlisted_limits']}" + (ev(G["customer_gate"]["limits_evidence"]) if G["customer_gate"].get("limits_evidence") else ""), ""]
     o += [f"Where to start: {G['next_action']}", "", "## Requirements before you start", ""]
     o += [f"- {p['item']}: {p['why']} (for stage {1 if p['needed_for'] == 'test' else 2}){ev(p['evidence'])}" for p in G["prerequisites"]]
     if g.get("attempt"):
@@ -270,7 +270,7 @@ def md(g):
     gate = G.get("customer_gate")
     if gate:
         o += [f"Before your users can connect: {GATE[gate['review_before_customers']]} {gate['what']}".replace("  ", " ") + (ev(gate["evidence"]) if gate["evidence"] else ""), ""]
-        o += [f"Limits until then: {gate['unlisted_limits']}", ""] if gate["unlisted_limits"] else []
+        o += [f"Limits until then: {gate['unlisted_limits']}" + (ev(gate["limits_evidence"]) if gate.get("limits_evidence") else ""), ""] if gate["unlisted_limits"] else []
         o += [f"Separate, for a marketplace or store listing: {gate['listing_review']}", ""] if gate["listing_review"] else []
     trig, free = G["approval_trigger"], bool(gate) and gate["review_before_customers"] == "no"
     o += ["What triggers a review: " + trig["text"] + (ev(trig["evidence"]) if trig["evidence"] or not trig["text"].startswith("We ") else ""), "",

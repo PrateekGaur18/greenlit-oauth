@@ -405,6 +405,11 @@ def test_a_stated_limit_is_shown_in_the_sources_words_even_when_the_gate_is_open
     agent.enforce(g, claims)
     assert g["customer_gate"]["review_before_customers"] == "not_found"
     assert g["customer_gate"]["unlisted_limits"] == "The source says: We allow beta app access only to members of the developer's Zoom account."
+    assert g["customer_gate"]["limits_evidence"] == ["e1"] and [c["id"] for c in agent.cited(g, claims)] == ["e1"]
+    claims[0].update(claim="The API is only available on paid plans during testing.", quote="only available on paid plans during testing")
+    g["customer_gate"].update(unlisted_limits="", limits_evidence=[])
+    agent.enforce(g, claims)
+    assert g["customer_gate"]["unlisted_limits"] == ""                                   # "testing" alone is not "not yet approved"
 
 
 def test_a_fact_that_repeats_its_quote_is_shown_once_and_a_stage_with_no_steps_gets_no_time():

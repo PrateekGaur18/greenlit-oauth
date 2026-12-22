@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}Greenlit: get your OAuth app approved{% endblock %}
 {% block main %}<section class="hero"><h1>How long until your users can&nbsp;connect?</h1>
 <p>Look up an app your agent needs. Each guide says whether Composio's managed OAuth app is enough, and if you need your own: how to set it up, how much work it is, how long approval takes, and what could block you.</p>
-{% include "_search.html" %}<p class="hint">Not in the library? An agent reads Composio's page for the app, then the provider's docs, and writes the guide while you watch. It usually takes about two minutes. Every fact carries a quote, and code checks that the quote is on the page. Where the agent is not sure, the guide says so. <a href="/approach">How it works</a></p></section>
+{% include "_search.html" %}<p class="hint">Not in the library? An agent reads Composio's page for the app, then the provider's docs, and writes the guide while you watch. It usually takes about two minutes. Every fact taken from a page carries a quote, and code checks that the quote is on that page. Where the agent is not sure, the guide says so. <a href="/approach">How it works</a></p></section>
 <section id="library"><h2>Library</h2><p class="hint">The figures below are for your own OAuth app, opened to your users. Composio's managed app is usually quicker, and each guide says when it is enough.</p><div class="list">
 {% for g in guides %}<a class="row" href="/g/{{ g.slug }}"><span class="name">{{ g.app }}<small>{{ g.challenge }}</small></span>
 <span class="cell"><small>Your own app, opened to users</small><span class="diff {{ g.guide.launch.difficulty|lower }}">{{ g.guide.launch.difficulty }}</span></span>

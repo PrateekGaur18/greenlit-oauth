@@ -126,7 +126,7 @@ What this does and does not show:
 - Most guides pass the gate question by saying "could not establish", though the answer was on the provider's pages. They are honest, and still thin.
 - HubSpot failed because the agent followed the route on Composio's own toolkit page, and HubSpot has since changed it. A guide that rests only on Composio's page now says at the top that the route is not confirmed.
 - Calendly failed because PKCE was shown as something the developer must have and as the top blocker. Such lines are now left out, and the guide says it could not confirm how the sign-in exchange is handled.
-- **The versions served now were not judged again.** Two more rules were added after the last check, and the page was reordered and reworded on 23 December. Those rules also changed the Workday and Salesforce guides after they had passed.
+- **The versions served now were not judged again.** The rules have changed since the last check, and the page was reordered and reworded on 23 December. The later rules also changed the Workday and Salesforce guides after they had passed.
 - A smaller free model wrote every rerun. Guides by the larger models were not tested.
 - A separate reader asked six "managed app or my own?" questions of the Gmail library guide. It answered 6 of 6 in full, up from 2 of 6 before the fixes. That was measured before the page was reordered.
 
@@ -136,7 +136,7 @@ After the page was reordered, the live agent ran five times on the public site: 
 
 - **The first pair showed three faults, now fixed in code.** A rule that named "https://" was cut as if it were a planted link. A blocker told the developer to build token storage, which Composio does. A rejection reason cited a fact that was not about review.
 - **The second Notion guide passed an independent check** against the facts saved from Notion's docs: all five criteria, with scores of 4 for accuracy, 3 for completeness and 3 for "usable alone", each out of 5. It says correctly that no review is needed before users connect, and that the Marketplace review is separate. The checker's main complaint: the steps use the labels on Composio's page ("New integration", "Public"), where Notion's form now says "New connection" and "Any workspace".
-- **That guide was written under one version of the rules and is served under the next.** One more rule was added after the run, so it carries the "written before our current checks" note.
+- **That guide was written under one version of the rules and is served under a later one.** The rules have changed since the run, so it carries the "written before our current checks" note.
 - **The Linear guides were not judged by a checker.** None shows a listing review as the gate, a step that is Composio's job, or a wait with no source. All say "We could not establish" on the review question, and mark every step "Only you". Two included a step to turn on client credentials tokens, which a user sign-in does not need. Code now leaves that step out; no run was made after that change.
 
 

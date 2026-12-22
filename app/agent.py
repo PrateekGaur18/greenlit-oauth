@@ -668,7 +668,11 @@ def cited(g, claims):
     return [c for c in claims if c["id"] in used or c["label"] == "composio"]
 
 
-LIMITS_USE = re.compile(r"\bonly\b|limited to|restricted to|capped at|\bcap of\b|maximum of \d|up to \d+ (users|accounts|installs|workspaces|portals)", re.I)
+# Narrower than UNREVIEWED: "testing" or "private" alone can be about something else, and this line sits at the top of the page.
+NOT_YET = re.compile(r"unlisted|unverified|unreviewed|unapproved|unpublished|\bbeta apps?\b|development mode|not (yet )?(listed|verified|approved|reviewed|published)"
+                     r"|before (review|approval|verification)|until (it is |you are |your app is )?(approved|verified|listed|reviewed|published)", re.I)
+LIMITS_USE = re.compile(r"only (to|for|by|available|members|users|accounts|within|inside|\d)|limited to|restricted to|capped at|\bcap of\b|maximum of \d"
+                        r"|up to \d+ (users|accounts|installs|workspaces|portals)", re.I)
 
 
 def in_their_words(c):
@@ -721,9 +725,9 @@ def enforce(g, claims):
         gate["listing_review"] = in_their_words(copied)
     if answer != "no" and not gate["unlisted_limits"]:
         # A quoted limit on apps that are not yet approved is worth showing even when the gate itself stays open.
-        limit = next((c for c in claims if real(c) and c.get("quote") and UNREVIEWED.search(said_by(c)) and LIMITS_USE.search(said_by(c))), None)
+        limit = next((c for c in claims if real(c) and c.get("quote") and NOT_YET.search(said_by(c)) and LIMITS_USE.search(said_by(c))), None)
         if limit:
-            gate["unlisted_limits"] = in_their_words(limit)
+            gate["unlisted_limits"], gate["limits_evidence"] = in_their_words(limit), [limit["id"]]  # the fact stays in Evidence, with its number
             if gate["listing_review"].startswith(gate["unlisted_limits"]):  # one fact, said once, where it matters most
                 gate["listing_review"] = ""
     if T["wait_source"] in ("no_review", "not_stated"):  # trying it yourself: with no sourced wait, none was found
@@ -732,7 +736,7 @@ def enforce(g, claims):
         gate.update(what=NO_GATE, evidence=[])
         L.update(difficulty="Medium", rule="Rated Medium for now, because the review question is still open. See Approval below.")
         L.update(wait_min_days=None, wait_max_days=None, wait_text="Provider doesn't say", wait_source="not_stated",
-                 wait_note="See Approval below." + (" A listing review is described, but nothing we read says your users can't connect without it." if listed else ""))
+                 wait_note="See Approval below." + (" A listing review is described, but nothing we read says your users can't connect without it." if gate["listing_review"] else ""))
         if not any("before customers can" in u or "before your users can" in u for u in g["unknowns"]):
             g["unknowns"].insert(0, "What you must pass before your users can connect.")
     elif answer == "no":

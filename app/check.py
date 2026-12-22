@@ -95,6 +95,7 @@ SECOND = {"co", "com", "org", "net", "gov", "ac"}  # as in example.co.uk
 # Anyone can publish under these, so the name in front proves nothing.
 SHARED = {"github.io", "medium.com", "pages.dev", "vercel.app", "netlify.app", "herokuapp.com", "blogspot.com", "wordpress.com",
           "substack.com", "web.app", "notion.site", "workers.dev", "railway.app", "googleusercontent.com", "githubusercontent.com"}
+OWN = {"developer", "developers", "docs", "api", "help", "support"}
 # Documentation hosts where companies keep their own docs, as in example.readme.io.
 DOC_HOSTS = {"readme.io", "gitbook.io", "zendesk.com", "helpscoutdocs.com", "freshdesk.com", "intercom.help", "stoplight.io", "redoc.ly", "mintlify.app"}
 
@@ -113,11 +114,12 @@ def is_official(url: str, name: str, website: str | None) -> bool:
     mine, home = site(url), site(website) if website else ""
     if home and home not in SHARED | DOC_HOSTS:
         known.add(plain(home.split(".")[0]))
-    if mine in SHARED:
-        return False
-    if mine in DOC_HOSTS:
-        host = urlparse(url if "://" in url else "https://" + url).hostname or ""
-        return mine == home or plain(host.split(".")[0]) in known
+    if mine in SHARED | DOC_HOSTS:
+        name_of = lambda u: (urlparse(u if "://" in u else "https://" + u).hostname or "").lower().removeprefix("www.")
+        host, base = name_of(url), name_of(website) if website else ""
+        if host == base or (base == mine and host.split(".")[0] in OWN):  # the provider is the host itself, such as Medium
+            return True
+        return mine in DOC_HOSTS and plain(host.split(".")[0]) in known
     return mine == home or plain(mine.split(".")[0]) in known
 
 

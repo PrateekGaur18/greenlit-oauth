@@ -28,7 +28,7 @@ Guides like these go wrong quietly, so we checked them in four ways. This page s
 |---|---|---|
 | Every quote | Our code reopened each cited page and searched for the exact words | {found} of {found + quotes['not_found']} quotes found, {quotes['found_in_browser']} of them only after opening the page in a real browser |
 | {len(rows)} key claims | A separate AI reviewer saw only the claim and its link, not our guide | {got['confirmed']} confirmed, {got['partly']} corrected, {got['wrong']} wrong |
-| All {len(full)} claims, and every step | Before finishing, five more AI reviewers each took one guide and reopened its sources | {all_['confirmed']} confirmed, {all_['reword']} reworded, {all_['wrong']} wrong. {all_['cant_confirm']} can't be checked from outside: most are our own setup attempts. The steps had real errors, listed below |
+| All {len(full)} claims, and every step | Before finishing, five more AI reviewers each took one guide and reopened its sources | {all_['confirmed']} confirmed, {all_['reword']} reworded, {all_['wrong']} wrong (the reviewers flagged two about GitHub's form and error message; we reopened the form and kept both, one with a second source added). {all_['cant_confirm']} can't be checked from outside: most are our own setup attempts. The steps had real errors, listed below |
 | Real setup attempts | We follow the guide ourselves | """ + (ROOT / "checks/attempts_summary.txt").read_text().strip() + f""" |
 
 **The main lesson: a matching quote is not enough.** All {len(rows)} reviewed claims have a quote that is on the cited page. The reviewer still found {got['partly']} that said too much, usually because we had dropped an exception. So a found quote shows where a claim came from, and it takes a second reader to show that the claim is right.
@@ -49,7 +49,7 @@ We had checked claims closely and steps too little. No claim turned out to be fa
 | LinkedIn | Step 1 used a form that asks for a client ID, before the step that creates the app | Moved to after you have the ID |
 | GitHub | The restricted-organisation test needs a second account and the "repo" scope | Both are in the step |
 
-These fixes added {added} new sourced claims. The live agent changed too: one refused search could end a whole run, and a web page could plant a link in a guide. Both are fixed and tested.
+These fixes added {added} new sourced claims. A separate reviewer checked 22 of them: 18 confirmed, 4 reworded, 0 wrong. The live agent changed too: one refused search could end a whole run, and a web page could plant a link or an email address in a guide. Both are fixed and tested.
 
 ## Our real setup attempt: GitHub
 

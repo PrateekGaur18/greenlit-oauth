@@ -55,7 +55,7 @@
   "id": "github-13",
   "result": "reword",
   "before": "When an organization with OAuth app access restrictions enabled has not approved the app, the app can only access that organization's public resources.",
-  "now": "Without the organisation's approval, the app can only reach that organisation's public resources.",
+  "now": "When an organisation restricts OAuth apps and has not approved yours, the app can reach only that organisation's public resources, and can't make privileged changes to them.",
   "why": "The restrictions page adds that unapproved apps also get no privileged create, update or delete actions on public organisation resources.",
   "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
  },
@@ -255,7 +255,7 @@
   "id": "gmail-28",
   "result": "reword",
   "before": "From 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli.",
-  "now": "Google says that from 1 February 2027 external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. Internal use cases are exempt.",
+  "now": "Google says that from 1 February 2027 external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. The same page says agents that call its REST APIs directly are held to Standard Tier limits. Internal use cases are exempt.",
   "why": "Same page also says direct REST calls from such tools are limited to Standard Tier quotas; internal use cases are exempt.",
   "url": "https://developers.google.com/workspace/guides/quota-usage-tiers"
  },

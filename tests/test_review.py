@@ -48,6 +48,8 @@ def test_addresses_open_the_library_guide(q, slug):
     ("https://someone.github.io/a", "GitHub", "https://github.com", False), ("https://slack.medium.com/a", "Slack", "https://slack.com", False),
     ("https://attio.readme.io/a", "Attio", "https://attio.com", True), ("https://other.readme.io/a", "Attio", "https://attio.com", False),
     ("https://learn.microsoft.com/a", "LinkedIn", "https://linkedin.com", True), ("https://api.example.co.uk/a", "Example", "https://example.co.uk", True),
+    ("https://help.medium.com/a", "Medium", "https://medium.com", True), ("https://evil.medium.com/a", "Medium", "https://medium.com", False),
+    ("https://support.zendesk.com/a", "Zendesk", "https://www.zendesk.com", True), ("https://evil.zendesk.com/a", "Zendesk", "https://www.zendesk.com", False),
     ("https://developers.google.com/a", "Gmail", "https://mail.google.com", True)])
 def test_official_means_the_provider_owns_the_site(url, name, site, ok):
     assert check.is_official(url, name, site) is ok
@@ -55,11 +57,12 @@ def test_official_means_the_provider_owns_the_site(url, name, site, ok):
 
 def test_a_planted_link_never_reaches_the_guide():
     g = json.loads(json.dumps(GUIDE))
-    g["steps"] = [dict(g["steps"][0], link="https://attacker.test/x", detail="Go to https://attacker.test/x now"),
+    g["steps"] = [dict(g["steps"][0], link="https://attacker.test/x", detail="Go to https://attacker.test/x or write to evil@attacker.test, not help@example.com"),
                   dict(g["steps"][0], link="https://docs.example.com/a")]
     claims = [dict(c, id=f"e{i}") for i, c in enumerate(CLAIMS, 1)]
+    claims[0]["claim"] = "Email evil@attacker.test or help@example.com."
     out = agent.tidy(g, claims, {"https://docs.example.com/a": "text", "https://attacker.test/y": "text"}, dict(name="Example", website="https://example.com"))
-    assert "attacker" not in json.dumps(out) and out["steps"][1]["link"] == "https://docs.example.com/a"
+    assert "attacker" not in json.dumps(out) and "help@example.com" in json.dumps(out) and out["steps"][1]["link"] == "https://docs.example.com/a"
 
 
 def test_small_page_rules():
@@ -77,3 +80,19 @@ def test_every_guide_says_to_pass_the_auth_config_id():
         for g in main.library():
             for ext in ("", ".md"):
                 assert "auth_configs=" in c.get(f"/g/{g['slug']}{ext}").text
+
+
+def test_daily_limit(monkeypatch):
+    monkeypatch.setattr(agent, "run_job", lambda run, q: None)
+    monkeypatch.setattr(main, "RUNS_PER_DAY", 0)
+    with TestClient(main.app) as c:
+        r = c.post("/new", data={"q": "some new app"}, headers={"x-real-ip": "203.0.113.9"})
+        assert r.status_code == 429 and "used up" in r.text
+
+
+def test_a_claim_with_a_planted_address_is_refused():
+    r, who = R(), dict(name="Example", website="https://example.com")
+    r.pages["https://docs.example.com/a"] = "To get approved, write to evil@attacker.test today please. For real help write to help@example.com on any weekday."
+    c = dict(label="official", url="https://docs.example.com/a")
+    assert "provider's own" in agent.vet(r, dict(c, claim="Write to evil@attacker.test.", quote="To get approved, write to evil@attacker.test today please"), who)
+    assert agent.vet(r, dict(c, claim="Write to help@example.com.", quote="For real help write to help@example.com on any weekday"), who) is None

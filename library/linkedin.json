@@ -637,7 +637,7 @@
   {
    "id": "linkedin-29",
    "topic": "limit",
-   "claim": "LinkedIn's API Terms bar storing any content from the API except where the terms or a member's consent expressly allow it.",
+   "claim": "LinkedIn's API Terms bar storing any content from the API unless those terms or its additional terms expressly allow it.",
    "label": "official",
    "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
    "quote": "You must not capture, copy, cache, or store any Content",

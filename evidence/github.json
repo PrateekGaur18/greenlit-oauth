@@ -113,11 +113,11 @@
   {
    "id": "github-13",
    "topic": "blocker",
-   "claim": "Without the organisation's approval, the app can only reach that organisation's public resources.",
+   "claim": "When an organisation restricts OAuth apps and has not approved yours, the app can reach only that organisation's public resources, and can't make privileged changes to them.",
    "label": "official",
    "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
    "quote": "will only be able to access the organization's public resources.",
-   "note": "Members can request approval from owners; they first authorize the app for their personal account. No wait time is documented for the owner's decision."
+   "note": "Members can request approval from owners; they first authorize the app for their personal account. No wait time is documented for the owner's decision. The limit on privileged changes is on https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions."
   },
   {
    "id": "github-14",

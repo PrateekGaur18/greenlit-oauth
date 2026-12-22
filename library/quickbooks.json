@@ -645,7 +645,7 @@
   {
    "id": "quickbooks-30",
    "topic": "blocker",
-   "claim": "Intuit bars using its customer data for model training, fine-tuning, model improvement, evaluation, analytics or product improvement.",
+   "claim": "For apps that use generative AI or its MCP server, Intuit bars you, your AI provider and any third party from using its customer data for training, fine-tuning, model improvement, evaluation, analytics or product improvement.",
    "label": "official",
    "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/platform-requirements",
    "quote": "for model training, fine-tuning, model improvement, evaluation, analytics, or product improvement",

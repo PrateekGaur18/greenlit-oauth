@@ -210,7 +210,7 @@
    },
    {
     "title": "Move the redirect URL to your own domain",
-    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect address, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Composio documents a way round this: host a small page on your domain that forwards Google's reply, unchanged, to Composio's callback. Never log that request, because it carries the sign-in code. Put your page's URL in the Google client and in the redirect field of your Composio auth config, then test a connection. Only after that works, remove the Composio URL and take composio.dev off the domain list. We have not tried this route.",
+    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect address, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Composio documents a way round this: set up an address on your domain that redirects Google's reply (a 302), unchanged, to Composio's callback. Users still pass through backend.composio.dev. Never log that request, because it carries the sign-in code. Put your address in the Google client and in the redirect field of your Composio auth config, then test a connection. Only after that works, remove the Composio URL and take composio.dev off the domain list. We have not tried this route.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
@@ -691,7 +691,7 @@
   {
    "id": "gmail-28",
    "topic": "blocker",
-   "claim": "Google says that from 1 February 2027 external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. Internal use cases are exempt.",
+   "claim": "Google says that from 1 February 2027 external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. The same page says agents that call its REST APIs directly are held to Standard Tier limits. Internal use cases are exempt.",
    "label": "official",
    "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
    "quote": "External AI agents or similar access tools accessing Google Workspace data must use",
@@ -861,7 +861,7 @@
   {
    "id": "gmail-45",
    "topic": "step",
-   "claim": "Composio documents how to route the callback through your own domain with a small page that forwards it.",
+   "claim": "Composio documents an address on your domain that redirects Google's reply to Composio's callback. The browser still passes through backend.composio.dev.",
    "label": "official",
    "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
    "quote": "Append the original query without decoding and reconstructing its values.",
@@ -881,7 +881,7 @@
   {
    "id": "gmail-47",
    "topic": "cost",
-   "claim": "From 1 April 2027 Google bills Workspace API use above its daily free allowance on the Scaled Tier.",
+   "claim": "From 1 April 2027 Google bills REST use above the daily free allowance on its Scaled Tier. On that tier, Gmail use through its MCP servers is billed from the first request.",
    "label": "official",
    "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
    "quote": "REST API usage is billed after exceeding daily no-charge allowances",

@@ -249,7 +249,7 @@
    "id": "gmail-28",
    "topic": "blocker",
    "label": "official",
-   "claim": "Google says that from 1 February 2027 external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. Internal use cases are exempt.",
+   "claim": "Google says that from 1 February 2027 external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. The same page says agents that call its REST APIs directly are held to Standard Tier limits. Internal use cases are exempt.",
    "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
    "quote": "External AI agents or similar access tools accessing Google Workspace data must use",
    "note": "Not yet in force on check date. Internal use cases exempt. Terms: workspace.google.com/terms/ai-tools (modified 21 Dec 2026). Effect on Composio-brokered REST calls is not stated."
@@ -402,7 +402,7 @@
    "id": "gmail-45",
    "topic": "step",
    "label": "official",
-   "claim": "Composio documents how to route the callback through your own domain with a small page that forwards it.",
+   "claim": "Composio documents an address on your domain that redirects Google's reply to Composio's callback. The browser still passes through backend.composio.dev.",
    "quote": "Append the original query without decoding and reconstructing its values.",
    "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
    "note": ""
@@ -420,7 +420,7 @@
    "id": "gmail-47",
    "topic": "cost",
    "label": "official",
-   "claim": "From 1 April 2027 Google bills Workspace API use above its daily free allowance on the Scaled Tier.",
+   "claim": "From 1 April 2027 Google bills REST use above the daily free allowance on its Scaled Tier. On that tier, Gmail use through its MCP servers is billed from the first request.",
    "quote": "REST API usage is billed after exceeding daily no-charge allowances",
    "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
    "note": "Google expects under 1% of developers to need more than the free Standard Tier."

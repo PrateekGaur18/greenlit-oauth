@@ -209,6 +209,8 @@ def vet(r, c, who):
         return "has a quote that is not on that page"
     if any(m not in text for m in EMAIL.findall(c["claim"])):
         return "names an email address that is not on that page"
+    if who and any(not is_official(m.split("@")[1], who["name"], who["website"]) for m in EMAIL.findall(c["claim"] + " " + c["quote"])):
+        return "names an email address that is not the provider's own"  # a page can plant one
     if who:
         c["label"] = "official" if is_official(c["url"], who["name"], who["website"]) else "community"
     return None
@@ -427,14 +429,19 @@ WEB = re.compile(r"https?://[^\s<>\"')\]]+", re.I)
 
 
 def only_known_sites(g, pages, who):
-    """A page can try to plant a link. A live guide links only to the provider's sites that were read, and to Composio."""
+    """A page can try to plant a link. A live guide links only to the provider's sites that were read, and to Composio.
+    The same goes for email addresses."""
     ok = {site(u) for u, t in pages.items() if t and is_official(u, who["name"], who["website"])} | {"composio.dev"}
     if who["website"]:
         ok.add(site(who["website"]))
 
+    def mail(m):
+        at = m[0].rstrip(".").split("@")[1]
+        return m[0] if site(at) in ok or is_official(at, who["name"], who["website"]) else "[address removed: not the provider's]"
+
     def go(o):
         if isinstance(o, str):
-            return WEB.sub(lambda m: m[0] if site(m[0]) in ok else "[link removed: not a page we read]", o)
+            return EMAIL.sub(mail, WEB.sub(lambda m: m[0] if site(m[0]) in ok else "[link removed: not a page we read]", o))
         if isinstance(o, list):
             return [go(v) for v in o]
         return {k: go(v) for k, v in o.items()} if isinstance(o, dict) else o

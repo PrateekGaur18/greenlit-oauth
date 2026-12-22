@@ -1,0 +1,6540 @@
+{
+"source": "https://docs.composio.dev/toolkits/managed-auth",
+"fetched": "2026-12-22",
+"toolkits": [
+{
+"name": "Aircall",
+"path": "/toolkits/aircall",
+"slug": "aircall",
+"managed": true
+},
+{
+"name": "Airtable",
+"path": "/toolkits/airtable",
+"slug": "airtable",
+"managed": true
+},
+{
+"name": "Apaleo",
+"path": "/toolkits/apaleo",
+"slug": "apaleo",
+"managed": true
+},
+{
+"name": "Asana",
+"path": "/toolkits/asana",
+"slug": "asana",
+"managed": true
+},
+{
+"name": "Attio",
+"path": "/toolkits/attio",
+"slug": "attio",
+"managed": true
+},
+{
+"name": "Basecamp",
+"path": "/toolkits/basecamp",
+"slug": "basecamp",
+"managed": true
+},
+{
+"name": "Bitbucket",
+"path": "/toolkits/bitbucket",
+"slug": "bitbucket",
+"managed": true
+},
+{
+"name": "Blackbaud",
+"path": "/toolkits/blackbaud",
+"slug": "blackbaud",
+"managed": true
+},
+{
+"name": "Boldsign",
+"path": "/toolkits/boldsign",
+"slug": "boldsign",
+"managed": true
+},
+{
+"name": "Box",
+"path": "/toolkits/box",
+"slug": "box",
+"managed": true
+},
+{
+"name": "Cal",
+"path": "/toolkits/cal",
+"slug": "cal",
+"managed": true
+},
+{
+"name": "Calendly",
+"path": "/toolkits/calendly",
+"slug": "calendly",
+"managed": true
+},
+{
+"name": "Canva",
+"path": "/toolkits/canva",
+"slug": "canva",
+"managed": true
+},
+{
+"name": "Capsule CRM",
+"path": "/toolkits/capsule_crm",
+"slug": "capsule_crm",
+"managed": true
+},
+{
+"name": "ClickUp",
+"path": "/toolkits/clickup",
+"slug": "clickup",
+"managed": true
+},
+{
+"name": "Confluence",
+"path": "/toolkits/confluence",
+"slug": "confluence",
+"managed": true
+},
+{
+"name": "Contentful",
+"path": "/toolkits/contentful",
+"slug": "contentful",
+"managed": true
+},
+{
+"name": "Crowdin",
+"path": "/toolkits/crowdin",
+"slug": "crowdin",
+"managed": true
+},
+{
+"name": "Dart",
+"path": "/toolkits/dart",
+"slug": "dart",
+"managed": true
+},
+{
+"name": "Daytona",
+"path": "/toolkits/daytona",
+"slug": "daytona",
+"managed": true
+},
+{
+"name": "Dialpad",
+"path": "/toolkits/dialpad",
+"slug": "dialpad",
+"managed": true
+},
+{
+"name": "Discord",
+"path": "/toolkits/discord",
+"slug": "discord",
+"managed": true
+},
+{
+"name": "Discord Bot",
+"path": "/toolkits/discordbot",
+"slug": "discordbot",
+"managed": true
+},
+{
+"name": "Dropbox",
+"path": "/toolkits/dropbox",
+"slug": "dropbox",
+"managed": true
+},
+{
+"name": "Dub",
+"path": "/toolkits/dub",
+"slug": "dub",
+"managed": true
+},
+{
+"name": "Dynamics 365",
+"path": "/toolkits/dynamics365",
+"slug": "dynamics365",
+"managed": true
+},
+{
+"name": "Eventbrite",
+"path": "/toolkits/eventbrite",
+"slug": "eventbrite",
+"managed": true
+},
+{
+"name": "Excel",
+"path": "/toolkits/excel",
+"slug": "excel",
+"managed": true
+},
+{
+"name": "Exist",
+"path": "/toolkits/exist",
+"slug": "exist",
+"managed": true
+},
+{
+"name": "Facebook",
+"path": "/toolkits/facebook",
+"slug": "facebook",
+"managed": true
+},
+{
+"name": "Fathom",
+"path": "/toolkits/fathom",
+"slug": "fathom",
+"managed": true
+},
+{
+"name": "Figma",
+"path": "/toolkits/figma",
+"slug": "figma",
+"managed": true
+},
+{
+"name": "Freeagent",
+"path": "/toolkits/freeagent",
+"slug": "freeagent",
+"managed": true
+},
+{
+"name": "FreshBooks",
+"path": "/toolkits/freshbooks",
+"slug": "freshbooks",
+"managed": true
+},
+{
+"name": "GitHub",
+"path": "/toolkits/github",
+"slug": "github",
+"managed": true
+},
+{
+"name": "GitLab",
+"path": "/toolkits/gitlab",
+"slug": "gitlab",
+"managed": true
+},
+{
+"name": "Gmail",
+"path": "/toolkits/gmail",
+"slug": "gmail",
+"managed": true
+},
+{
+"name": "Gong",
+"path": "/toolkits/gong",
+"slug": "gong",
+"managed": true
+},
+{
+"name": "Google Ads",
+"path": "/toolkits/googleads",
+"slug": "googleads",
+"managed": true
+},
+{
+"name": "Google AdSense",
+"path": "/toolkits/google_adsense",
+"slug": "google_adsense",
+"managed": true
+},
+{
+"name": "Google Analytics",
+"path": "/toolkits/google_analytics",
+"slug": "google_analytics",
+"managed": true
+},
+{
+"name": "Google BigQuery",
+"path": "/toolkits/googlebigquery",
+"slug": "googlebigquery",
+"managed": true
+},
+{
+"name": "Google Business Profile",
+"path": "/toolkits/google_business_profile",
+"slug": "google_business_profile",
+"managed": true
+},
+{
+"name": "Google Calendar",
+"path": "/toolkits/googlecalendar",
+"slug": "googlecalendar",
+"managed": true
+},
+{
+"name": "Google Classroom",
+"path": "/toolkits/google_classroom",
+"slug": "google_classroom",
+"managed": true
+},
+{
+"name": "Google Docs",
+"path": "/toolkits/googledocs",
+"slug": "googledocs",
+"managed": true
+},
+{
+"name": "Google Drive",
+"path": "/toolkits/googledrive",
+"slug": "googledrive",
+"managed": true
+},
+{
+"name": "Google Maps",
+"path": "/toolkits/google_maps",
+"slug": "google_maps",
+"managed": true
+},
+{
+"name": "Google Meet",
+"path": "/toolkits/googlemeet",
+"slug": "googlemeet",
+"managed": true
+},
+{
+"name": "Google Photos",
+"path": "/toolkits/googlephotos",
+"slug": "googlephotos",
+"managed": true
+},
+{
+"name": "Google Search Console",
+"path": "/toolkits/google_search_console",
+"slug": "google_search_console",
+"managed": true
+},
+{
+"name": "Google Sheets",
+"path": "/toolkits/googlesheets",
+"slug": "googlesheets",
+"managed": true
+},
+{
+"name": "Google Slides",
+"path": "/toolkits/googleslides",
+"slug": "googleslides",
+"managed": true
+},
+{
+"name": "Google Super",
+"path": "/toolkits/googlesuper",
+"slug": "googlesuper",
+"managed": true
+},
+{
+"name": "Google Tasks",
+"path": "/toolkits/googletasks",
+"slug": "googletasks",
+"managed": true
+},
+{
+"name": "Gorgias",
+"path": "/toolkits/gorgias",
+"slug": "gorgias",
+"managed": true
+},
+{
+"name": "Greenhouse",
+"path": "/toolkits/greenhouse",
+"slug": "greenhouse",
+"managed": true
+},
+{
+"name": "Gumroad",
+"path": "/toolkits/gumroad",
+"slug": "gumroad",
+"managed": true
+},
+{
+"name": "Harvest",
+"path": "/toolkits/harvest",
+"slug": "harvest",
+"managed": true
+},
+{
+"name": "HighLevel Location",
+"path": "/toolkits/highlevel_location",
+"slug": "highlevel_location",
+"managed": true
+},
+{
+"name": "HubSpot",
+"path": "/toolkits/hubspot",
+"slug": "hubspot",
+"managed": true
+},
+{
+"name": "Hugging Face",
+"path": "/toolkits/hugging_face",
+"slug": "hugging_face",
+"managed": true
+},
+{
+"name": "Instagram",
+"path": "/toolkits/instagram",
+"slug": "instagram",
+"managed": true
+},
+{
+"name": "Intercom",
+"path": "/toolkits/intercom",
+"slug": "intercom",
+"managed": true
+},
+{
+"name": "Jira",
+"path": "/toolkits/jira",
+"slug": "jira",
+"managed": true
+},
+{
+"name": "Kit",
+"path": "/toolkits/kit",
+"slug": "kit",
+"managed": true
+},
+{
+"name": "Linear",
+"path": "/toolkits/linear",
+"slug": "linear",
+"managed": true
+},
+{
+"name": "LinkedIn",
+"path": "/toolkits/linkedin",
+"slug": "linkedin",
+"managed": true
+},
+{
+"name": "Linkhut",
+"path": "/toolkits/linkhut",
+"slug": "linkhut",
+"managed": true
+},
+{
+"name": "Mailchimp",
+"path": "/toolkits/mailchimp",
+"slug": "mailchimp",
+"managed": true
+},
+{
+"name": "Meta Ads",
+"path": "/toolkits/metaads",
+"slug": "metaads",
+"managed": true
+},
+{
+"name": "Microsoft 365",
+"path": "/toolkits/microsoft_365",
+"slug": "microsoft_365",
+"managed": true
+},
+{
+"name": "Microsoft Bookings",
+"path": "/toolkits/microsoft_bookings",
+"slug": "microsoft_bookings",
+"managed": true
+},
+{
+"name": "Microsoft Fabric",
+"path": "/toolkits/microsoft_fabric",
+"slug": "microsoft_fabric",
+"managed": true
+},
+{
+"name": "Microsoft OneNote",
+"path": "/toolkits/onenote",
+"slug": "onenote",
+"managed": true
+},
+{
+"name": "Microsoft Planner",
+"path": "/toolkits/microsoft_planner",
+"slug": "microsoft_planner",
+"managed": true
+},
+{
+"name": "Microsoft Power Bi",
+"path": "/toolkits/microsoft_power_bi",
+"slug": "microsoft_power_bi",
+"managed": true
+},
+{
+"name": "Microsoft PowerPoint",
+"path": "/toolkits/microsoft_powerpoint",
+"slug": "microsoft_powerpoint",
+"managed": true
+},
+{
+"name": "Microsoft Teams",
+"path": "/toolkits/microsoft_teams",
+"slug": "microsoft_teams",
+"managed": true
+},
+{
+"name": "Microsoft To Do",
+"path": "/toolkits/microsoft_todo",
+"slug": "microsoft_todo",
+"managed": true
+},
+{
+"name": "Microsoft Word",
+"path": "/toolkits/microsoft_word",
+"slug": "microsoft_word",
+"managed": true
+},
+{
+"name": "Miro",
+"path": "/toolkits/miro",
+"slug": "miro",
+"managed": true
+},
+{
+"name": "Monday",
+"path": "/toolkits/monday",
+"slug": "monday",
+"managed": true
+},
+{
+"name": "Moneybird",
+"path": "/toolkits/moneybird",
+"slug": "moneybird",
+"managed": true
+},
+{
+"name": "Mural",
+"path": "/toolkits/mural",
+"slug": "mural",
+"managed": true
+},
+{
+"name": "NotebookLM",
+"path": "/toolkits/notebook_lm",
+"slug": "notebook_lm",
+"managed": true
+},
+{
+"name": "Notion",
+"path": "/toolkits/notion",
+"slug": "notion",
+"managed": true
+},
+{
+"name": "Omnisend",
+"path": "/toolkits/omnisend",
+"slug": "omnisend",
+"managed": true
+},
+{
+"name": "OneDrive",
+"path": "/toolkits/one_drive",
+"slug": "one_drive",
+"managed": true
+},
+{
+"name": "Outlook",
+"path": "/toolkits/outlook",
+"slug": "outlook",
+"managed": true
+},
+{
+"name": "PagerDuty",
+"path": "/toolkits/pagerduty",
+"slug": "pagerduty",
+"managed": true
+},
+{
+"name": "Pinterest",
+"path": "/toolkits/pinterest",
+"slug": "pinterest",
+"managed": true
+},
+{
+"name": "Pinterest Ads",
+"path": "/toolkits/pinterest_ads",
+"slug": "pinterest_ads",
+"managed": true
+},
+{
+"name": "Pipedrive",
+"path": "/toolkits/pipedrive",
+"slug": "pipedrive",
+"managed": true
+},
+{
+"name": "Prisma",
+"path": "/toolkits/prisma",
+"slug": "prisma",
+"managed": true
+},
+{
+"name": "Productboard",
+"path": "/toolkits/productboard",
+"slug": "productboard",
+"managed": true
+},
+{
+"name": "Pushbullet",
+"path": "/toolkits/pushbullet",
+"slug": "pushbullet",
+"managed": true
+},
+{
+"name": "QuickBooks",
+"path": "/toolkits/quickbooks",
+"slug": "quickbooks",
+"managed": true
+},
+{
+"name": "Reddit",
+"path": "/toolkits/reddit",
+"slug": "reddit",
+"managed": true
+},
+{
+"name": "Reddit Ads",
+"path": "/toolkits/reddit_ads",
+"slug": "reddit_ads",
+"managed": true
+},
+{
+"name": "Resend",
+"path": "/toolkits/resend",
+"slug": "resend",
+"managed": true
+},
+{
+"name": "Roam",
+"path": "/toolkits/roam",
+"slug": "roam",
+"managed": true
+},
+{
+"name": "Salesforce",
+"path": "/toolkits/salesforce",
+"slug": "salesforce",
+"managed": true
+},
+{
+"name": "Sentry",
+"path": "/toolkits/sentry",
+"slug": "sentry",
+"managed": true
+},
+{
+"name": "Servicem8",
+"path": "/toolkits/servicem8",
+"slug": "servicem8",
+"managed": true
+},
+{
+"name": "SharePoint",
+"path": "/toolkits/share_point",
+"slug": "share_point",
+"managed": true
+},
+{
+"name": "Shippo",
+"path": "/toolkits/shippo",
+"slug": "shippo",
+"managed": true
+},
+{
+"name": "Slack",
+"path": "/toolkits/slack",
+"slug": "slack",
+"managed": true
+},
+{
+"name": "Slackbot",
+"path": "/toolkits/slackbot",
+"slug": "slackbot",
+"managed": true
+},
+{
+"name": "Splitwise",
+"path": "/toolkits/splitwise",
+"slug": "splitwise",
+"managed": true
+},
+{
+"name": "Square",
+"path": "/toolkits/square",
+"slug": "square",
+"managed": true
+},
+{
+"name": "Stack Exchange",
+"path": "/toolkits/stack_exchange",
+"slug": "stack_exchange",
+"managed": true
+},
+{
+"name": "Stripe",
+"path": "/toolkits/stripe",
+"slug": "stripe",
+"managed": true
+},
+{
+"name": "Supabase",
+"path": "/toolkits/supabase",
+"slug": "supabase",
+"managed": true
+},
+{
+"name": "Ticketmaster",
+"path": "/toolkits/ticketmaster",
+"slug": "ticketmaster",
+"managed": true
+},
+{
+"name": "Ticktick",
+"path": "/toolkits/ticktick",
+"slug": "ticktick",
+"managed": true
+},
+{
+"name": "Tiktok",
+"path": "/toolkits/tiktok",
+"slug": "tiktok",
+"managed": true
+},
+{
+"name": "TikTok Ads",
+"path": "/toolkits/tiktok_ads",
+"slug": "tiktok_ads",
+"managed": true
+},
+{
+"name": "Timely",
+"path": "/toolkits/timely",
+"slug": "timely",
+"managed": true
+},
+{
+"name": "Todoist",
+"path": "/toolkits/todoist",
+"slug": "todoist",
+"managed": true
+},
+{
+"name": "Trello",
+"path": "/toolkits/trello",
+"slug": "trello",
+"managed": true
+},
+{
+"name": "Twitch",
+"path": "/toolkits/twitch",
+"slug": "twitch",
+"managed": true
+},
+{
+"name": "Typeform",
+"path": "/toolkits/typeform",
+"slug": "typeform",
+"managed": true
+},
+{
+"name": "WakaTime",
+"path": "/toolkits/wakatime",
+"slug": "wakatime",
+"managed": true
+},
+{
+"name": "Webex",
+"path": "/toolkits/webex",
+"slug": "webex",
+"managed": true
+},
+{
+"name": "WhatsApp",
+"path": "/toolkits/whatsapp",
+"slug": "whatsapp",
+"managed": true
+},
+{
+"name": "Wrike",
+"path": "/toolkits/wrike",
+"slug": "wrike",
+"managed": true
+},
+{
+"name": "Yandex",
+"path": "/toolkits/yandex",
+"slug": "yandex",
+"managed": true
+},
+{
+"name": "YNAB",
+"path": "/toolkits/ynab",
+"slug": "ynab",
+"managed": true
+},
+{
+"name": "YouTube",
+"path": "/toolkits/youtube",
+"slug": "youtube",
+"managed": true
+},
+{
+"name": "Zendesk",
+"path": "/toolkits/zendesk",
+"slug": "zendesk",
+"managed": true
+},
+{
+"name": "Zeplin",
+"path": "/toolkits/zeplin",
+"slug": "zeplin",
+"managed": true
+},
+{
+"name": "Zoho",
+"path": "/toolkits/zoho",
+"slug": "zoho",
+"managed": true
+},
+{
+"name": "Zoho Analytics",
+"path": "/toolkits/zoho_analytics",
+"slug": "zoho_analytics",
+"managed": true
+},
+{
+"name": "Zoho Bigin",
+"path": "/toolkits/zoho_bigin",
+"slug": "zoho_bigin",
+"managed": true
+},
+{
+"name": "Zoho Billing",
+"path": "/toolkits/zoho_billing",
+"slug": "zoho_billing",
+"managed": true
+},
+{
+"name": "Zoho Bookings",
+"path": "/toolkits/zoho_bookings",
+"slug": "zoho_bookings",
+"managed": true
+},
+{
+"name": "Zoho Books",
+"path": "/toolkits/zoho_books",
+"slug": "zoho_books",
+"managed": true
+},
+{
+"name": "Zoho BugTracker",
+"path": "/toolkits/zoho_bugtracker",
+"slug": "zoho_bugtracker",
+"managed": true
+},
+{
+"name": "Zoho Calendar",
+"path": "/toolkits/zoho_calendar",
+"slug": "zoho_calendar",
+"managed": true
+},
+{
+"name": "Zoho Campaigns",
+"path": "/toolkits/zoho_campaigns",
+"slug": "zoho_campaigns",
+"managed": true
+},
+{
+"name": "Zoho Cliq",
+"path": "/toolkits/zoho_cliq",
+"slug": "zoho_cliq",
+"managed": true
+},
+{
+"name": "Zoho Creator",
+"path": "/toolkits/zoho_creator",
+"slug": "zoho_creator",
+"managed": true
+},
+{
+"name": "Zoho Desk",
+"path": "/toolkits/zoho_desk",
+"slug": "zoho_desk",
+"managed": true
+},
+{
+"name": "Zoho Expense",
+"path": "/toolkits/zoho_expense",
+"slug": "zoho_expense",
+"managed": true
+},
+{
+"name": "Zoho Forms",
+"path": "/toolkits/zoho_forms",
+"slug": "zoho_forms",
+"managed": true
+},
+{
+"name": "Zoho Inventory",
+"path": "/toolkits/zoho_inventory",
+"slug": "zoho_inventory",
+"managed": true
+},
+{
+"name": "Zoho Invoice",
+"path": "/toolkits/zoho_invoice",
+"slug": "zoho_invoice",
+"managed": true
+},
+{
+"name": "Zoho Mail",
+"path": "/toolkits/zoho_mail",
+"slug": "zoho_mail",
+"managed": true
+},
+{
+"name": "Zoho Meeting",
+"path": "/toolkits/zoho_meeting",
+"slug": "zoho_meeting",
+"managed": true
+},
+{
+"name": "Zoho People",
+"path": "/toolkits/zoho_people",
+"slug": "zoho_people",
+"managed": true
+},
+{
+"name": "Zoho Projects",
+"path": "/toolkits/zoho_projects",
+"slug": "zoho_projects",
+"managed": true
+},
+{
+"name": "Zoho Recruit",
+"path": "/toolkits/zoho_recruit",
+"slug": "zoho_recruit",
+"managed": true
+},
+{
+"name": "Zoho SalesIQ",
+"path": "/toolkits/zoho_salesiq",
+"slug": "zoho_salesiq",
+"managed": true
+},
+{
+"name": "Zoho Sheet",
+"path": "/toolkits/zoho_sheet",
+"slug": "zoho_sheet",
+"managed": true
+},
+{
+"name": "Zoho Sign",
+"path": "/toolkits/zoho_sign",
+"slug": "zoho_sign",
+"managed": true
+},
+{
+"name": "Zoho Survey",
+"path": "/toolkits/zoho_survey",
+"slug": "zoho_survey",
+"managed": true
+},
+{
+"name": "Zoho WorkDrive",
+"path": "/toolkits/zoho_work_drive",
+"slug": "zoho_work_drive",
+"managed": true
+},
+{
+"name": "Zoom",
+"path": "/toolkits/zoom",
+"slug": "zoom",
+"managed": true
+},
+{
+"name": "0xArchive MCP",
+"path": "/toolkits/0xarchive_mcp",
+"slug": "0xarchive_mcp",
+"managed": false
+},
+{
+"name": "1ClickWebsite MCP",
+"path": "/toolkits/1clickwebsite_mcp",
+"slug": "1clickwebsite_mcp",
+"managed": false
+},
+{
+"name": "21RISK MCP",
+"path": "/toolkits/_21risk_mcp",
+"slug": "_21risk_mcp",
+"managed": false
+},
+{
+"name": "21st MCP",
+"path": "/toolkits/21st_mcp",
+"slug": "21st_mcp",
+"managed": false
+},
+{
+"name": "2Chat MCP",
+"path": "/toolkits/_2chat_mcp",
+"slug": "_2chat_mcp",
+"managed": false
+},
+{
+"name": "2Slides MCP",
+"path": "/toolkits/2slides_mcp",
+"slug": "2slides_mcp",
+"managed": false
+},
+{
+"name": "3GPP Scout MCP",
+"path": "/toolkits/3gppscout_mcp",
+"slug": "3gppscout_mcp",
+"managed": false
+},
+{
+"name": "8x8 Contact Center and Work",
+"path": "/toolkits/_8x8_connect",
+"slug": "_8x8_connect",
+"managed": false
+},
+{
+"name": "A1 Lane MCP",
+"path": "/toolkits/a1lane_mcp",
+"slug": "a1lane_mcp",
+"managed": false
+},
+{
+"name": "A7s MCP",
+"path": "/toolkits/a7s_mcp",
+"slug": "a7s_mcp",
+"managed": false
+},
+{
+"name": "ActivitySmith MCP",
+"path": "/toolkits/activitysmith_mcp",
+"slug": "activitysmith_mcp",
+"managed": false
+},
+{
+"name": "Acuity Scheduling",
+"path": "/toolkits/acuity_scheduling",
+"slug": "acuity_scheduling",
+"managed": false
+},
+{
+"name": "Adal Cloud MCP",
+"path": "/toolkits/adal_cloud_mcp",
+"slug": "adal_cloud_mcp",
+"managed": false
+},
+{
+"name": "Adgence MCP",
+"path": "/toolkits/adgence_mcp",
+"slug": "adgence_mcp",
+"managed": false
+},
+{
+"name": "AdMakeAI MCP",
+"path": "/toolkits/admakeai_mcp",
+"slug": "admakeai_mcp",
+"managed": false
+},
+{
+"name": "Adobe Marketing Agent MCP",
+"path": "/toolkits/adobe_marketing_agent_mcp",
+"slug": "adobe_marketing_agent_mcp",
+"managed": false
+},
+{
+"name": "AdRoll",
+"path": "/toolkits/adroll",
+"slug": "adroll",
+"managed": false
+},
+{
+"name": "AdVizion MCP",
+"path": "/toolkits/advizion_mcp",
+"slug": "advizion_mcp",
+"managed": false
+},
+{
+"name": "AeroLeads MCP",
+"path": "/toolkits/aeroleads_mcp",
+"slug": "aeroleads_mcp",
+"managed": false
+},
+{
+"name": "Aevia Modeler MCP",
+"path": "/toolkits/aeviamodeler_mcp",
+"slug": "aeviamodeler_mcp",
+"managed": false
+},
+{
+"name": "Affinda MCP",
+"path": "/toolkits/affinda_mcp",
+"slug": "affinda_mcp",
+"managed": false
+},
+{
+"name": "Affinity",
+"path": "/toolkits/affinity",
+"slug": "affinity",
+"managed": false
+},
+{
+"name": "Agency Handy MCP",
+"path": "/toolkits/agencyhandy_mcp",
+"slug": "agencyhandy_mcp",
+"managed": false
+},
+{
+"name": "Agentic Blue MCP",
+"path": "/toolkits/agenticblue_mcp",
+"slug": "agenticblue_mcp",
+"managed": false
+},
+{
+"name": "AgenticPost MCP",
+"path": "/toolkits/agenticpost_mcp",
+"slug": "agenticpost_mcp",
+"managed": false
+},
+{
+"name": "AgentMail MCP",
+"path": "/toolkits/agent_mail_mcp",
+"slug": "agent_mail_mcp",
+"managed": false
+},
+{
+"name": "Agenty MCP",
+"path": "/toolkits/agenty_mcp",
+"slug": "agenty_mcp",
+"managed": false
+},
+{
+"name": "Aginera MCP",
+"path": "/toolkits/aginera_mcp",
+"slug": "aginera_mcp",
+"managed": false
+},
+{
+"name": "Aha!",
+"path": "/toolkits/aha",
+"slug": "aha",
+"managed": false
+},
+{
+"name": "Ahrefs",
+"path": "/toolkits/ahrefs",
+"slug": "ahrefs",
+"managed": false
+},
+{
+"name": "Ahrefs MCP",
+"path": "/toolkits/ahrefs_mcp",
+"slug": "ahrefs_mcp",
+"managed": false
+},
+{
+"name": "AI/ML API MCP",
+"path": "/toolkits/ai_ml_api_mcp",
+"slug": "ai_ml_api_mcp",
+"managed": false
+},
+{
+"name": "Aikido Security",
+"path": "/toolkits/aikido",
+"slug": "aikido",
+"managed": false
+},
+{
+"name": "Airbridge MCP",
+"path": "/toolkits/airbridge_mcp",
+"slug": "airbridge_mcp",
+"managed": false
+},
+{
+"name": "AirOps MCP",
+"path": "/toolkits/airops_mcp",
+"slug": "airops_mcp",
+"managed": false
+},
+{
+"name": "Airtable MCP",
+"path": "/toolkits/airtable_mcp",
+"slug": "airtable_mcp",
+"managed": false
+},
+{
+"name": "AISTLabs MCP",
+"path": "/toolkits/aistlabs_mcp",
+"slug": "aistlabs_mcp",
+"managed": false
+},
+{
+"name": "AIStoryHub MCP",
+"path": "/toolkits/aistoryhub_co_mcp",
+"slug": "aistoryhub_co_mcp",
+"managed": false
+},
+{
+"name": "AiWings MCP",
+"path": "/toolkits/aiwings_mcp",
+"slug": "aiwings_mcp",
+"managed": false
+},
+{
+"name": "AkkruData MCP",
+"path": "/toolkits/akkrudata_mcp",
+"slug": "akkrudata_mcp",
+"managed": false
+},
+{
+"name": "Alexein AI MCP",
+"path": "/toolkits/alexein_ai_mcp",
+"slug": "alexein_ai_mcp",
+"managed": false
+},
+{
+"name": "Algomo MCP",
+"path": "/toolkits/algomo_mcp",
+"slug": "algomo_mcp",
+"managed": false
+},
+{
+"name": "alleads MCP",
+"path": "/toolkits/alleads_mcp",
+"slug": "alleads_mcp",
+"managed": false
+},
+{
+"name": "Alpaca",
+"path": "/toolkits/alpaca",
+"slug": "alpaca",
+"managed": false
+},
+{
+"name": "alphaXiv MCP",
+"path": "/toolkits/alphaxiv_mcp",
+"slug": "alphaxiv_mcp",
+"managed": false
+},
+{
+"name": "Alpic MCP",
+"path": "/toolkits/alpic_mcp",
+"slug": "alpic_mcp",
+"managed": false
+},
+{
+"name": "AltText.ai MCP",
+"path": "/toolkits/alttext_ai_mcp",
+"slug": "alttext_ai_mcp",
+"managed": false
+},
+{
+"name": "Alwen MCP",
+"path": "/toolkits/alwen_mcp",
+"slug": "alwen_mcp",
+"managed": false
+},
+{
+"name": "Amelia",
+"path": "/toolkits/amelia",
+"slug": "amelia",
+"managed": false
+},
+{
+"name": "Amplitude MCP",
+"path": "/toolkits/amplitude_mcp",
+"slug": "amplitude_mcp",
+"managed": false
+},
+{
+"name": "Anam MCP",
+"path": "/toolkits/anam_mcp",
+"slug": "anam_mcp",
+"managed": false
+},
+{
+"name": "Anaplan",
+"path": "/toolkits/anaplan",
+"slug": "anaplan",
+"managed": false
+},
+{
+"name": "Anchor Browser MCP",
+"path": "/toolkits/anchor_browser_mcp",
+"slug": "anchor_browser_mcp",
+"managed": false
+},
+{
+"name": "AnnounceKit MCP",
+"path": "/toolkits/announcekit_mcp",
+"slug": "announcekit_mcp",
+"managed": false
+},
+{
+"name": "Annsa MCP",
+"path": "/toolkits/annsa_mcp",
+"slug": "annsa_mcp",
+"managed": false
+},
+{
+"name": "Anyuse MCP",
+"path": "/toolkits/anyuse_mcp",
+"slug": "anyuse_mcp",
+"managed": false
+},
+{
+"name": "Apatero MCP",
+"path": "/toolkits/apatero_mcp",
+"slug": "apatero_mcp",
+"managed": false
+},
+{
+"name": "Apiant MCP",
+"path": "/toolkits/apiant_mcp",
+"slug": "apiant_mcp",
+"managed": false
+},
+{
+"name": "Apify MCP",
+"path": "/toolkits/apify_mcp",
+"slug": "apify_mcp",
+"managed": false
+},
+{
+"name": "APIVerve MCP",
+"path": "/toolkits/apiverve_mcp",
+"slug": "apiverve_mcp",
+"managed": false
+},
+{
+"name": "Apollo",
+"path": "/toolkits/apollo",
+"slug": "apollo",
+"managed": false
+},
+{
+"name": "Apollo MCP",
+"path": "/toolkits/apollo_mcp",
+"slug": "apollo_mcp",
+"managed": false
+},
+{
+"name": "AppHandoff MCP",
+"path": "/toolkits/apphandoff_mcp",
+"slug": "apphandoff_mcp",
+"managed": false
+},
+{
+"name": "Appsdash MCP",
+"path": "/toolkits/appsdash_mcp",
+"slug": "appsdash_mcp",
+"managed": false
+},
+{
+"name": "Appwrite MCP",
+"path": "/toolkits/appwrite_mcp",
+"slug": "appwrite_mcp",
+"managed": false
+},
+{
+"name": "Archome AI MCP",
+"path": "/toolkits/archome_mcp",
+"slug": "archome_mcp",
+"managed": false
+},
+{
+"name": "Arcjet MCP",
+"path": "/toolkits/arcjet_mcp",
+"slug": "arcjet_mcp",
+"managed": false
+},
+{
+"name": "Askline MCP",
+"path": "/toolkits/askline_mcp",
+"slug": "askline_mcp",
+"managed": false
+},
+{
+"name": "AssemblyAI MCP",
+"path": "/toolkits/assemblyai_mcp",
+"slug": "assemblyai_mcp",
+"managed": false
+},
+{
+"name": "Astro Engine MCP",
+"path": "/toolkits/astro_engine_mcp",
+"slug": "astro_engine_mcp",
+"managed": false
+},
+{
+"name": "AthenaHQ MCP",
+"path": "/toolkits/athenahq_mcp",
+"slug": "athenahq_mcp",
+"managed": false
+},
+{
+"name": "Atlaso MCP",
+"path": "/toolkits/atlaso_mcp",
+"slug": "atlaso_mcp",
+"managed": false
+},
+{
+"name": "Atlassian MCP",
+"path": "/toolkits/atlassian_mcp",
+"slug": "atlassian_mcp",
+"managed": false
+},
+{
+"name": "Atlier MCP",
+"path": "/toolkits/atlier_mcp",
+"slug": "atlier_mcp",
+"managed": false
+},
+{
+"name": "Attio MCP",
+"path": "/toolkits/attio_mcp",
+"slug": "attio_mcp",
+"managed": false
+},
+{
+"name": "AudD MCP",
+"path": "/toolkits/audd_mcp",
+"slug": "audd_mcp",
+"managed": false
+},
+{
+"name": "Audioscrape MCP",
+"path": "/toolkits/audioscrape_mcp",
+"slug": "audioscrape_mcp",
+"managed": false
+},
+{
+"name": "Audo MCP",
+"path": "/toolkits/audo_mcp",
+"slug": "audo_mcp",
+"managed": false
+},
+{
+"name": "Australian Game Server Hosting with Low Ping MCP",
+"path": "/toolkits/corehost_game_servers_mcp",
+"slug": "corehost_game_servers_mcp",
+"managed": false
+},
+{
+"name": "Auth0",
+"path": "/toolkits/auth0",
+"slug": "auth0",
+"managed": false
+},
+{
+"name": "AWeber",
+"path": "/toolkits/aweber",
+"slug": "aweber",
+"managed": false
+},
+{
+"name": "Axiom MCP",
+"path": "/toolkits/axiom_mcp",
+"slug": "axiom_mcp",
+"managed": false
+},
+{
+"name": "AyHire MCP",
+"path": "/toolkits/ayhire_mcp",
+"slug": "ayhire_mcp",
+"managed": false
+},
+{
+"name": "Azure Blob Storage",
+"path": "/toolkits/azure_blob_storage",
+"slug": "azure_blob_storage",
+"managed": false
+},
+{
+"name": "Azure DevOps",
+"path": "/toolkits/azure_devops",
+"slug": "azure_devops",
+"managed": false
+},
+{
+"name": "Azure Monitor Activity Log",
+"path": "/toolkits/azure_monitor_activity_log",
+"slug": "azure_monitor_activity_log",
+"managed": false
+},
+{
+"name": "Azure SQL",
+"path": "/toolkits/azure_sql",
+"slug": "azure_sql",
+"managed": false
+},
+{
+"name": "Balan\u00e7os.AI MCP",
+"path": "/toolkits/balancos_mcp",
+"slug": "balancos_mcp",
+"managed": false
+},
+{
+"name": "BambooHR",
+"path": "/toolkits/bamboohr",
+"slug": "bamboohr",
+"managed": false
+},
+{
+"name": "BankConv MCP",
+"path": "/toolkits/bankconv_mcp",
+"slug": "bankconv_mcp",
+"managed": false
+},
+{
+"name": "Baserow MCP",
+"path": "/toolkits/baserow_mcp",
+"slug": "baserow_mcp",
+"managed": false
+},
+{
+"name": "Bassethound MCP",
+"path": "/toolkits/bassethound_mcp",
+"slug": "bassethound_mcp",
+"managed": false
+},
+{
+"name": "B\u00e2tir \u00e0 Rabais MCP",
+"path": "/toolkits/b_tir_mcp",
+"slug": "b_tir_mcp",
+"managed": false
+},
+{
+"name": "Beatra MCP",
+"path": "/toolkits/beatra_mcp",
+"slug": "beatra_mcp",
+"managed": false
+},
+{
+"name": "Beatview MCP",
+"path": "/toolkits/beatview_mcp",
+"slug": "beatview_mcp",
+"managed": false
+},
+{
+"name": "beehiiv MCP",
+"path": "/toolkits/beehiiv_mcp",
+"slug": "beehiiv_mcp",
+"managed": false
+},
+{
+"name": "Beeminder",
+"path": "/toolkits/beeminder",
+"slug": "beeminder",
+"managed": false
+},
+{
+"name": "BenchLM Data MCP",
+"path": "/toolkits/benchlm_data_mcp",
+"slug": "benchlm_data_mcp",
+"managed": false
+},
+{
+"name": "BetaSeries MCP",
+"path": "/toolkits/betaseries_mcp",
+"slug": "betaseries_mcp",
+"managed": false
+},
+{
+"name": "Better Stack MCP",
+"path": "/toolkits/better_stack_mcp",
+"slug": "better_stack_mcp",
+"managed": false
+},
+{
+"name": "BetterAnalyst MCP",
+"path": "/toolkits/betteranalyst_mcp",
+"slug": "betteranalyst_mcp",
+"managed": false
+},
+{
+"name": "Bewary: scam, phishing and fraud detection MCP",
+"path": "/toolkits/bewary__scam__phishing_and_fraud_detection_mcp",
+"slug": "bewary__scam__phishing_and_fraud_detection_mcp",
+"managed": false
+},
+{
+"name": "bexio",
+"path": "/toolkits/bexio",
+"slug": "bexio",
+"managed": false
+},
+{
+"name": "BigCommerce",
+"path": "/toolkits/bigcommerce",
+"slug": "bigcommerce",
+"managed": false
+},
+{
+"name": "BillingMart MCP",
+"path": "/toolkits/billingmart_mcp",
+"slug": "billingmart_mcp",
+"managed": false
+},
+{
+"name": "Bird MCP",
+"path": "/toolkits/bird_mcp",
+"slug": "bird_mcp",
+"managed": false
+},
+{
+"name": "Birdie MCP",
+"path": "/toolkits/birdie_mcp",
+"slug": "birdie_mcp",
+"managed": false
+},
+{
+"name": "Bitly",
+"path": "/toolkits/bitly",
+"slug": "bitly",
+"managed": false
+},
+{
+"name": "Bitquery MCP",
+"path": "/toolkits/bitquery_mcp",
+"slug": "bitquery_mcp",
+"managed": false
+},
+{
+"name": "Bitwarden",
+"path": "/toolkits/bitwarden",
+"slug": "bitwarden",
+"managed": false
+},
+{
+"name": "Blackboard",
+"path": "/toolkits/blackboard",
+"slug": "blackboard",
+"managed": false
+},
+{
+"name": "Bleemeo MCP",
+"path": "/toolkits/bleemeo_mcp",
+"slug": "bleemeo_mcp",
+"managed": false
+},
+{
+"name": "Blipsmith MCP",
+"path": "/toolkits/blipsmith_mcp",
+"slug": "blipsmith_mcp",
+"managed": false
+},
+{
+"name": "Blitz API MCP",
+"path": "/toolkits/blitz_api_mcp",
+"slug": "blitz_api_mcp",
+"managed": false
+},
+{
+"name": "Bluebox MCP",
+"path": "/toolkits/bluebox_mcp",
+"slug": "bluebox_mcp",
+"managed": false
+},
+{
+"name": "BlueMetal MCP",
+"path": "/toolkits/bluemetal_mcp",
+"slug": "bluemetal_mcp",
+"managed": false
+},
+{
+"name": "Boards MCP",
+"path": "/toolkits/boards_mcp",
+"slug": "boards_mcp",
+"managed": false
+},
+{
+"name": "Bolt Claw MCP",
+"path": "/toolkits/boltclaw_mcp",
+"slug": "boltclaw_mcp",
+"managed": false
+},
+{
+"name": "boost.ai",
+"path": "/toolkits/boost_ai",
+"slug": "boost_ai",
+"managed": false
+},
+{
+"name": "Bootkey MCP",
+"path": "/toolkits/bootkey_mcp",
+"slug": "bootkey_mcp",
+"managed": false
+},
+{
+"name": "Borneo",
+"path": "/toolkits/borneo",
+"slug": "borneo",
+"managed": false
+},
+{
+"name": "Bota MCP",
+"path": "/toolkits/bota_mcp",
+"slug": "bota_mcp",
+"managed": false
+},
+{
+"name": "Box MCP",
+"path": "/toolkits/box_mcp",
+"slug": "box_mcp",
+"managed": false
+},
+{
+"name": "BoxCompute MCP",
+"path": "/toolkits/boxcompute_mcp",
+"slug": "boxcompute_mcp",
+"managed": false
+},
+{
+"name": "Brainattic MCP",
+"path": "/toolkits/brainattic_mcp",
+"slug": "brainattic_mcp",
+"managed": false
+},
+{
+"name": "Braintrust MCP",
+"path": "/toolkits/braintrust_mcp",
+"slug": "braintrust_mcp",
+"managed": false
+},
+{
+"name": "Braiv MCP",
+"path": "/toolkits/braiv_mcp",
+"slug": "braiv_mcp",
+"managed": false
+},
+{
+"name": "Branddock MCP",
+"path": "/toolkits/branddock_mcp",
+"slug": "branddock_mcp",
+"managed": false
+},
+{
+"name": "Brevo",
+"path": "/toolkits/brevo",
+"slug": "brevo",
+"managed": false
+},
+{
+"name": "Brex",
+"path": "/toolkits/brex",
+"slug": "brex",
+"managed": false
+},
+{
+"name": "Bright Data MCP",
+"path": "/toolkits/brightdata_mcp",
+"slug": "brightdata_mcp",
+"managed": false
+},
+{
+"name": "Bublate MCP",
+"path": "/toolkits/bublate_mcp",
+"slug": "bublate_mcp",
+"managed": false
+},
+{
+"name": "Buddy.Works",
+"path": "/toolkits/buddy_works",
+"slug": "buddy_works",
+"managed": false
+},
+{
+"name": "Buffer",
+"path": "/toolkits/buffer",
+"slug": "buffer",
+"managed": false
+},
+{
+"name": "BulkTranscripts YouTube MCP",
+"path": "/toolkits/bulktranscripts_youtube_mcp",
+"slug": "bulktranscripts_youtube_mcp",
+"managed": false
+},
+{
+"name": "Bullhorn Recruitment Cloud",
+"path": "/toolkits/bullhorn",
+"slug": "bullhorn",
+"managed": false
+},
+{
+"name": "Buzzberg MCP",
+"path": "/toolkits/buzzberg_mcp",
+"slug": "buzzberg_mcp",
+"managed": false
+},
+{
+"name": "BuzzSearch MCP",
+"path": "/toolkits/buzzsearch_mcp",
+"slug": "buzzsearch_mcp",
+"managed": false
+},
+{
+"name": "Cactus MCP",
+"path": "/toolkits/cactus_mcp",
+"slug": "cactus_mcp",
+"managed": false
+},
+{
+"name": "Calendly MCP",
+"path": "/toolkits/calendly_mcp",
+"slug": "calendly_mcp",
+"managed": false
+},
+{
+"name": "Calligraphy Maker by Studio99 MCP",
+"path": "/toolkits/calligraphy_maker_by_studio99_mcp",
+"slug": "calligraphy_maker_by_studio99_mcp",
+"managed": false
+},
+{
+"name": "Camino AI MCP",
+"path": "/toolkits/camino_ai_mcp",
+"slug": "camino_ai_mcp",
+"managed": false
+},
+{
+"name": "Candid MCP",
+"path": "/toolkits/candid_mcp",
+"slug": "candid_mcp",
+"managed": false
+},
+{
+"name": "Canva MCP",
+"path": "/toolkits/canva_mcp",
+"slug": "canva_mcp",
+"managed": false
+},
+{
+"name": "Canvas",
+"path": "/toolkits/canvas",
+"slug": "canvas",
+"managed": false
+},
+{
+"name": "Carbon Voice MCP",
+"path": "/toolkits/carbon_voice_mcp",
+"slug": "carbon_voice_mcp",
+"managed": false
+},
+{
+"name": "Carbone MCP",
+"path": "/toolkits/carbone_mcp",
+"slug": "carbone_mcp",
+"managed": false
+},
+{
+"name": "Cardboard MCP",
+"path": "/toolkits/cardboard_mcp",
+"slug": "cardboard_mcp",
+"managed": false
+},
+{
+"name": "Carta",
+"path": "/toolkits/carta",
+"slug": "carta",
+"managed": false
+},
+{
+"name": "Cashfree MCP",
+"path": "/toolkits/cashfree_payments_mcp",
+"slug": "cashfree_payments_mcp",
+"managed": false
+},
+{
+"name": "Castopia MCP",
+"path": "/toolkits/castopia_mcp",
+"slug": "castopia_mcp",
+"managed": false
+},
+{
+"name": "cdbx MCP",
+"path": "/toolkits/cdbx_mcp",
+"slug": "cdbx_mcp",
+"managed": false
+},
+{
+"name": "Celesto MCP",
+"path": "/toolkits/celesto_mcp",
+"slug": "celesto_mcp",
+"managed": false
+},
+{
+"name": "CentralSource MCP",
+"path": "/toolkits/centralsource_mcp",
+"slug": "centralsource_mcp",
+"managed": false
+},
+{
+"name": "Ceramic MCP",
+"path": "/toolkits/ceramic_mcp",
+"slug": "ceramic_mcp",
+"managed": false
+},
+{
+"name": "CertScore MCP",
+"path": "/toolkits/certscore_mcp",
+"slug": "certscore_mcp",
+"managed": false
+},
+{
+"name": "ChartMogul MCP",
+"path": "/toolkits/chartmogul_mcp",
+"slug": "chartmogul_mcp",
+"managed": false
+},
+{
+"name": "Chatfuel MCP",
+"path": "/toolkits/chatfuel_mcp",
+"slug": "chatfuel_mcp",
+"managed": false
+},
+{
+"name": "Circleback MCP",
+"path": "/toolkits/circleback_mcp",
+"slug": "circleback_mcp",
+"managed": false
+},
+{
+"name": "circuit MCP",
+"path": "/toolkits/circuit_mcp",
+"slug": "circuit_mcp",
+"managed": false
+},
+{
+"name": "Clarify MCP",
+"path": "/toolkits/clarify_mcp",
+"slug": "clarify_mcp",
+"managed": false
+},
+{
+"name": "Clay MCP",
+"path": "/toolkits/clay_mcp",
+"slug": "clay_mcp",
+"managed": false
+},
+{
+"name": "Cleanvoice MCP",
+"path": "/toolkits/cleanvoice_mcp",
+"slug": "cleanvoice_mcp",
+"managed": false
+},
+{
+"name": "Clerkfield MCP",
+"path": "/toolkits/clerkfield_mcp",
+"slug": "clerkfield_mcp",
+"managed": false
+},
+{
+"name": "Cleve MCP",
+"path": "/toolkits/cleve_mcp",
+"slug": "cleve_mcp",
+"managed": false
+},
+{
+"name": "CleverReach",
+"path": "/toolkits/cleverreach",
+"slug": "cleverreach",
+"managed": false
+},
+{
+"name": "ClickFunnels 2.0",
+"path": "/toolkits/clickfunnels",
+"slug": "clickfunnels",
+"managed": false
+},
+{
+"name": "ClickHouse MCP",
+"path": "/toolkits/clickhouse_mcp",
+"slug": "clickhouse_mcp",
+"managed": false
+},
+{
+"name": "ClickUp MCP",
+"path": "/toolkits/clickup_mcp",
+"slug": "clickup_mcp",
+"managed": false
+},
+{
+"name": "Clientify MCP",
+"path": "/toolkits/clientify_mcp",
+"slug": "clientify_mcp",
+"managed": false
+},
+{
+"name": "Clio Manage",
+"path": "/toolkits/clio_manage",
+"slug": "clio_manage",
+"managed": false
+},
+{
+"name": "Cliperoni MCP",
+"path": "/toolkits/cliperoni_mcp",
+"slug": "cliperoni_mcp",
+"managed": false
+},
+{
+"name": "ClipFlux MCP",
+"path": "/toolkits/clipflux_mcp",
+"slug": "clipflux_mcp",
+"managed": false
+},
+{
+"name": "Clockify",
+"path": "/toolkits/clockify",
+"slug": "clockify",
+"managed": false
+},
+{
+"name": "Close MCP",
+"path": "/toolkits/close_mcp",
+"slug": "close_mcp",
+"managed": false
+},
+{
+"name": "Cloud 66",
+"path": "/toolkits/cloud_66",
+"slug": "cloud_66",
+"managed": false
+},
+{
+"name": "Cloud 66 MCP",
+"path": "/toolkits/cloud_66_mcp",
+"slug": "cloud_66_mcp",
+"managed": false
+},
+{
+"name": "Cloudflare Browser Rendering MCP",
+"path": "/toolkits/cloudflare_browser_rendering_mcp",
+"slug": "cloudflare_browser_rendering_mcp",
+"managed": false
+},
+{
+"name": "Cloudflare MCP",
+"path": "/toolkits/cloudflare_mcp",
+"slug": "cloudflare_mcp",
+"managed": false
+},
+{
+"name": "Cloudinary Analysis MCP",
+"path": "/toolkits/cloudinary_analysis_mcp",
+"slug": "cloudinary_analysis_mcp",
+"managed": false
+},
+{
+"name": "Clover",
+"path": "/toolkits/clover",
+"slug": "clover",
+"managed": false
+},
+{
+"name": "Club of Things MCP",
+"path": "/toolkits/clubofthings_mcp",
+"slug": "clubofthings_mcp",
+"managed": false
+},
+{
+"name": "Clueso MCP",
+"path": "/toolkits/clueso_mcp",
+"slug": "clueso_mcp",
+"managed": false
+},
+{
+"name": "CNAPS.ai MCP",
+"path": "/toolkits/cnaps_ai_mcp",
+"slug": "cnaps_ai_mcp",
+"managed": false
+},
+{
+"name": "Coassemble MCP",
+"path": "/toolkits/coassemble_mcp",
+"slug": "coassemble_mcp",
+"managed": false
+},
+{
+"name": "CockroachDB MCP",
+"path": "/toolkits/cockroachdb_mcp",
+"slug": "cockroachdb_mcp",
+"managed": false
+},
+{
+"name": "Coinbase for Agents",
+"path": "/toolkits/coinbase_agents_mcp",
+"slug": "coinbase_agents_mcp",
+"managed": false
+},
+{
+"name": "Coinbase Wallet MCP",
+"path": "/toolkits/coinbase_wallet_mcp",
+"slug": "coinbase_wallet_mcp",
+"managed": false
+},
+{
+"name": "ColorCraft MCP",
+"path": "/toolkits/colorcraft_mcp",
+"slug": "colorcraft_mcp",
+"managed": false
+},
+{
+"name": "Coloring Magic Art MCP",
+"path": "/toolkits/coloring_magic_art_mcp",
+"slug": "coloring_magic_art_mcp",
+"managed": false
+},
+{
+"name": "Commerce Layer",
+"path": "/toolkits/commerce_layer",
+"slug": "commerce_layer",
+"managed": false
+},
+{
+"name": "Commercializer MCP",
+"path": "/toolkits/commercializer_mcp",
+"slug": "commercializer_mcp",
+"managed": false
+},
+{
+"name": "Common Room MCP",
+"path": "/toolkits/common_room_mcp",
+"slug": "common_room_mcp",
+"managed": false
+},
+{
+"name": "Conqueror MCP",
+"path": "/toolkits/conqueror_mcp",
+"slug": "conqueror_mcp",
+"managed": false
+},
+{
+"name": "Consensus MCP",
+"path": "/toolkits/consensus_mcp",
+"slug": "consensus_mcp",
+"managed": false
+},
+{
+"name": "Constant Contact",
+"path": "/toolkits/constant_contact",
+"slug": "constant_contact",
+"managed": false
+},
+{
+"name": "Contacts+",
+"path": "/toolkits/contacts_plus",
+"slug": "contacts_plus",
+"managed": false
+},
+{
+"name": "Contentful MCP",
+"path": "/toolkits/contentful_mcp",
+"slug": "contentful_mcp",
+"managed": false
+},
+{
+"name": "ContentMaschine MCP",
+"path": "/toolkits/contentmaschine_mcp",
+"slug": "contentmaschine_mcp",
+"managed": false
+},
+{
+"name": "ContentRoof MCP",
+"path": "/toolkits/contentroof_mcp",
+"slug": "contentroof_mcp",
+"managed": false
+},
+{
+"name": "Contentsquare MCP",
+"path": "/toolkits/contentsquare_mcp",
+"slug": "contentsquare_mcp",
+"managed": false
+},
+{
+"name": "Corridome MCP",
+"path": "/toolkits/corridome_mcp",
+"slug": "corridome_mcp",
+"managed": false
+},
+{
+"name": "Corvio MCP",
+"path": "/toolkits/corvio_mcp",
+"slug": "corvio_mcp",
+"managed": false
+},
+{
+"name": "Coupa",
+"path": "/toolkits/coupa",
+"slug": "coupa",
+"managed": false
+},
+{
+"name": "Court Rules MCP",
+"path": "/toolkits/court_rules_mcp",
+"slug": "court_rules_mcp",
+"managed": false
+},
+{
+"name": "Cradl AI",
+"path": "/toolkits/cradl_ai",
+"slug": "cradl_ai",
+"managed": false
+},
+{
+"name": "Craft MCP",
+"path": "/toolkits/craft_mcp",
+"slug": "craft_mcp",
+"managed": false
+},
+{
+"name": "Creatify MCP",
+"path": "/toolkits/creatify_mcp",
+"slug": "creatify_mcp",
+"managed": false
+},
+{
+"name": "Creative Claw MCP",
+"path": "/toolkits/creative_claw_mcp",
+"slug": "creative_claw_mcp",
+"managed": false
+},
+{
+"name": "Creatomate MCP",
+"path": "/toolkits/creatomate_mcp",
+"slug": "creatomate_mcp",
+"managed": false
+},
+{
+"name": "Cresva MCP",
+"path": "/toolkits/cresva_mcp",
+"slug": "cresva_mcp",
+"managed": false
+},
+{
+"name": "Crossprobe MCP",
+"path": "/toolkits/crossprobe_mcp",
+"slug": "crossprobe_mcp",
+"managed": false
+},
+{
+"name": "CrowdStrike Falcon",
+"path": "/toolkits/crowdstrike_falcon",
+"slug": "crowdstrike_falcon",
+"managed": false
+},
+{
+"name": "Cubite MCP",
+"path": "/toolkits/cubite_mcp",
+"slug": "cubite_mcp",
+"managed": false
+},
+{
+"name": "Cue Decks MCP",
+"path": "/toolkits/cue_decks_mcp",
+"slug": "cue_decks_mcp",
+"managed": false
+},
+{
+"name": "Customer.io MCP",
+"path": "/toolkits/customerio_mcp",
+"slug": "customerio_mcp",
+"managed": false
+},
+{
+"name": "Cypress MCP",
+"path": "/toolkits/cypress_mcp",
+"slug": "cypress_mcp",
+"managed": false
+},
+{
+"name": "D2L Brightspace",
+"path": "/toolkits/d2lbrightspace",
+"slug": "d2lbrightspace",
+"managed": false
+},
+{
+"name": "Dandex MCP",
+"path": "/toolkits/dandex_mcp",
+"slug": "dandex_mcp",
+"managed": false
+},
+{
+"name": "Data Galactica MCP",
+"path": "/toolkits/datagalactica_mcp",
+"slug": "datagalactica_mcp",
+"managed": false
+},
+{
+"name": "Databox MCP",
+"path": "/toolkits/databox_mcp",
+"slug": "databox_mcp",
+"managed": false
+},
+{
+"name": "Databricks",
+"path": "/toolkits/databricks",
+"slug": "databricks",
+"managed": false
+},
+{
+"name": "Datadog",
+"path": "/toolkits/datadog",
+"slug": "datadog",
+"managed": false
+},
+{
+"name": "Datadog MCP",
+"path": "/toolkits/datadog_mcp",
+"slug": "datadog_mcp",
+"managed": false
+},
+{
+"name": "DataForB2B MCP",
+"path": "/toolkits/dataforb2b_mcp",
+"slug": "dataforb2b_mcp",
+"managed": false
+},
+{
+"name": "DayOneLead MCP",
+"path": "/toolkits/dayonelead_mcp",
+"slug": "dayonelead_mcp",
+"managed": false
+},
+{
+"name": "dbt Cloud",
+"path": "/toolkits/dbt_cloud",
+"slug": "dbt_cloud",
+"managed": false
+},
+{
+"name": "Deel",
+"path": "/toolkits/deel",
+"slug": "deel",
+"managed": false
+},
+{
+"name": "DeepL MCP",
+"path": "/toolkits/deepl_mcp",
+"slug": "deepl_mcp",
+"managed": false
+},
+{
+"name": "Denser MCP",
+"path": "/toolkits/denser_mcp",
+"slug": "denser_mcp",
+"managed": false
+},
+{
+"name": "Deputy",
+"path": "/toolkits/deputy",
+"slug": "deputy",
+"managed": false
+},
+{
+"name": "Descope MCP",
+"path": "/toolkits/descope_mcp",
+"slug": "descope_mcp",
+"managed": false
+},
+{
+"name": "Descript MCP",
+"path": "/toolkits/descript_mcp",
+"slug": "descript_mcp",
+"managed": false
+},
+{
+"name": "Details MCP",
+"path": "/toolkits/details_mcp",
+"slug": "details_mcp",
+"managed": false
+},
+{
+"name": "Deutero MCP",
+"path": "/toolkits/deutero_mcp",
+"slug": "deutero_mcp",
+"managed": false
+},
+{
+"name": "DevCycle",
+"path": "/toolkits/dev_cycle",
+"slug": "dev_cycle",
+"managed": false
+},
+{
+"name": "DevCycle MCP",
+"path": "/toolkits/devcycle_mcp",
+"slug": "devcycle_mcp",
+"managed": false
+},
+{
+"name": "DeviantArt",
+"path": "/toolkits/deviantart",
+"slug": "deviantart",
+"managed": false
+},
+{
+"name": "Dexcom",
+"path": "/toolkits/dexcom",
+"slug": "dexcom",
+"managed": false
+},
+{
+"name": "Dexio MCP",
+"path": "/toolkits/dexio_mcp",
+"slug": "dexio_mcp",
+"managed": false
+},
+{
+"name": "Dialogflow CX",
+"path": "/toolkits/dialogflow_cx",
+"slug": "dialogflow_cx",
+"managed": false
+},
+{
+"name": "Diffbot MCP",
+"path": "/toolkits/diffbot_mcp",
+"slug": "diffbot_mcp",
+"managed": false
+},
+{
+"name": "DigitalOcean",
+"path": "/toolkits/digital_ocean",
+"slug": "digital_ocean",
+"managed": false
+},
+{
+"name": "DigitalOcean MCP",
+"path": "/toolkits/digitalocean_mcp",
+"slug": "digitalocean_mcp",
+"managed": false
+},
+{
+"name": "Disqus",
+"path": "/toolkits/disqus",
+"slug": "disqus",
+"managed": false
+},
+{
+"name": "Distilla MCP",
+"path": "/toolkits/distilla_mcp",
+"slug": "distilla_mcp",
+"managed": false
+},
+{
+"name": "District MCP",
+"path": "/toolkits/district_mcp",
+"slug": "district_mcp",
+"managed": false
+},
+{
+"name": "DocsAutomator MCP",
+"path": "/toolkits/docsautomator_mcp",
+"slug": "docsautomator_mcp",
+"managed": false
+},
+{
+"name": "DocuPost MCP",
+"path": "/toolkits/docupost_mcp",
+"slug": "docupost_mcp",
+"managed": false
+},
+{
+"name": "DocuSign",
+"path": "/toolkits/docusign",
+"slug": "docusign",
+"managed": false
+},
+{
+"name": "DoneThat MCP",
+"path": "/toolkits/donethat_mcp",
+"slug": "donethat_mcp",
+"managed": false
+},
+{
+"name": "Dotpad MCP",
+"path": "/toolkits/dotpad_mcp",
+"slug": "dotpad_mcp",
+"managed": false
+},
+{
+"name": "Dribbble",
+"path": "/toolkits/dribbble",
+"slug": "dribbble",
+"managed": false
+},
+{
+"name": "Dropbox Sign",
+"path": "/toolkits/dropbox_sign",
+"slug": "dropbox_sign",
+"managed": false
+},
+{
+"name": "Druckling MCP",
+"path": "/toolkits/druckling_mcp",
+"slug": "druckling_mcp",
+"managed": false
+},
+{
+"name": "Dryos MCP",
+"path": "/toolkits/dryos_mcp",
+"slug": "dryos_mcp",
+"managed": false
+},
+{
+"name": "Dynamic Document API MCP",
+"path": "/toolkits/dynamicdocumentapi_mcp",
+"slug": "dynamicdocumentapi_mcp",
+"managed": false
+},
+{
+"name": "Dynatrace",
+"path": "/toolkits/dynatrace",
+"slug": "dynatrace",
+"managed": false
+},
+{
+"name": "Earnings Feed MCP",
+"path": "/toolkits/earningsfeed_mcp",
+"slug": "earningsfeed_mcp",
+"managed": false
+},
+{
+"name": "Easy Email Verification MCP",
+"path": "/toolkits/easy_email_verification_mcp",
+"slug": "easy_email_verification_mcp",
+"managed": false
+},
+{
+"name": "EasyKanban MCP",
+"path": "/toolkits/easykanban_mcp",
+"slug": "easykanban_mcp",
+"managed": false
+},
+{
+"name": "eBay",
+"path": "/toolkits/ebay",
+"slug": "ebay",
+"managed": false
+},
+{
+"name": "Eden Gen MCP",
+"path": "/toolkits/edengen_mcp",
+"slug": "edengen_mcp",
+"managed": false
+},
+{
+"name": "Edgaze MCP",
+"path": "/toolkits/edgaze_mcp",
+"slug": "edgaze_mcp",
+"managed": false
+},
+{
+"name": "edrone MCP",
+"path": "/toolkits/edrone_mcp",
+"slug": "edrone_mcp",
+"managed": false
+},
+{
+"name": "Educaplay MCP",
+"path": "/toolkits/educaplay_mcp",
+"slug": "educaplay_mcp",
+"managed": false
+},
+{
+"name": "Egnyte",
+"path": "/toolkits/egnyte",
+"slug": "egnyte",
+"managed": false
+},
+{
+"name": "Elastic Email MCP",
+"path": "/toolkits/elasticemail_mcp",
+"slug": "elasticemail_mcp",
+"managed": false
+},
+{
+"name": "Elead",
+"path": "/toolkits/elead",
+"slug": "elead",
+"managed": false
+},
+{
+"name": "Elfa MCP",
+"path": "/toolkits/elfa_mcp",
+"slug": "elfa_mcp",
+"managed": false
+},
+{
+"name": "Elfsight MCP",
+"path": "/toolkits/elfsight_mcp",
+"slug": "elfsight_mcp",
+"managed": false
+},
+{
+"name": "Emailvalidation MCP",
+"path": "/toolkits/emailvalidation_mcp",
+"slug": "emailvalidation_mcp",
+"managed": false
+},
+{
+"name": "Emelia MCP",
+"path": "/toolkits/emelia_mcp",
+"slug": "emelia_mcp",
+"managed": false
+},
+{
+"name": "Engram MCP",
+"path": "/toolkits/getengram_mcp",
+"slug": "getengram_mcp",
+"managed": false
+},
+{
+"name": "Enhancv MCP",
+"path": "/toolkits/enhancv_mcp",
+"slug": "enhancv_mcp",
+"managed": false
+},
+{
+"name": "eonik MCP",
+"path": "/toolkits/eonik_mcp",
+"slug": "eonik_mcp",
+"managed": false
+},
+{
+"name": "Epic Games",
+"path": "/toolkits/epic_games",
+"slug": "epic_games",
+"managed": false
+},
+{
+"name": "Era Context MCP",
+"path": "/toolkits/era_context_mcp",
+"slug": "era_context_mcp",
+"managed": false
+},
+{
+"name": "Eraser MCP",
+"path": "/toolkits/eraser_mcp",
+"slug": "eraser_mcp",
+"managed": false
+},
+{
+"name": "Etincel MCP",
+"path": "/toolkits/etincel_mcp",
+"slug": "etincel_mcp",
+"managed": false
+},
+{
+"name": "Eventory MCP",
+"path": "/toolkits/eventory_mcp",
+"slug": "eventory_mcp",
+"managed": false
+},
+{
+"name": "EverBee MCP",
+"path": "/toolkits/everbee_mcp",
+"slug": "everbee_mcp",
+"managed": false
+},
+{
+"name": "Everhour MCP",
+"path": "/toolkits/everhour_mcp",
+"slug": "everhour_mcp",
+"managed": false
+},
+{
+"name": "Evermont MCP",
+"path": "/toolkits/evermont_mcp",
+"slug": "evermont_mcp",
+"managed": false
+},
+{
+"name": "Evernote MCP",
+"path": "/toolkits/evernote_mcp",
+"slug": "evernote_mcp",
+"managed": false
+},
+{
+"name": "Everway MCP",
+"path": "/toolkits/everway_mcp",
+"slug": "everway_mcp",
+"managed": false
+},
+{
+"name": "Everyn MCP",
+"path": "/toolkits/everyn_mcp",
+"slug": "everyn_mcp",
+"managed": false
+},
+{
+"name": "EveryPage MCP",
+"path": "/toolkits/everypage_mcp",
+"slug": "everypage_mcp",
+"managed": false
+},
+{
+"name": "EvoLink MCP",
+"path": "/toolkits/evolink_mcp",
+"slug": "evolink_mcp",
+"managed": false
+},
+{
+"name": "EvonX MCP",
+"path": "/toolkits/evonx_mcp",
+"slug": "evonx_mcp",
+"managed": false
+},
+{
+"name": "EVRE MCP",
+"path": "/toolkits/evre_mcp",
+"slug": "evre_mcp",
+"managed": false
+},
+{
+"name": "Excellent MCP",
+"path": "/toolkits/beexcellent_mcp",
+"slug": "beexcellent_mcp",
+"managed": false
+},
+{
+"name": "Expo MCP",
+"path": "/toolkits/expo_mcp",
+"slug": "expo_mcp",
+"managed": false
+},
+{
+"name": "Extend MCP",
+"path": "/toolkits/extend_mcp",
+"slug": "extend_mcp",
+"managed": false
+},
+{
+"name": "Fabeo MCP",
+"path": "/toolkits/fabeo_mcp",
+"slug": "fabeo_mcp",
+"managed": false
+},
+{
+"name": "Fairing MCP",
+"path": "/toolkits/fairing_mcp",
+"slug": "fairing_mcp",
+"managed": false
+},
+{
+"name": "FairValid MCP",
+"path": "/toolkits/fairvalid_mcp",
+"slug": "fairvalid_mcp",
+"managed": false
+},
+{
+"name": "FaithGPT MCP",
+"path": "/toolkits/faithgpt_mcp",
+"slug": "faithgpt_mcp",
+"managed": false
+},
+{
+"name": "Fathom MCP",
+"path": "/toolkits/fathom_mcp",
+"slug": "fathom_mcp",
+"managed": false
+},
+{
+"name": "Fellow.ai MCP",
+"path": "/toolkits/fellow_ai_mcp",
+"slug": "fellow_ai_mcp",
+"managed": false
+},
+{
+"name": "Felt MCP",
+"path": "/toolkits/felt_mcp",
+"slug": "felt_mcp",
+"managed": false
+},
+{
+"name": "Fenbs MCP",
+"path": "/toolkits/fenbs_mcp",
+"slug": "fenbs_mcp",
+"managed": false
+},
+{
+"name": "Fever MCP",
+"path": "/toolkits/fever_mcp",
+"slug": "fever_mcp",
+"managed": false
+},
+{
+"name": "Fileshape MCP",
+"path": "/toolkits/fileshape_mcp",
+"slug": "fileshape_mcp",
+"managed": false
+},
+{
+"name": "FilmeeAi MCP",
+"path": "/toolkits/filmeeai_mcp",
+"slug": "filmeeai_mcp",
+"managed": false
+},
+{
+"name": "Financial Datasets AI MCP",
+"path": "/toolkits/financial_datasets_ai_mcp",
+"slug": "financial_datasets_ai_mcp",
+"managed": false
+},
+{
+"name": "Findip MCP",
+"path": "/toolkits/findip_mcp",
+"slug": "findip_mcp",
+"managed": false
+},
+{
+"name": "FindLocal MCP",
+"path": "/toolkits/findlocal_mcp",
+"slug": "findlocal_mcp",
+"managed": false
+},
+{
+"name": "FineGuide MCP",
+"path": "/toolkits/fineguide_mcp",
+"slug": "fineguide_mcp",
+"managed": false
+},
+{
+"name": "Fireflies MCP",
+"path": "/toolkits/fireflies_mcp",
+"slug": "fireflies_mcp",
+"managed": false
+},
+{
+"name": "First Employee MCP",
+"path": "/toolkits/firstemployee_mcp",
+"slug": "firstemployee_mcp",
+"managed": false
+},
+{
+"name": "First Monday MCP",
+"path": "/toolkits/firstmonday_mcp",
+"slug": "firstmonday_mcp",
+"managed": false
+},
+{
+"name": "Fittins AI MCP",
+"path": "/toolkits/fittins_ai_mcp",
+"slug": "fittins_ai_mcp",
+"managed": false
+},
+{
+"name": "Fiuto MCP",
+"path": "/toolkits/mcp_fiuto_ai_mcp",
+"slug": "mcp_fiuto_ai_mcp",
+"managed": false
+},
+{
+"name": "Fivebar MCP",
+"path": "/toolkits/fivebar_mcp",
+"slug": "fivebar_mcp",
+"managed": false
+},
+{
+"name": "Flavo MCP",
+"path": "/toolkits/flavo_mcp",
+"slug": "flavo_mcp",
+"managed": false
+},
+{
+"name": "Flett MCP",
+"path": "/toolkits/flett_mcp",
+"slug": "flett_mcp",
+"managed": false
+},
+{
+"name": "FlightSeatmap MCP",
+"path": "/toolkits/flightseatmap_mcp",
+"slug": "flightseatmap_mcp",
+"managed": false
+},
+{
+"name": "FLORA MCP",
+"path": "/toolkits/flora_mcp",
+"slug": "flora_mcp",
+"managed": false
+},
+{
+"name": "Flourish MCP",
+"path": "/toolkits/flourish_mcp",
+"slug": "flourish_mcp",
+"managed": false
+},
+{
+"name": "FlowAccount MCP",
+"path": "/toolkits/flowaccount_mcp",
+"slug": "flowaccount_mcp",
+"managed": false
+},
+{
+"name": "FlowLeap Patent AI MCP",
+"path": "/toolkits/flowleap_patent_ai_mcp",
+"slug": "flowleap_patent_ai_mcp",
+"managed": false
+},
+{
+"name": "Flowlines MCP",
+"path": "/toolkits/flowlines_mcp",
+"slug": "flowlines_mcp",
+"managed": false
+},
+{
+"name": "Flowstep MCP",
+"path": "/toolkits/flowstep_mcp",
+"slug": "flowstep_mcp",
+"managed": false
+},
+{
+"name": "Fly MCP",
+"path": "/toolkits/fly_mcp",
+"slug": "fly_mcp",
+"managed": false
+},
+{
+"name": "Foliora MCP",
+"path": "/toolkits/foliora_mcp",
+"slug": "foliora_mcp",
+"managed": false
+},
+{
+"name": "folk MCP",
+"path": "/toolkits/folk_mcp",
+"slug": "folk_mcp",
+"managed": false
+},
+{
+"name": "Follow Up Boss",
+"path": "/toolkits/follow_up_boss",
+"slug": "follow_up_boss",
+"managed": false
+},
+{
+"name": "FoodPhoto MCP",
+"path": "/toolkits/foodphoto_mcp",
+"slug": "foodphoto_mcp",
+"managed": false
+},
+{
+"name": "FootballGPT MCP",
+"path": "/toolkits/footballgpt_mcp",
+"slug": "footballgpt_mcp",
+"managed": false
+},
+{
+"name": "Formcarry MCP",
+"path": "/toolkits/formcarry_mcp",
+"slug": "formcarry_mcp",
+"managed": false
+},
+{
+"name": "Forminal MCP",
+"path": "/toolkits/forminal_mcp",
+"slug": "forminal_mcp",
+"managed": false
+},
+{
+"name": "FormsList MCP",
+"path": "/toolkits/formslist_mcp",
+"slug": "formslist_mcp",
+"managed": false
+},
+{
+"name": "Fotor MCP",
+"path": "/toolkits/fotor_mcp",
+"slug": "fotor_mcp",
+"managed": false
+},
+{
+"name": "Frame.io V4",
+"path": "/toolkits/frame_io_v4",
+"slug": "frame_io_v4",
+"managed": false
+},
+{
+"name": "Frameo MCP",
+"path": "/toolkits/frameo_mcp",
+"slug": "frameo_mcp",
+"managed": false
+},
+{
+"name": "Framer MCP",
+"path": "/toolkits/framer_mcp",
+"slug": "framer_mcp",
+"managed": false
+},
+{
+"name": "Free.ai MCP",
+"path": "/toolkits/free_mcp",
+"slug": "free_mcp",
+"managed": false
+},
+{
+"name": "freee",
+"path": "/toolkits/freee",
+"slug": "freee",
+"managed": false
+},
+{
+"name": "FreightBy MCP",
+"path": "/toolkits/freightby_mcp",
+"slug": "freightby_mcp",
+"managed": false
+},
+{
+"name": "Freshsales",
+"path": "/toolkits/freshsales",
+"slug": "freshsales",
+"managed": false
+},
+{
+"name": "Front",
+"path": "/toolkits/front",
+"slug": "front",
+"managed": false
+},
+{
+"name": "Fundup AI MCP",
+"path": "/toolkits/fundup_mcp",
+"slug": "fundup_mcp",
+"managed": false
+},
+{
+"name": "FuseAI MCP",
+"path": "/toolkits/fuseai_mcp",
+"slug": "fuseai_mcp",
+"managed": false
+},
+{
+"name": "Gagelist",
+"path": "/toolkits/gagelist",
+"slug": "gagelist",
+"managed": false
+},
+{
+"name": "Gainflow MCP",
+"path": "/toolkits/gainflow_mcp",
+"slug": "gainflow_mcp",
+"managed": false
+},
+{
+"name": "Gainsight MCP",
+"path": "/toolkits/gainsight_mcp",
+"slug": "gainsight_mcp",
+"managed": false
+},
+{
+"name": "garmlink MCP",
+"path": "/toolkits/garmlink_mcp",
+"slug": "garmlink_mcp",
+"managed": false
+},
+{
+"name": "Gelee MCP",
+"path": "/toolkits/gelee_mcp",
+"slug": "gelee_mcp",
+"managed": false
+},
+{
+"name": "Gemini Notebook",
+"path": "/toolkits/gemini_notebook",
+"slug": "gemini_notebook",
+"managed": false
+},
+{
+"name": "Gender API MCP",
+"path": "/toolkits/gender_api_mcp",
+"slug": "gender_api_mcp",
+"managed": false
+},
+{
+"name": "Genesys Cloud",
+"path": "/toolkits/genesys",
+"slug": "genesys",
+"managed": false
+},
+{
+"name": "Genfeed MCP",
+"path": "/toolkits/genfeed_mcp",
+"slug": "genfeed_mcp",
+"managed": false
+},
+{
+"name": "Genlook Virtual Try-On MCP",
+"path": "/toolkits/genlook_virtual_try_on_mcp",
+"slug": "genlook_virtual_try_on_mcp",
+"managed": false
+},
+{
+"name": "GenToon MCP",
+"path": "/toolkits/gentoon_mcp",
+"slug": "gentoon_mcp",
+"managed": false
+},
+{
+"name": "geolith MCP",
+"path": "/toolkits/geolith_mcp",
+"slug": "geolith_mcp",
+"managed": false
+},
+{
+"name": "GetResponse",
+"path": "/toolkits/getresponse",
+"slug": "getresponse",
+"managed": false
+},
+{
+"name": "GetResponse MCP",
+"path": "/toolkits/getresponse_mcp",
+"slug": "getresponse_mcp",
+"managed": false
+},
+{
+"name": "GetSearchablePDF MCP",
+"path": "/toolkits/getsearchablepdf_mcp",
+"slug": "getsearchablepdf_mcp",
+"managed": false
+},
+{
+"name": "GetStream MCP",
+"path": "/toolkits/getstream_mcp",
+"slug": "getstream_mcp",
+"managed": false
+},
+{
+"name": "GitBook MCP",
+"path": "/toolkits/gitbook_mcp",
+"slug": "gitbook_mcp",
+"managed": false
+},
+{
+"name": "Glasser MCP",
+"path": "/toolkits/glasser_mcp",
+"slug": "glasser_mcp",
+"managed": false
+},
+{
+"name": "Glen MCP",
+"path": "/toolkits/glen_mcp",
+"slug": "glen_mcp",
+"managed": false
+},
+{
+"name": "Glide MCP",
+"path": "/toolkits/glide_mcp",
+"slug": "glide_mcp",
+"managed": false
+},
+{
+"name": "Glif MCP",
+"path": "/toolkits/glif_mcp",
+"slug": "glif_mcp",
+"managed": false
+},
+{
+"name": "GoCardless MCP",
+"path": "/toolkits/gocardless_mcp",
+"slug": "gocardless_mcp",
+"managed": false
+},
+{
+"name": "GoodSender MCP",
+"path": "/toolkits/goodsender_mcp",
+"slug": "goodsender_mcp",
+"managed": false
+},
+{
+"name": "Google Admin",
+"path": "/toolkits/google_admin",
+"slug": "google_admin",
+"managed": false
+},
+{
+"name": "Google Apps Script",
+"path": "/toolkits/google_apps_script",
+"slug": "google_apps_script",
+"managed": false
+},
+{
+"name": "Google Chat",
+"path": "/toolkits/google_chat",
+"slug": "google_chat",
+"managed": false
+},
+{
+"name": "Google Cloud Console",
+"path": "/toolkits/google_cloud_console",
+"slug": "google_cloud_console",
+"managed": false
+},
+{
+"name": "Google Cloud Logging",
+"path": "/toolkits/google_cloud_logging",
+"slug": "google_cloud_logging",
+"managed": false
+},
+{
+"name": "Google Cloud Pub/Sub",
+"path": "/toolkits/google_cloud_pubsub",
+"slug": "google_cloud_pubsub",
+"managed": false
+},
+{
+"name": "Google Data Studio",
+"path": "/toolkits/google_data_studio",
+"slug": "google_data_studio",
+"managed": false
+},
+{
+"name": "Google Drive Activity",
+"path": "/toolkits/google_drive_activity",
+"slug": "google_drive_activity",
+"managed": false
+},
+{
+"name": "Google Groups Settings",
+"path": "/toolkits/google_groups_settings",
+"slug": "google_groups_settings",
+"managed": false
+},
+{
+"name": "Google Health",
+"path": "/toolkits/google_health",
+"slug": "google_health",
+"managed": false
+},
+{
+"name": "Google Keep",
+"path": "/toolkits/googlekeep",
+"slug": "googlekeep",
+"managed": false
+},
+{
+"name": "Google Merchant Center",
+"path": "/toolkits/google_merchant",
+"slug": "google_merchant",
+"managed": false
+},
+{
+"name": "Google Site Verification",
+"path": "/toolkits/google_site_verification",
+"slug": "google_site_verification",
+"managed": false
+},
+{
+"name": "Google Tag Manager",
+"path": "/toolkits/google_tag_manager",
+"slug": "google_tag_manager",
+"managed": false
+},
+{
+"name": "Google Workspace Alert Center",
+"path": "/toolkits/google_alert_center",
+"slug": "google_alert_center",
+"managed": false
+},
+{
+"name": "Google Workspace License Manager",
+"path": "/toolkits/google_license_manager",
+"slug": "google_license_manager",
+"managed": false
+},
+{
+"name": "Googlecontacts",
+"path": "/toolkits/googlecontacts",
+"slug": "googlecontacts",
+"managed": false
+},
+{
+"name": "Googleforms",
+"path": "/toolkits/googleforms",
+"slug": "googleforms",
+"managed": false
+},
+{
+"name": "GoTo Connect",
+"path": "/toolkits/goto_connect",
+"slug": "goto_connect",
+"managed": false
+},
+{
+"name": "GoTo Training",
+"path": "/toolkits/go_to_training",
+"slug": "go_to_training",
+"managed": false
+},
+{
+"name": "Grafana Cloud MCP",
+"path": "/toolkits/grafana_cloud_mcp",
+"slug": "grafana_cloud_mcp",
+"managed": false
+},
+{
+"name": "Grain MCP",
+"path": "/toolkits/grain_mcp",
+"slug": "grain_mcp",
+"managed": false
+},
+{
+"name": "Granola MCP",
+"path": "/toolkits/granola_mcp",
+"slug": "granola_mcp",
+"managed": false
+},
+{
+"name": "Greptile MCP",
+"path": "/toolkits/greptile_mcp",
+"slug": "greptile_mcp",
+"managed": false
+},
+{
+"name": "Grimoire MCP",
+"path": "/toolkits/ttrpg_mcp",
+"slug": "ttrpg_mcp",
+"managed": false
+},
+{
+"name": "GrowthBook MCP",
+"path": "/toolkits/growthbook_mcp",
+"slug": "growthbook_mcp",
+"managed": false
+},
+{
+"name": "GTmetrix MCP",
+"path": "/toolkits/gtmetrix_mcp",
+"slug": "gtmetrix_mcp",
+"managed": false
+},
+{
+"name": "GuideMark MCP",
+"path": "/toolkits/guidemark_mcp",
+"slug": "guidemark_mcp",
+"managed": false
+},
+{
+"name": "Gumroad MCP",
+"path": "/toolkits/gumroad_mcp",
+"slug": "gumroad_mcp",
+"managed": false
+},
+{
+"name": "Gusto",
+"path": "/toolkits/gusto",
+"slug": "gusto",
+"managed": false
+},
+{
+"name": "HaloPSA",
+"path": "/toolkits/halopsa",
+"slug": "halopsa",
+"managed": false
+},
+{
+"name": "Handler MCP",
+"path": "/toolkits/gethandler_mcp",
+"slug": "gethandler_mcp",
+"managed": false
+},
+{
+"name": "Hashnode MCP",
+"path": "/toolkits/hashnode_mcp",
+"slug": "hashnode_mcp",
+"managed": false
+},
+{
+"name": "HelixDB MCP",
+"path": "/toolkits/helixdb_mcp",
+"slug": "helixdb_mcp",
+"managed": false
+},
+{
+"name": "HelloTracks MCP",
+"path": "/toolkits/hellotracks_mcp",
+"slug": "hellotracks_mcp",
+"managed": false
+},
+{
+"name": "Help Scout",
+"path": "/toolkits/help_scout",
+"slug": "help_scout",
+"managed": false
+},
+{
+"name": "Hex MCP",
+"path": "/toolkits/hex_mcp",
+"slug": "hex_mcp",
+"managed": false
+},
+{
+"name": "HeyAdpilot MCP",
+"path": "/toolkits/heyadpilot_mcp",
+"slug": "heyadpilot_mcp",
+"managed": false
+},
+{
+"name": "Heyzine MCP",
+"path": "/toolkits/heyzine_mcp",
+"slug": "heyzine_mcp",
+"managed": false
+},
+{
+"name": "HideMy MCP",
+"path": "/toolkits/hidemy_mcp",
+"slug": "hidemy_mcp",
+"managed": false
+},
+{
+"name": "Higgsfield MCP",
+"path": "/toolkits/higgsfield_mcp",
+"slug": "higgsfield_mcp",
+"managed": false
+},
+{
+"name": "HighLevel Agency",
+"path": "/toolkits/highlevel_agency",
+"slug": "highlevel_agency",
+"managed": false
+},
+{
+"name": "HireMike MCP",
+"path": "/toolkits/hiremike_mcp",
+"slug": "hiremike_mcp",
+"managed": false
+},
+{
+"name": "Hjarni MCP",
+"path": "/toolkits/hjarni_mcp",
+"slug": "hjarni_mcp",
+"managed": false
+},
+{
+"name": "Honeycomb MCP",
+"path": "/toolkits/honeycomb_mcp",
+"slug": "honeycomb_mcp",
+"managed": false
+},
+{
+"name": "Hostinger MCP",
+"path": "/toolkits/hostinger_mcp",
+"slug": "hostinger_mcp",
+"managed": false
+},
+{
+"name": "hrva.cc MCP",
+"path": "/toolkits/hrva_cc_mcp",
+"slug": "hrva_cc_mcp",
+"managed": false
+},
+{
+"name": "Hunter MCP",
+"path": "/toolkits/hunter_mcp",
+"slug": "hunter_mcp",
+"managed": false
+},
+{
+"name": "HypAware MCP",
+"path": "/toolkits/hypaware_mcp",
+"slug": "hypaware_mcp",
+"managed": false
+},
+{
+"name": "HypeAuditor MCP",
+"path": "/toolkits/hypeauditor_mcp",
+"slug": "hypeauditor_mcp",
+"managed": false
+},
+{
+"name": "Hypotize MCP",
+"path": "/toolkits/hypotize_mcp",
+"slug": "hypotize_mcp",
+"managed": false
+},
+{
+"name": "Icons8 MCP",
+"path": "/toolkits/icons8_mcp",
+"slug": "icons8_mcp",
+"managed": false
+},
+{
+"name": "Ideogram MCP",
+"path": "/toolkits/ideogram_mcp",
+"slug": "ideogram_mcp",
+"managed": false
+},
+{
+"name": "Idiolect AI MCP",
+"path": "/toolkits/idiolect_ai_mcp",
+"slug": "idiolect_ai_mcp",
+"managed": false
+},
+{
+"name": "IDrive MCP",
+"path": "/toolkits/idrive_mcp",
+"slug": "idrive_mcp",
+"managed": false
+},
+{
+"name": "Ignav Flights MCP",
+"path": "/toolkits/ignav_flights_mcp",
+"slug": "ignav_flights_mcp",
+"managed": false
+},
+{
+"name": "Imejis.io MCP",
+"path": "/toolkits/imejis_io_mcp",
+"slug": "imejis_io_mcp",
+"managed": false
+},
+{
+"name": "Imply Polaris",
+"path": "/toolkits/imply_polaris",
+"slug": "imply_polaris",
+"managed": false
+},
+{
+"name": "Inductive Bio MCP",
+"path": "/toolkits/inductive_bio_mcp",
+"slug": "inductive_bio_mcp",
+"managed": false
+},
+{
+"name": "Infisical",
+"path": "/toolkits/infisical",
+"slug": "infisical",
+"managed": false
+},
+{
+"name": "Initialed AI: Quotes and Contracts for Small Business MCP",
+"path": "/toolkits/initialed_ai__quotes_and_contracts_for_small_business_mcp",
+"slug": "initialed_ai__quotes_and_contracts_for_small_business_mcp",
+"managed": false
+},
+{
+"name": "Instatus MCP",
+"path": "/toolkits/instatus_mcp",
+"slug": "instatus_mcp",
+"managed": false
+},
+{
+"name": "IntelliSwarm agent marketplace MCP",
+"path": "/toolkits/intelliswarm_agent_marketplace_mcp",
+"slug": "intelliswarm_agent_marketplace_mcp",
+"managed": false
+},
+{
+"name": "Ironclad",
+"path": "/toolkits/ironclad",
+"slug": "ironclad",
+"managed": false
+},
+{
+"name": "Iterant MCP",
+"path": "/toolkits/iterant_mcp",
+"slug": "iterant_mcp",
+"managed": false
+},
+{
+"name": "Jade Note MCP",
+"path": "/toolkits/jade_note_mcp",
+"slug": "jade_note_mcp",
+"managed": false
+},
+{
+"name": "Jam MCP",
+"path": "/toolkits/jam_mcp",
+"slug": "jam_mcp",
+"managed": false
+},
+{
+"name": "Janney AI Creator Search MCP",
+"path": "/toolkits/janney_ai_creator_search_mcp",
+"slug": "janney_ai_creator_search_mcp",
+"managed": false
+},
+{
+"name": "Jentic MCP",
+"path": "/toolkits/jentic_mcp",
+"slug": "jentic_mcp",
+"managed": false
+},
+{
+"name": "Jibble",
+"path": "/toolkits/jibble",
+"slug": "jibble",
+"managed": false
+},
+{
+"name": "Jira Service Management",
+"path": "/toolkits/jira_service_management",
+"slug": "jira_service_management",
+"managed": false
+},
+{
+"name": "Jobber",
+"path": "/toolkits/jobber",
+"slug": "jobber",
+"managed": false
+},
+{
+"name": "Judge.me",
+"path": "/toolkits/judge_me",
+"slug": "judge_me",
+"managed": false
+},
+{
+"name": "Kadmo MCP",
+"path": "/toolkits/kadmo_mcp",
+"slug": "kadmo_mcp",
+"managed": false
+},
+{
+"name": "Kahoot MCP",
+"path": "/toolkits/kahoot_mcp",
+"slug": "kahoot_mcp",
+"managed": false
+},
+{
+"name": "Kajabi",
+"path": "/toolkits/kajabi",
+"slug": "kajabi",
+"managed": false
+},
+{
+"name": "Kapso MCP",
+"path": "/toolkits/kapso_mcp",
+"slug": "kapso_mcp",
+"managed": false
+},
+{
+"name": "Kapwing MCP",
+"path": "/toolkits/kapwing_mcp",
+"slug": "kapwing_mcp",
+"managed": false
+},
+{
+"name": "Keiki MCP",
+"path": "/toolkits/keiki_mcp",
+"slug": "keiki_mcp",
+"managed": false
+},
+{
+"name": "Kernel MCP",
+"path": "/toolkits/kernel_mcp",
+"slug": "kernel_mcp",
+"managed": false
+},
+{
+"name": "Kick",
+"path": "/toolkits/kick",
+"slug": "kick",
+"managed": false
+},
+{
+"name": "Kinsy MCP",
+"path": "/toolkits/kinsy_mcp",
+"slug": "kinsy_mcp",
+"managed": false
+},
+{
+"name": "Kintone REST",
+"path": "/toolkits/kintone_rest",
+"slug": "kintone_rest",
+"managed": false
+},
+{
+"name": "Kipper MCP",
+"path": "/toolkits/kipper_mcp",
+"slug": "kipper_mcp",
+"managed": false
+},
+{
+"name": "Klaviyo",
+"path": "/toolkits/klaviyo",
+"slug": "klaviyo",
+"managed": false
+},
+{
+"name": "Klaviyo MCP",
+"path": "/toolkits/klaviyo_mcp",
+"slug": "klaviyo_mcp",
+"managed": false
+},
+{
+"name": "Klipa MCP",
+"path": "/toolkits/klipa_mcp",
+"slug": "klipa_mcp",
+"managed": false
+},
+{
+"name": "Klype AI MCP",
+"path": "/toolkits/klype_ai_mcp",
+"slug": "klype_ai_mcp",
+"managed": false
+},
+{
+"name": "Knock MCP",
+"path": "/toolkits/knock_mcp",
+"slug": "knock_mcp",
+"managed": false
+},
+{
+"name": "Knowra MCP",
+"path": "/toolkits/knowra_mcp",
+"slug": "knowra_mcp",
+"managed": false
+},
+{
+"name": "Koboshi MCP",
+"path": "/toolkits/koboshi_mcp",
+"slug": "koboshi_mcp",
+"managed": false
+},
+{
+"name": "Kommo",
+"path": "/toolkits/kommo",
+"slug": "kommo",
+"managed": false
+},
+{
+"name": "Kong Konnect MCP",
+"path": "/toolkits/konghq_mcp",
+"slug": "konghq_mcp",
+"managed": false
+},
+{
+"name": "Korzy MCP",
+"path": "/toolkits/korzy_mcp",
+"slug": "korzy_mcp",
+"managed": false
+},
+{
+"name": "Krea MCP",
+"path": "/toolkits/krea_mcp",
+"slug": "krea_mcp",
+"managed": false
+},
+{
+"name": "Kroger",
+"path": "/toolkits/kroger",
+"slug": "kroger",
+"managed": false
+},
+{
+"name": "Ktemia MCP",
+"path": "/toolkits/ktemia_mcp",
+"slug": "ktemia_mcp",
+"managed": false
+},
+{
+"name": "Kuickr MCP",
+"path": "/toolkits/kuickr_mcp",
+"slug": "kuickr_mcp",
+"managed": false
+},
+{
+"name": "Kuliko AI MCP",
+"path": "/toolkits/kuliko_mcp",
+"slug": "kuliko_mcp",
+"managed": false
+},
+{
+"name": "LangSmith MCP",
+"path": "/toolkits/langsmith_mcp",
+"slug": "langsmith_mcp",
+"managed": false
+},
+{
+"name": "Lark",
+"path": "/toolkits/lark",
+"slug": "lark",
+"managed": false
+},
+{
+"name": "LaunchDarkly",
+"path": "/toolkits/launch_darkly",
+"slug": "launch_darkly",
+"managed": false
+},
+{
+"name": "LaunchDarkly MCP",
+"path": "/toolkits/launch_darkly_mcp",
+"slug": "launch_darkly_mcp",
+"managed": false
+},
+{
+"name": "Lawmatics",
+"path": "/toolkits/lawmatics",
+"slug": "lawmatics",
+"managed": false
+},
+{
+"name": "Lawve MCP",
+"path": "/toolkits/lawve_mcp",
+"slug": "lawve_mcp",
+"managed": false
+},
+{
+"name": "LeadReef MCP",
+"path": "/toolkits/leadreef_mcp",
+"slug": "leadreef_mcp",
+"managed": false
+},
+{
+"name": "Ledg MCP",
+"path": "/toolkits/ledg_mcp",
+"slug": "ledg_mcp",
+"managed": false
+},
+{
+"name": "Legal Data Hunter MCP",
+"path": "/toolkits/legal_data_hunter_mcp",
+"slug": "legal_data_hunter_mcp",
+"managed": false
+},
+{
+"name": "Lejr MCP",
+"path": "/toolkits/lejr_mcp",
+"slug": "lejr_mcp",
+"managed": false
+},
+{
+"name": "Letterly MCP",
+"path": "/toolkits/letterly_mcp",
+"slug": "letterly_mcp",
+"managed": false
+},
+{
+"name": "Levea MCP",
+"path": "/toolkits/levea_mcp",
+"slug": "levea_mcp",
+"managed": false
+},
+{
+"name": "Lever",
+"path": "/toolkits/lever",
+"slug": "lever",
+"managed": false
+},
+{
+"name": "Lightspeed Retail X-Series",
+"path": "/toolkits/lightspeed",
+"slug": "lightspeed",
+"managed": false
+},
+{
+"name": "LILT MCP",
+"path": "/toolkits/lilt_mcp",
+"slug": "lilt_mcp",
+"managed": false
+},
+{
+"name": "Linear MCP",
+"path": "/toolkits/linear_mcp",
+"slug": "linear_mcp",
+"managed": false
+},
+{
+"name": "Linkedin Ads",
+"path": "/toolkits/linkedin_ads",
+"slug": "linkedin_ads",
+"managed": false
+},
+{
+"name": "Linkly MCP",
+"path": "/toolkits/linkly_mcp",
+"slug": "linkly_mcp",
+"managed": false
+},
+{
+"name": "Linode",
+"path": "/toolkits/linode",
+"slug": "linode",
+"managed": false
+},
+{
+"name": "LiteScribe MCP",
+"path": "/toolkits/litescribe_mcp",
+"slug": "litescribe_mcp",
+"managed": false
+},
+{
+"name": "LiveChat",
+"path": "/toolkits/livechat",
+"slug": "livechat",
+"managed": false
+},
+{
+"name": "Livestorm MCP",
+"path": "/toolkits/livestorm_mcp",
+"slug": "livestorm_mcp",
+"managed": false
+},
+{
+"name": "LlamaIndex MCP",
+"path": "/toolkits/llamaindex_mcp",
+"slug": "llamaindex_mcp",
+"managed": false
+},
+{
+"name": "Lodgify",
+"path": "/toolkits/lodgify",
+"slug": "lodgify",
+"managed": false
+},
+{
+"name": "Logfire MCP",
+"path": "/toolkits/logfire_mcp",
+"slug": "logfire_mcp",
+"managed": false
+},
+{
+"name": "Logo.dev MCP",
+"path": "/toolkits/logo_dev_mcp",
+"slug": "logo_dev_mcp",
+"managed": false
+},
+{
+"name": "LogRocket MCP",
+"path": "/toolkits/logrocket_mcp",
+"slug": "logrocket_mcp",
+"managed": false
+},
+{
+"name": "Longbridge MCP",
+"path": "/toolkits/longbridge_mcp",
+"slug": "longbridge_mcp",
+"managed": false
+},
+{
+"name": "Loop Voice MCP",
+"path": "/toolkits/loop_voice_mcp",
+"slug": "loop_voice_mcp",
+"managed": false
+},
+{
+"name": "LotsBlog MCP",
+"path": "/toolkits/lotsblog_mcp",
+"slug": "lotsblog_mcp",
+"managed": false
+},
+{
+"name": "LottieFiles MCP",
+"path": "/toolkits/lottiefiles_mcp",
+"slug": "lottiefiles_mcp",
+"managed": false
+},
+{
+"name": "Lovable",
+"path": "/toolkits/lovable",
+"slug": "lovable",
+"managed": false
+},
+{
+"name": "Loyal Stay MCP",
+"path": "/toolkits/loyal_stay_mcp",
+"slug": "loyal_stay_mcp",
+"managed": false
+},
+{
+"name": "Lucid MCP",
+"path": "/toolkits/lucid_mcp",
+"slug": "lucid_mcp",
+"managed": false
+},
+{
+"name": "LunarCrush MCP",
+"path": "/toolkits/lunarcrush_mcp",
+"slug": "lunarcrush_mcp",
+"managed": false
+},
+{
+"name": "Lusor MCP",
+"path": "/toolkits/lusor_mcp",
+"slug": "lusor_mcp",
+"managed": false
+},
+{
+"name": "Lyravox MCP",
+"path": "/toolkits/lyravox_mcp",
+"slug": "lyravox_mcp",
+"managed": false
+},
+{
+"name": "Made MCP",
+"path": "/toolkits/made_mcp",
+"slug": "made_mcp",
+"managed": false
+},
+{
+"name": "Magic Patterns MCP",
+"path": "/toolkits/magic_patterns_mcp",
+"slug": "magic_patterns_mcp",
+"managed": false
+},
+{
+"name": "MagicSlides MCP",
+"path": "/toolkits/magicslides_mcp",
+"slug": "magicslides_mcp",
+"managed": false
+},
+{
+"name": "Mailercloud MCP",
+"path": "/toolkits/mailercloud_mcp",
+"slug": "mailercloud_mcp",
+"managed": false
+},
+{
+"name": "MailUp",
+"path": "/toolkits/mail_up",
+"slug": "mail_up",
+"managed": false
+},
+{
+"name": "ManageEngine ServiceDesk Plus Cloud",
+"path": "/toolkits/manageengine_servicedesk_plus",
+"slug": "manageengine_servicedesk_plus",
+"managed": false
+},
+{
+"name": "Manto MCP",
+"path": "/toolkits/manto_mcp",
+"slug": "manto_mcp",
+"managed": false
+},
+{
+"name": "MapExporter Google Maps MCP",
+"path": "/toolkits/mapexporter_google_maps_mcp",
+"slug": "mapexporter_google_maps_mcp",
+"managed": false
+},
+{
+"name": "MarcoPolo MCP",
+"path": "/toolkits/marcopolo_mcp",
+"slug": "marcopolo_mcp",
+"managed": false
+},
+{
+"name": "Marky MCP",
+"path": "/toolkits/mymarky_mcp",
+"slug": "mymarky_mcp",
+"managed": false
+},
+{
+"name": "Massive MCP",
+"path": "/toolkits/massive_mcp",
+"slug": "massive_mcp",
+"managed": false
+},
+{
+"name": "Matterport",
+"path": "/toolkits/matterport",
+"slug": "matterport",
+"managed": false
+},
+{
+"name": "mazdek AI - Kurdish Language Tools",
+"path": "/toolkits/mazdek_ai_mcp",
+"slug": "mazdek_ai_mcp",
+"managed": false
+},
+{
+"name": "MeisterTask",
+"path": "/toolkits/meister_task",
+"slug": "meister_task",
+"managed": false
+},
+{
+"name": "Mem0 MCP",
+"path": "/toolkits/mem0_mcp",
+"slug": "mem0_mcp",
+"managed": false
+},
+{
+"name": "Memelord MCP",
+"path": "/toolkits/memelord_mcp",
+"slug": "memelord_mcp",
+"managed": false
+},
+{
+"name": "Memocore MCP",
+"path": "/toolkits/memocore_mcp",
+"slug": "memocore_mcp",
+"managed": false
+},
+{
+"name": "Mercury MCP",
+"path": "/toolkits/mercury_mcp",
+"slug": "mercury_mcp",
+"managed": false
+},
+{
+"name": "Metricool MCP",
+"path": "/toolkits/metricool_mcp",
+"slug": "metricool_mcp",
+"managed": false
+},
+{
+"name": "Microsoft 365 Copilot",
+"path": "/toolkits/microsoft_copilot",
+"slug": "microsoft_copilot",
+"managed": false
+},
+{
+"name": "Microsoft Advertising",
+"path": "/toolkits/microsoft_advertising",
+"slug": "microsoft_advertising",
+"managed": false
+},
+{
+"name": "Microsoft Dataverse",
+"path": "/toolkits/microsoft_dataverse",
+"slug": "microsoft_dataverse",
+"managed": false
+},
+{
+"name": "Microsoft Defender",
+"path": "/toolkits/microsoft_defender",
+"slug": "microsoft_defender",
+"managed": false
+},
+{
+"name": "Microsoft Dynamics 365 Business Central",
+"path": "/toolkits/microsoft_dynamics_365_business_central",
+"slug": "microsoft_dynamics_365_business_central",
+"managed": false
+},
+{
+"name": "Microsoft Entra ID",
+"path": "/toolkits/microsoft_entra_id",
+"slug": "microsoft_entra_id",
+"managed": false
+},
+{
+"name": "Microsoft Intune",
+"path": "/toolkits/microsoft_intune",
+"slug": "microsoft_intune",
+"managed": false
+},
+{
+"name": "Microsoft Purview",
+"path": "/toolkits/microsoft_purview",
+"slug": "microsoft_purview",
+"managed": false
+},
+{
+"name": "Microsoft Sentinel",
+"path": "/toolkits/microsoft_sentinel",
+"slug": "microsoft_sentinel",
+"managed": false
+},
+{
+"name": "Microsoft Viva Engage",
+"path": "/toolkits/microsoft_viva_engage",
+"slug": "microsoft_viva_engage",
+"managed": false
+},
+{
+"name": "Midpage MCP",
+"path": "/toolkits/midpage_mcp",
+"slug": "midpage_mcp",
+"managed": false
+},
+{
+"name": "Mintlify MCP",
+"path": "/toolkits/mintlify_mcp",
+"slug": "mintlify_mcp",
+"managed": false
+},
+{
+"name": "MiroMiro MCP",
+"path": "/toolkits/miromiro_mcp",
+"slug": "miromiro_mcp",
+"managed": false
+},
+{
+"name": "Mixcloud",
+"path": "/toolkits/mixcloud",
+"slug": "mixcloud",
+"managed": false
+},
+{
+"name": "Mixpanel MCP",
+"path": "/toolkits/mixpanel_mcp",
+"slug": "mixpanel_mcp",
+"managed": false
+},
+{
+"name": "Mobbin MCP",
+"path": "/toolkits/mobbin_mcp",
+"slug": "mobbin_mcp",
+"managed": false
+},
+{
+"name": "Mobile Next MCP",
+"path": "/toolkits/mobile_next_mcp",
+"slug": "mobile_next_mcp",
+"managed": false
+},
+{
+"name": "Mobile Text Alerts MCP",
+"path": "/toolkits/mobile_text_alerts_mcp",
+"slug": "mobile_text_alerts_mcp",
+"managed": false
+},
+{
+"name": "Modem MCP",
+"path": "/toolkits/modem_mcp",
+"slug": "modem_mcp",
+"managed": false
+},
+{
+"name": "Mollie",
+"path": "/toolkits/mollie",
+"slug": "mollie",
+"managed": false
+},
+{
+"name": "Monday MCP",
+"path": "/toolkits/monday_mcp",
+"slug": "monday_mcp",
+"managed": false
+},
+{
+"name": "Money Forward",
+"path": "/toolkits/money_forward",
+"slug": "money_forward",
+"managed": false
+},
+{
+"name": "Moneyheap MCP",
+"path": "/toolkits/moneyheap_mcp",
+"slug": "moneyheap_mcp",
+"managed": false
+},
+{
+"name": "MongoDB",
+"path": "/toolkits/mongodb",
+"slug": "mongodb",
+"managed": false
+},
+{
+"name": "MongoDB MCP",
+"path": "/toolkits/mongodb_mcp",
+"slug": "mongodb_mcp",
+"managed": false
+},
+{
+"name": "Montage MCP",
+"path": "/toolkits/getmontage_mcp",
+"slug": "getmontage_mcp",
+"managed": false
+},
+{
+"name": "Moonlit MCP",
+"path": "/toolkits/moonlit_mcp",
+"slug": "moonlit_mcp",
+"managed": false
+},
+{
+"name": "Morgen MCP",
+"path": "/toolkits/morgen_mcp",
+"slug": "morgen_mcp",
+"managed": false
+},
+{
+"name": "MotherDuck MCP",
+"path": "/toolkits/motherduck_mcp",
+"slug": "motherduck_mcp",
+"managed": false
+},
+{
+"name": "MotiBlog MCP",
+"path": "/toolkits/motiblog_mcp",
+"slug": "motiblog_mcp",
+"managed": false
+},
+{
+"name": "Motion by Mosaic MCP",
+"path": "/toolkits/mosaic_motion_mcp",
+"slug": "mosaic_motion_mcp",
+"managed": false
+},
+{
+"name": "Motionflare MCP",
+"path": "/toolkits/motionflare_mcp",
+"slug": "motionflare_mcp",
+"managed": false
+},
+{
+"name": "MuseRay AI MCP",
+"path": "/toolkits/museray_ai_mcp",
+"slug": "museray_ai_mcp",
+"managed": false
+},
+{
+"name": "Mux MCP",
+"path": "/toolkits/mux_mcp",
+"slug": "mux_mcp",
+"managed": false
+},
+{
+"name": "My Next Adventure MCP",
+"path": "/toolkits/my_next_adventure_mcp",
+"slug": "my_next_adventure_mcp",
+"managed": false
+},
+{
+"name": "MyoAmigo MCP",
+"path": "/toolkits/myoamigo_mcp",
+"slug": "myoamigo_mcp",
+"managed": false
+},
+{
+"name": "Naumu MCP",
+"path": "/toolkits/naumu_mcp",
+"slug": "naumu_mcp",
+"managed": false
+},
+{
+"name": "Navan",
+"path": "/toolkits/navan",
+"slug": "navan",
+"managed": false
+},
+{
+"name": "Needle MCP",
+"path": "/toolkits/needle_mcp",
+"slug": "needle_mcp",
+"managed": false
+},
+{
+"name": "Neo4J",
+"path": "/toolkits/neo4j",
+"slug": "neo4j",
+"managed": false
+},
+{
+"name": "Neon",
+"path": "/toolkits/neon",
+"slug": "neon",
+"managed": false
+},
+{
+"name": "Neon MCP",
+"path": "/toolkits/neon_mcp",
+"slug": "neon_mcp",
+"managed": false
+},
+{
+"name": "Netlify MCP",
+"path": "/toolkits/netlify_mcp",
+"slug": "netlify_mcp",
+"managed": false
+},
+{
+"name": "Netsuite",
+"path": "/toolkits/netsuite",
+"slug": "netsuite",
+"managed": false
+},
+{
+"name": "Neume MCP",
+"path": "/toolkits/neume_mcp",
+"slug": "neume_mcp",
+"managed": false
+},
+{
+"name": "NewsCatcher MCP",
+"path": "/toolkits/newscatcher_mcp",
+"slug": "newscatcher_mcp",
+"managed": false
+},
+{
+"name": "NexRex MCP",
+"path": "/toolkits/nexrex_mcp",
+"slug": "nexrex_mcp",
+"managed": false
+},
+{
+"name": "NextLang MCP",
+"path": "/toolkits/nextlang_mcp",
+"slug": "nextlang_mcp",
+"managed": false
+},
+{
+"name": "NICE CXone",
+"path": "/toolkits/nice_cxone",
+"slug": "nice_cxone",
+"managed": false
+},
+{
+"name": "Nmbrs",
+"path": "/toolkits/nmbrs",
+"slug": "nmbrs",
+"managed": false
+},
+{
+"name": "NocoDB MCP",
+"path": "/toolkits/nocodb_mcp",
+"slug": "nocodb_mcp",
+"managed": false
+},
+{
+"name": "Noloco MCP",
+"path": "/toolkits/noloco_mcp",
+"slug": "noloco_mcp",
+"managed": false
+},
+{
+"name": "Notion MCP",
+"path": "/toolkits/notion_mcp",
+"slug": "notion_mcp",
+"managed": false
+},
+{
+"name": "Notra MCP",
+"path": "/toolkits/usenotra_mcp",
+"slug": "usenotra_mcp",
+"managed": false
+},
+{
+"name": "Novu MCP",
+"path": "/toolkits/novu_mcp",
+"slug": "novu_mcp",
+"managed": false
+},
+{
+"name": "OBM - Open Brazil Market MCP",
+"path": "/toolkits/obm_mcp",
+"slug": "obm_mcp",
+"managed": false
+},
+{
+"name": "Octagon MCP",
+"path": "/toolkits/octagon_mcp",
+"slug": "octagon_mcp",
+"managed": false
+},
+{
+"name": "Oh Dear MCP",
+"path": "/toolkits/ohdear_mcp",
+"slug": "ohdear_mcp",
+"managed": false
+},
+{
+"name": "Onepage MCP",
+"path": "/toolkits/onepage_mcp",
+"slug": "onepage_mcp",
+"managed": false
+},
+{
+"name": "Onepin MCP",
+"path": "/toolkits/onepin_mcp",
+"slug": "onepin_mcp",
+"managed": false
+},
+{
+"name": "OneTapCheckIn MCP",
+"path": "/toolkits/onetapcheckin_mcp",
+"slug": "onetapcheckin_mcp",
+"managed": false
+},
+{
+"name": "ONLYOFFICE DocSpace MCP",
+"path": "/toolkits/onlyoffice_docspace_mcp",
+"slug": "onlyoffice_docspace_mcp",
+"managed": false
+},
+{
+"name": "OpenAlex MCP",
+"path": "/toolkits/openalex_mcp",
+"slug": "openalex_mcp",
+"managed": false
+},
+{
+"name": "OpenBnB MCP",
+"path": "/toolkits/openbnb_mcp",
+"slug": "openbnb_mcp",
+"managed": false
+},
+{
+"name": "OpenDocs.cc MCP",
+"path": "/toolkits/opendocs_cc_mcp",
+"slug": "opendocs_cc_mcp",
+"managed": false
+},
+{
+"name": "Openlayer MCP",
+"path": "/toolkits/openlayer_mcp",
+"slug": "openlayer_mcp",
+"managed": false
+},
+{
+"name": "OpenRouter MCP",
+"path": "/toolkits/openrouter_mcp",
+"slug": "openrouter_mcp",
+"managed": false
+},
+{
+"name": "OpenSEO MCP",
+"path": "/toolkits/openseo_mcp",
+"slug": "openseo_mcp",
+"managed": false
+},
+{
+"name": "OpenTable",
+"path": "/toolkits/open_table",
+"slug": "open_table",
+"managed": false
+},
+{
+"name": "OpenText Documentum REST Services",
+"path": "/toolkits/documentum",
+"slug": "documentum",
+"managed": false
+},
+{
+"name": "Opik MCP",
+"path": "/toolkits/opik_mcp",
+"slug": "opik_mcp",
+"managed": false
+},
+{
+"name": "Opper MCP",
+"path": "/toolkits/opper_mcp",
+"slug": "opper_mcp",
+"managed": false
+},
+{
+"name": "ORCID",
+"path": "/toolkits/orcid",
+"slug": "orcid",
+"managed": false
+},
+{
+"name": "Ordinal MCP",
+"path": "/toolkits/ordinal_mcp",
+"slug": "ordinal_mcp",
+"managed": false
+},
+{
+"name": "OrgX MCP",
+"path": "/toolkits/orgx_mcp",
+"slug": "orgx_mcp",
+"managed": false
+},
+{
+"name": "Orisu MCP",
+"path": "/toolkits/orisu_mcp",
+"slug": "orisu_mcp",
+"managed": false
+},
+{
+"name": "Orshot MCP",
+"path": "/toolkits/orshot_mcp",
+"slug": "orshot_mcp",
+"managed": false
+},
+{
+"name": "Otter.ai MCP",
+"path": "/toolkits/otter_ai_mcp",
+"slug": "otter_ai_mcp",
+"managed": false
+},
+{
+"name": "Otterly MCP",
+"path": "/toolkits/otterly_mcp",
+"slug": "otterly_mcp",
+"managed": false
+},
+{
+"name": "Outbound MCP",
+"path": "/toolkits/outbound_dev_mcp",
+"slug": "outbound_dev_mcp",
+"managed": false
+},
+{
+"name": "Padlet MCP",
+"path": "/toolkits/padlet_mcp",
+"slug": "padlet_mcp",
+"managed": false
+},
+{
+"name": "PandaDoc MCP",
+"path": "/toolkits/pandadoc_mcp",
+"slug": "pandadoc_mcp",
+"managed": false
+},
+{
+"name": "Papely MCP",
+"path": "/toolkits/papely_mcp",
+"slug": "papely_mcp",
+"managed": false
+},
+{
+"name": "Paragraph MCP",
+"path": "/toolkits/paragraph_mcp",
+"slug": "paragraph_mcp",
+"managed": false
+},
+{
+"name": "Parallel MCP",
+"path": "/toolkits/parallel_mcp",
+"slug": "parallel_mcp",
+"managed": false
+},
+{
+"name": "Parallel Task MCP",
+"path": "/toolkits/parallel_task_mcp",
+"slug": "parallel_task_mcp",
+"managed": false
+},
+{
+"name": "Parceled MCP",
+"path": "/toolkits/parceled_mcp",
+"slug": "parceled_mcp",
+"managed": false
+},
+{
+"name": "Park Graph MCP",
+"path": "/toolkits/park_graph_mcp",
+"slug": "park_graph_mcp",
+"managed": false
+},
+{
+"name": "Parma",
+"path": "/toolkits/parma",
+"slug": "parma",
+"managed": false
+},
+{
+"name": "ParrotNotes MCP",
+"path": "/toolkits/parrotnotes_mcp",
+"slug": "parrotnotes_mcp",
+"managed": false
+},
+{
+"name": "Particl MCP",
+"path": "/toolkits/particl_mcp",
+"slug": "particl_mcp",
+"managed": false
+},
+{
+"name": "PatentAssist MCP",
+"path": "/toolkits/patentassist_mcp",
+"slug": "patentassist_mcp",
+"managed": false
+},
+{
+"name": "PathHub AI MCP",
+"path": "/toolkits/pathhub_ai_mcp",
+"slug": "pathhub_ai_mcp",
+"managed": false
+},
+{
+"name": "Paylocity",
+"path": "/toolkits/paylocity",
+"slug": "paylocity",
+"managed": false
+},
+{
+"name": "Paylocity WebLink",
+"path": "/toolkits/paylocity_weblink",
+"slug": "paylocity_weblink",
+"managed": false
+},
+{
+"name": "Paypal",
+"path": "/toolkits/paypal",
+"slug": "paypal",
+"managed": false
+},
+{
+"name": "PayPal Zettle",
+"path": "/toolkits/zettle",
+"slug": "zettle",
+"managed": false
+},
+{
+"name": "Peec AI MCP",
+"path": "/toolkits/peec_ai_mcp",
+"slug": "peec_ai_mcp",
+"managed": false
+},
+{
+"name": "Perigon MCP",
+"path": "/toolkits/perigon_mcp",
+"slug": "perigon_mcp",
+"managed": false
+},
+{
+"name": "Personio",
+"path": "/toolkits/personio",
+"slug": "personio",
+"managed": false
+},
+{
+"name": "Perspective AI MCP",
+"path": "/toolkits/getperspective_mcp",
+"slug": "getperspective_mcp",
+"managed": false
+},
+{
+"name": "Photon MCP",
+"path": "/toolkits/photon_mcp",
+"slug": "photon_mcp",
+"managed": false
+},
+{
+"name": "Picsart MCP",
+"path": "/toolkits/picsart_mcp",
+"slug": "picsart_mcp",
+"managed": false
+},
+{
+"name": "Pinata MCP",
+"path": "/toolkits/pinata_mcp",
+"slug": "pinata_mcp",
+"managed": false
+},
+{
+"name": "Pinecone",
+"path": "/toolkits/pinecone",
+"slug": "pinecone",
+"managed": false
+},
+{
+"name": "PingOne",
+"path": "/toolkits/pingone",
+"slug": "pingone",
+"managed": false
+},
+{
+"name": "Pivot MCP",
+"path": "/toolkits/pivot_mcp",
+"slug": "pivot_mcp",
+"managed": false
+},
+{
+"name": "Pixel Dojo MCP",
+"path": "/toolkits/pixeldojo_mcp",
+"slug": "pixeldojo_mcp",
+"managed": false
+},
+{
+"name": "Pixel Engine MCP",
+"path": "/toolkits/pixel_engine_mcp",
+"slug": "pixel_engine_mcp",
+"managed": false
+},
+{
+"name": "Pixelbin MCP",
+"path": "/toolkits/pixelbin_mcp",
+"slug": "pixelbin_mcp",
+"managed": false
+},
+{
+"name": "Plaid MCP",
+"path": "/toolkits/plaid_mcp",
+"slug": "plaid_mcp",
+"managed": false
+},
+{
+"name": "Plain MCP",
+"path": "/toolkits/plain_mcp",
+"slug": "plain_mcp",
+"managed": false
+},
+{
+"name": "PlanetScale",
+"path": "/toolkits/planetscale",
+"slug": "planetscale",
+"managed": false
+},
+{
+"name": "Plurality MCP",
+"path": "/toolkits/plurality_mcp",
+"slug": "plurality_mcp",
+"managed": false
+},
+{
+"name": "Podio",
+"path": "/toolkits/podio",
+"slug": "podio",
+"managed": false
+},
+{
+"name": "Podstow MCP",
+"path": "/toolkits/podstow_mcp",
+"slug": "podstow_mcp",
+"managed": false
+},
+{
+"name": "Polar",
+"path": "/toolkits/polar",
+"slug": "polar",
+"managed": false
+},
+{
+"name": "Portant MCP",
+"path": "/toolkits/portant_mcp",
+"slug": "portant_mcp",
+"managed": false
+},
+{
+"name": "Porter MCP",
+"path": "/toolkits/porter_mcp",
+"slug": "porter_mcp",
+"managed": false
+},
+{
+"name": "Postey MCP",
+"path": "/toolkits/postey_mcp",
+"slug": "postey_mcp",
+"managed": false
+},
+{
+"name": "PostHog MCP",
+"path": "/toolkits/posthog_mcp",
+"slug": "posthog_mcp",
+"managed": false
+},
+{
+"name": "Postman MCP",
+"path": "/toolkits/postman_mcp",
+"slug": "postman_mcp",
+"managed": false
+},
+{
+"name": "PredictLeads MCP",
+"path": "/toolkits/predictleads_mcp",
+"slug": "predictleads_mcp",
+"managed": false
+},
+{
+"name": "Preuve AI Market Research MCP",
+"path": "/toolkits/preuve_ai_market_research_mcp",
+"slug": "preuve_ai_market_research_mcp",
+"managed": false
+},
+{
+"name": "Printful",
+"path": "/toolkits/printful",
+"slug": "printful",
+"managed": false
+},
+{
+"name": "Prisma Reviews MCP",
+"path": "/toolkits/prismareviews_mcp",
+"slug": "prismareviews_mcp",
+"managed": false
+},
+{
+"name": "Process Street MCP",
+"path": "/toolkits/process_street_mcp",
+"slug": "process_street_mcp",
+"managed": false
+},
+{
+"name": "Procore Company Admin",
+"path": "/toolkits/procore_company_admin",
+"slug": "procore_company_admin",
+"managed": false
+},
+{
+"name": "Procore Core",
+"path": "/toolkits/procore_core",
+"slug": "procore_core",
+"managed": false
+},
+{
+"name": "Procore Field Operations",
+"path": "/toolkits/procore_field_operations",
+"slug": "procore_field_operations",
+"managed": false
+},
+{
+"name": "Procore Financials",
+"path": "/toolkits/procore_financials",
+"slug": "procore_financials",
+"managed": false
+},
+{
+"name": "Procore Preconstruction",
+"path": "/toolkits/procore_preconstruction",
+"slug": "procore_preconstruction",
+"managed": false
+},
+{
+"name": "Procore Project Documents",
+"path": "/toolkits/procore_project_documents",
+"slug": "procore_project_documents",
+"managed": false
+},
+{
+"name": "Procore Quality & Safety",
+"path": "/toolkits/procore_quality_safety",
+"slug": "procore_quality_safety",
+"managed": false
+},
+{
+"name": "Procore Resource Management",
+"path": "/toolkits/procore_resource_management",
+"slug": "procore_resource_management",
+"managed": false
+},
+{
+"name": "Product Hunt",
+"path": "/toolkits/product_hunt",
+"slug": "product_hunt",
+"managed": false
+},
+{
+"name": "Product Hunt MCP",
+"path": "/toolkits/product_hunt_mcp",
+"slug": "product_hunt_mcp",
+"managed": false
+},
+{
+"name": "Productboard MCP",
+"path": "/toolkits/productboard_mcp",
+"slug": "productboard_mcp",
+"managed": false
+},
+{
+"name": "ProductNow MCP",
+"path": "/toolkits/productnow_mcp",
+"slug": "productnow_mcp",
+"managed": false
+},
+{
+"name": "Prometheor MCP",
+"path": "/toolkits/prometheor_mcp",
+"slug": "prometheor_mcp",
+"managed": false
+},
+{
+"name": "ProsodyAI MCP",
+"path": "/toolkits/prosodyai_mcp",
+"slug": "prosodyai_mcp",
+"managed": false
+},
+{
+"name": "Prospeo MCP",
+"path": "/toolkits/prospeo_mcp",
+"slug": "prospeo_mcp",
+"managed": false
+},
+{
+"name": "Pylon MCP",
+"path": "/toolkits/pylon_mcp",
+"slug": "pylon_mcp",
+"managed": false
+},
+{
+"name": "QR Manager MCP",
+"path": "/toolkits/qr_manager_mcp",
+"slug": "qr_manager_mcp",
+"managed": false
+},
+{
+"name": "QRX MCP",
+"path": "/toolkits/qrx_mcp",
+"slug": "qrx_mcp",
+"managed": false
+},
+{
+"name": "QuickNode MCP",
+"path": "/toolkits/quicknode_mcp",
+"slug": "quicknode_mcp",
+"managed": false
+},
+{
+"name": "Quire",
+"path": "/toolkits/quire",
+"slug": "quire",
+"managed": false
+},
+{
+"name": "Quire MCP",
+"path": "/toolkits/quire_mcp",
+"slug": "quire_mcp",
+"managed": false
+},
+{
+"name": "QuiverAI MCP",
+"path": "/toolkits/quiverai_mcp",
+"slug": "quiverai_mcp",
+"managed": false
+},
+{
+"name": "Quo MCP",
+"path": "/toolkits/quo_mcp",
+"slug": "quo_mcp",
+"managed": false
+},
+{
+"name": "Ragic MCP",
+"path": "/toolkits/ragic_mcp",
+"slug": "ragic_mcp",
+"managed": false
+},
+{
+"name": "Railway",
+"path": "/toolkits/railway",
+"slug": "railway",
+"managed": false
+},
+{
+"name": "Railway MCP",
+"path": "/toolkits/railway_mcp",
+"slug": "railway_mcp",
+"managed": false
+},
+{
+"name": "Rake MCP",
+"path": "/toolkits/rake_mcp",
+"slug": "rake_mcp",
+"managed": false
+},
+{
+"name": "RallyProp: SBIR, OTA & Federal Innovation Funding",
+"path": "/toolkits/rallyprop__sbir__ota_mcp",
+"slug": "rallyprop__sbir__ota_mcp",
+"managed": false
+},
+{
+"name": "Ramp",
+"path": "/toolkits/ramp",
+"slug": "ramp",
+"managed": false
+},
+{
+"name": "Ramp MCP",
+"path": "/toolkits/ramp_mcp",
+"slug": "ramp_mcp",
+"managed": false
+},
+{
+"name": "RankCycle MCP",
+"path": "/toolkits/rankcycle_mcp",
+"slug": "rankcycle_mcp",
+"managed": false
+},
+{
+"name": "Razorpay",
+"path": "/toolkits/razorpay",
+"slug": "razorpay",
+"managed": false
+},
+{
+"name": "RD Station Marketing",
+"path": "/toolkits/rd_station_marketing",
+"slug": "rd_station_marketing",
+"managed": false
+},
+{
+"name": "Read AI MCP",
+"path": "/toolkits/read_ai_mcp",
+"slug": "read_ai_mcp",
+"managed": false
+},
+{
+"name": "Rebrandly",
+"path": "/toolkits/rebrandly",
+"slug": "rebrandly",
+"managed": false
+},
+{
+"name": "Rebrandly MCP",
+"path": "/toolkits/rebrandly_mcp",
+"slug": "rebrandly_mcp",
+"managed": false
+},
+{
+"name": "Recraft MCP",
+"path": "/toolkits/recraft_mcp",
+"slug": "recraft_mcp",
+"managed": false
+},
+{
+"name": "Recruitee",
+"path": "/toolkits/recruitee",
+"slug": "recruitee",
+"managed": false
+},
+{
+"name": "Relay MCP",
+"path": "/toolkits/relay_mcp",
+"slug": "relay_mcp",
+"managed": false
+},
+{
+"name": "Reloadly",
+"path": "/toolkits/reloadly",
+"slug": "reloadly",
+"managed": false
+},
+{
+"name": "RenderForm MCP",
+"path": "/toolkits/renderform_mcp",
+"slug": "renderform_mcp",
+"managed": false
+},
+{
+"name": "Renderly MCP",
+"path": "/toolkits/renderly_mcp",
+"slug": "renderly_mcp",
+"managed": false
+},
+{
+"name": "replient.ai MCP",
+"path": "/toolkits/replient_ai_mcp",
+"slug": "replient_ai_mcp",
+"managed": false
+},
+{
+"name": "Resend MCP",
+"path": "/toolkits/resend_mcp",
+"slug": "resend_mcp",
+"managed": false
+},
+{
+"name": "Revelara MCP",
+"path": "/toolkits/revelara_mcp",
+"slug": "revelara_mcp",
+"managed": false
+},
+{
+"name": "Revid MCP",
+"path": "/toolkits/revid_mcp",
+"slug": "revid_mcp",
+"managed": false
+},
+{
+"name": "RevScope MCP",
+"path": "/toolkits/revscope_mcp",
+"slug": "revscope_mcp",
+"managed": false
+},
+{
+"name": "Right Suite MCP",
+"path": "/toolkits/right_suite_mcp",
+"slug": "right_suite_mcp",
+"managed": false
+},
+{
+"name": "Rillet",
+"path": "/toolkits/rillet",
+"slug": "rillet",
+"managed": false
+},
+{
+"name": "RingCentral",
+"path": "/toolkits/ring_central",
+"slug": "ring_central",
+"managed": false
+},
+{
+"name": "Rivul MCP",
+"path": "/toolkits/rivul_mcp",
+"slug": "rivul_mcp",
+"managed": false
+},
+{
+"name": "Rize MCP",
+"path": "/toolkits/rize_mcp",
+"slug": "rize_mcp",
+"managed": false
+},
+{
+"name": "Roam MCP",
+"path": "/toolkits/roam_mcp",
+"slug": "roam_mcp",
+"managed": false
+},
+{
+"name": "Roblox",
+"path": "/toolkits/roblox",
+"slug": "roblox",
+"managed": false
+},
+{
+"name": "Roboflow MCP",
+"path": "/toolkits/roboflow_mcp",
+"slug": "roboflow_mcp",
+"managed": false
+},
+{
+"name": "ROIC.AI Financial Data MCP",
+"path": "/toolkits/roic_ai_financial_data_mcp",
+"slug": "roic_ai_financial_data_mcp",
+"managed": false
+},
+{
+"name": "Rolev.ai Job Search MCP",
+"path": "/toolkits/rolev_ai_job_search_mcp",
+"slug": "rolev_ai_job_search_mcp",
+"managed": false
+},
+{
+"name": "Rootly MCP",
+"path": "/toolkits/rootly_mcp",
+"slug": "rootly_mcp",
+"managed": false
+},
+{
+"name": "Runway Dev MCP",
+"path": "/toolkits/runwayml_mcp",
+"slug": "runwayml_mcp",
+"managed": false
+},
+{
+"name": "SagBot MCP",
+"path": "/toolkits/sagbot_mcp",
+"slug": "sagbot_mcp",
+"managed": false
+},
+{
+"name": "Sage Intacct",
+"path": "/toolkits/sage_intacct",
+"slug": "sage_intacct",
+"managed": false
+},
+{
+"name": "Salescadia MCP",
+"path": "/toolkits/salescadia_mcp",
+"slug": "salescadia_mcp",
+"managed": false
+},
+{
+"name": "Salesforce Agentforce",
+"path": "/toolkits/salesforce_agentforce",
+"slug": "salesforce_agentforce",
+"managed": false
+},
+{
+"name": "Salesforce Data 360",
+"path": "/toolkits/salesforce_data_360",
+"slug": "salesforce_data_360",
+"managed": false
+},
+{
+"name": "Salesforce Service Cloud",
+"path": "/toolkits/salesforce_service_cloud",
+"slug": "salesforce_service_cloud",
+"managed": false
+},
+{
+"name": "Salespeak MCP",
+"path": "/toolkits/salespeak_mcp",
+"slug": "salespeak_mcp",
+"managed": false
+},
+{
+"name": "Sanity MCP",
+"path": "/toolkits/sanity_mcp",
+"slug": "sanity_mcp",
+"managed": false
+},
+{
+"name": "SAP Ariba",
+"path": "/toolkits/sap_ariba",
+"slug": "sap_ariba",
+"managed": false
+},
+{
+"name": "Saply MCP",
+"path": "/toolkits/saply_mcp",
+"slug": "saply_mcp",
+"managed": false
+},
+{
+"name": "Save This One MCP",
+"path": "/toolkits/savethisone_mcp",
+"slug": "savethisone_mcp",
+"managed": false
+},
+{
+"name": "SavedThat MCP",
+"path": "/toolkits/savedthat_mcp",
+"slug": "savedthat_mcp",
+"managed": false
+},
+{
+"name": "SavvyCal",
+"path": "/toolkits/savvycal",
+"slug": "savvycal",
+"managed": false
+},
+{
+"name": "Scheduleonce",
+"path": "/toolkits/scheduleonce",
+"slug": "scheduleonce",
+"managed": false
+},
+{
+"name": "Schedulin MCP",
+"path": "/toolkits/schedulin_mcp",
+"slug": "schedulin_mcp",
+"managed": false
+},
+{
+"name": "Scorecard MCP",
+"path": "/toolkits/scorecard_mcp",
+"slug": "scorecard_mcp",
+"managed": false
+},
+{
+"name": "ScoreStarling MCP",
+"path": "/toolkits/scorestarling_mcp",
+"slug": "scorestarling_mcp",
+"managed": false
+},
+{
+"name": "Screenies MCP",
+"path": "/toolkits/screenies_mcp",
+"slug": "screenies_mcp",
+"managed": false
+},
+{
+"name": "ScreenshotOne MCP",
+"path": "/toolkits/screenshotone_mcp",
+"slug": "screenshotone_mcp",
+"managed": false
+},
+{
+"name": "Search Atlas MCP",
+"path": "/toolkits/searchatlas_mcp",
+"slug": "searchatlas_mcp",
+"managed": false
+},
+{
+"name": "Search1API MCP",
+"path": "/toolkits/search1api_mcp",
+"slug": "search1api_mcp",
+"managed": false
+},
+{
+"name": "SearchAPI MCP",
+"path": "/toolkits/searchapi_mcp",
+"slug": "searchapi_mcp",
+"managed": false
+},
+{
+"name": "Sellfy MCP",
+"path": "/toolkits/sellfy_mcp",
+"slug": "sellfy_mcp",
+"managed": false
+},
+{
+"name": "Semrush MCP",
+"path": "/toolkits/semrush_mcp",
+"slug": "semrush_mcp",
+"managed": false
+},
+{
+"name": "Sendcove MCP",
+"path": "/toolkits/sendcove_mcp",
+"slug": "sendcove_mcp",
+"managed": false
+},
+{
+"name": "Sendloop",
+"path": "/toolkits/sendloop",
+"slug": "sendloop",
+"managed": false
+},
+{
+"name": "SendPulse",
+"path": "/toolkits/send_pulse",
+"slug": "send_pulse",
+"managed": false
+},
+{
+"name": "Sentry MCP",
+"path": "/toolkits/sentry_mcp",
+"slug": "sentry_mcp",
+"managed": false
+},
+{
+"name": "Serpstat MCP",
+"path": "/toolkits/serpstat_mcp",
+"slug": "serpstat_mcp",
+"managed": false
+},
+{
+"name": "ServiceM8 MCP",
+"path": "/toolkits/servicem8_mcp",
+"slug": "servicem8_mcp",
+"managed": false
+},
+{
+"name": "ServiceNow",
+"path": "/toolkits/servicenow",
+"slug": "servicenow",
+"managed": false
+},
+{
+"name": "ServiceTitan",
+"path": "/toolkits/servicetitan",
+"slug": "servicetitan",
+"managed": false
+},
+{
+"name": "SharePoint Graph",
+"path": "/toolkits/sharepoint_graph",
+"slug": "sharepoint_graph",
+"managed": false
+},
+{
+"name": "Shipeasy MCP",
+"path": "/toolkits/shipeasy_mcp",
+"slug": "shipeasy_mcp",
+"managed": false
+},
+{
+"name": "Shipfolio.ai MCP",
+"path": "/toolkits/shipfolio_ai_mcp",
+"slug": "shipfolio_ai_mcp",
+"managed": false
+},
+{
+"name": "Shopify",
+"path": "/toolkits/shopify",
+"slug": "shopify",
+"managed": false
+},
+{
+"name": "Shotlane MCP",
+"path": "/toolkits/shotlane_mcp",
+"slug": "shotlane_mcp",
+"managed": false
+},
+{
+"name": "Shutterstock",
+"path": "/toolkits/shutterstock",
+"slug": "shutterstock",
+"managed": false
+},
+{
+"name": "Sideshow MCP",
+"path": "/toolkits/sideshow_mcp",
+"slug": "sideshow_mcp",
+"managed": false
+},
+{
+"name": "Signal over Noise MCP",
+"path": "/toolkits/signal_over_noise_mcp",
+"slug": "signal_over_noise_mcp",
+"managed": false
+},
+{
+"name": "Signeasy",
+"path": "/toolkits/signeasy",
+"slug": "signeasy",
+"managed": false
+},
+{
+"name": "SignNow",
+"path": "/toolkits/sign_now",
+"slug": "sign_now",
+"managed": false
+},
+{
+"name": "SignWith MCP",
+"path": "/toolkits/signwith_mcp",
+"slug": "signwith_mcp",
+"managed": false
+},
+{
+"name": "Sim MCP",
+"path": "/toolkits/sim_mcp",
+"slug": "sim_mcp",
+"managed": false
+},
+{
+"name": "SimpleLocalize MCP",
+"path": "/toolkits/simplelocalize_mcp",
+"slug": "simplelocalize_mcp",
+"managed": false
+},
+{
+"name": "Simplescraper MCP",
+"path": "/toolkits/simplescraper_mcp",
+"slug": "simplescraper_mcp",
+"managed": false
+},
+{
+"name": "Simplio3D MCP",
+"path": "/toolkits/simplio3d_mcp",
+"slug": "simplio3d_mcp",
+"managed": false
+},
+{
+"name": "Simplo MCP",
+"path": "/toolkits/simplo_mcp",
+"slug": "simplo_mcp",
+"managed": false
+},
+{
+"name": "SingularityApp MCP",
+"path": "/toolkits/singularityapp_mcp",
+"slug": "singularityapp_mcp",
+"managed": false
+},
+{
+"name": "Sipwire MCP",
+"path": "/toolkits/sipwire_mcp",
+"slug": "sipwire_mcp",
+"managed": false
+},
+{
+"name": "Site24x7",
+"path": "/toolkits/site24x7",
+"slug": "site24x7",
+"managed": false
+},
+{
+"name": "Sitejar MCP",
+"path": "/toolkits/sitejar_mcp",
+"slug": "sitejar_mcp",
+"managed": false
+},
+{
+"name": "skilder MCP",
+"path": "/toolkits/skilder_mcp",
+"slug": "skilder_mcp",
+"managed": false
+},
+{
+"name": "SlashML MCP",
+"path": "/toolkits/slashml_mcp",
+"slug": "slashml_mcp",
+"managed": false
+},
+{
+"name": "Slite MCP",
+"path": "/toolkits/slite_mcp",
+"slug": "slite_mcp",
+"managed": false
+},
+{
+"name": "Smartsheet",
+"path": "/toolkits/smartsheet",
+"slug": "smartsheet",
+"managed": false
+},
+{
+"name": "SMB Listings MCP",
+"path": "/toolkits/smb_listings_mcp",
+"slug": "smb_listings_mcp",
+"managed": false
+},
+{
+"name": "Smokeball",
+"path": "/toolkits/smokeball",
+"slug": "smokeball",
+"managed": false
+},
+{
+"name": "Snapchat",
+"path": "/toolkits/snapchat",
+"slug": "snapchat",
+"managed": false
+},
+{
+"name": "SnapRender MCP",
+"path": "/toolkits/snaprender_mcp",
+"slug": "snaprender_mcp",
+"managed": false
+},
+{
+"name": "Snitcher MCP",
+"path": "/toolkits/snitcher_mcp",
+"slug": "snitcher_mcp",
+"managed": false
+},
+{
+"name": "Snowflake",
+"path": "/toolkits/snowflake",
+"slug": "snowflake",
+"managed": false
+},
+{
+"name": "Snyk",
+"path": "/toolkits/snyk",
+"slug": "snyk",
+"managed": false
+},
+{
+"name": "Sophos Central",
+"path": "/toolkits/sophos_central",
+"slug": "sophos_central",
+"managed": false
+},
+{
+"name": "Soundcloud",
+"path": "/toolkits/soundcloud",
+"slug": "soundcloud",
+"managed": false
+},
+{
+"name": "Space Context MCP",
+"path": "/toolkits/space_context_mcp",
+"slug": "space_context_mcp",
+"managed": false
+},
+{
+"name": "Spider MCP",
+"path": "/toolkits/spider_mcp",
+"slug": "spider_mcp",
+"managed": false
+},
+{
+"name": "Splice MCP",
+"path": "/toolkits/splice_mcp",
+"slug": "splice_mcp",
+"managed": false
+},
+{
+"name": "splitforms MCP",
+"path": "/toolkits/splitforms_mcp",
+"slug": "splitforms_mcp",
+"managed": false
+},
+{
+"name": "Spotify",
+"path": "/toolkits/spotify",
+"slug": "spotify",
+"managed": false
+},
+{
+"name": "Spreaker",
+"path": "/toolkits/spreaker",
+"slug": "spreaker",
+"managed": false
+},
+{
+"name": "Spreo MCP",
+"path": "/toolkits/spreo_mcp",
+"slug": "spreo_mcp",
+"managed": false
+},
+{
+"name": "Sprout Social",
+"path": "/toolkits/sprout_social",
+"slug": "sprout_social",
+"managed": false
+},
+{
+"name": "Squarespace",
+"path": "/toolkits/squarespace",
+"slug": "squarespace",
+"managed": false
+},
+{
+"name": "Starcovery MCP",
+"path": "/toolkits/starcovery_mcp",
+"slug": "starcovery_mcp",
+"managed": false
+},
+{
+"name": "StarHunt MCP",
+"path": "/toolkits/getstarhunt_mcp",
+"slug": "getstarhunt_mcp",
+"managed": false
+},
+{
+"name": "Statable MCP",
+"path": "/toolkits/statable_mcp",
+"slug": "statable_mcp",
+"managed": false
+},
+{
+"name": "Statsig MCP",
+"path": "/toolkits/statsig_mcp",
+"slug": "statsig_mcp",
+"managed": false
+},
+{
+"name": "Steep MCP",
+"path": "/toolkits/steep_mcp",
+"slug": "steep_mcp",
+"managed": false
+},
+{
+"name": "Stellar MCP",
+"path": "/toolkits/stellar_mcp",
+"slug": "stellar_mcp",
+"managed": false
+},
+{
+"name": "StemConsole MCP",
+"path": "/toolkits/stemconsole_mcp",
+"slug": "stemconsole_mcp",
+"managed": false
+},
+{
+"name": "Storyblok",
+"path": "/toolkits/storyblok",
+"slug": "storyblok",
+"managed": false
+},
+{
+"name": "StrawPoll MCP",
+"path": "/toolkits/strawpoll_mcp",
+"slug": "strawpoll_mcp",
+"managed": false
+},
+{
+"name": "Stripe MCP",
+"path": "/toolkits/stripe_mcp",
+"slug": "stripe_mcp",
+"managed": false
+},
+{
+"name": "Stytch MCP",
+"path": "/toolkits/stytch_mcp",
+"slug": "stytch_mcp",
+"managed": false
+},
+{
+"name": "Sublime MCP",
+"path": "/toolkits/sublime_mcp",
+"slug": "sublime_mcp",
+"managed": false
+},
+{
+"name": "Submagic MCP",
+"path": "/toolkits/submagic_mcp",
+"slug": "submagic_mcp",
+"managed": false
+},
+{
+"name": "Suno MCP",
+"path": "/toolkits/suno_mcp",
+"slug": "suno_mcp",
+"managed": false
+},
+{
+"name": "Supabase MCP",
+"path": "/toolkits/supabase_mcp",
+"slug": "supabase_mcp",
+"managed": false
+},
+{
+"name": "Supabase Read MCP",
+"path": "/toolkits/supabase_read_mcp",
+"slug": "supabase_read_mcp",
+"managed": false
+},
+{
+"name": "Supadata MCP",
+"path": "/toolkits/supadata_mcp",
+"slug": "supadata_mcp",
+"managed": false
+},
+{
+"name": "Superhuman Docs MCP",
+"path": "/toolkits/superhuman_docs_mcp",
+"slug": "superhuman_docs_mcp",
+"managed": false
+},
+{
+"name": "Supermatter MCP",
+"path": "/toolkits/supermatter_mcp",
+"slug": "supermatter_mcp",
+"managed": false
+},
+{
+"name": "Superscale MCP",
+"path": "/toolkits/superscale_mcp",
+"slug": "superscale_mcp",
+"managed": false
+},
+{
+"name": "SurveyFlip MCP",
+"path": "/toolkits/surveyflip_mcp",
+"slug": "surveyflip_mcp",
+"managed": false
+},
+{
+"name": "SurveyMonkey",
+"path": "/toolkits/survey_monkey",
+"slug": "survey_monkey",
+"managed": false
+},
+{
+"name": "Survicate MCP",
+"path": "/toolkits/survicate_mcp",
+"slug": "survicate_mcp",
+"managed": false
+},
+{
+"name": "SVG Me MCP",
+"path": "/toolkits/svg_me_mcp",
+"slug": "svg_me_mcp",
+"managed": false
+},
+{
+"name": "Switchbooks MCP",
+"path": "/toolkits/switchbooks_mcp",
+"slug": "switchbooks_mcp",
+"managed": false
+},
+{
+"name": "Synthesize Bio MCP",
+"path": "/toolkits/synthesize_bio_mcp",
+"slug": "synthesize_bio_mcp",
+"managed": false
+},
+{
+"name": "t0ggles MCP",
+"path": "/toolkits/t0ggles_mcp",
+"slug": "t0ggles_mcp",
+"managed": false
+},
+{
+"name": "Tactiq MCP",
+"path": "/toolkits/tactiq_mcp",
+"slug": "tactiq_mcp",
+"managed": false
+},
+{
+"name": "Talkdesk",
+"path": "/toolkits/talkdesk",
+"slug": "talkdesk",
+"managed": false
+},
+{
+"name": "Tally",
+"path": "/toolkits/tally",
+"slug": "tally",
+"managed": false
+},
+{
+"name": "Tally MCP",
+"path": "/toolkits/tally_mcp",
+"slug": "tally_mcp",
+"managed": false
+},
+{
+"name": "Tamloot MCP",
+"path": "/toolkits/tamloot_mcp",
+"slug": "tamloot_mcp",
+"managed": false
+},
+{
+"name": "Taskaid MCP",
+"path": "/toolkits/taskaid_mcp",
+"slug": "taskaid_mcp",
+"managed": false
+},
+{
+"name": "Tavily MCP",
+"path": "/toolkits/tavily_mcp",
+"slug": "tavily_mcp",
+"managed": false
+},
+{
+"name": "Teable MCP",
+"path": "/toolkits/teableai_mcp",
+"slug": "teableai_mcp",
+"managed": false
+},
+{
+"name": "Teamleader Focus",
+"path": "/toolkits/teamleader",
+"slug": "teamleader",
+"managed": false
+},
+{
+"name": "Telltale MCP",
+"path": "/toolkits/telltale_mcp",
+"slug": "telltale_mcp",
+"managed": false
+},
+{
+"name": "Templated MCP",
+"path": "/toolkits/templated_mcp",
+"slug": "templated_mcp",
+"managed": false
+},
+{
+"name": "Thanks.io MCP",
+"path": "/toolkits/thanks_io_mcp",
+"slug": "thanks_io_mcp",
+"managed": false
+},
+{
+"name": "The Drive AI MCP",
+"path": "/toolkits/the_drive_ai_mcp",
+"slug": "the_drive_ai_mcp",
+"managed": false
+},
+{
+"name": "TheirStack MCP",
+"path": "/toolkits/theirstack_mcp",
+"slug": "theirstack_mcp",
+"managed": false
+},
+{
+"name": "ThinkUI MCP",
+"path": "/toolkits/thinkui_mcp",
+"slug": "thinkui_mcp",
+"managed": false
+},
+{
+"name": "ThoughtSpot Spotter MCP",
+"path": "/toolkits/thoughtspot_spotter_mcp",
+"slug": "thoughtspot_spotter_mcp",
+"managed": false
+},
+{
+"name": "Thrave MCP",
+"path": "/toolkits/thrave_mcp",
+"slug": "thrave_mcp",
+"managed": false
+},
+{
+"name": "Threads",
+"path": "/toolkits/threads",
+"slug": "threads",
+"managed": false
+},
+{
+"name": "ThunderPhone MCP",
+"path": "/toolkits/thunderphone_mcp",
+"slug": "thunderphone_mcp",
+"managed": false
+},
+{
+"name": "Thunders MCP",
+"path": "/toolkits/thunders_mcp",
+"slug": "thunders_mcp",
+"managed": false
+},
+{
+"name": "Ticket Tailor MCP",
+"path": "/toolkits/ticket_tailor_mcp",
+"slug": "ticket_tailor_mcp",
+"managed": false
+},
+{
+"name": "Ticketdesk AI MCP",
+"path": "/toolkits/ticketdesk_mcp",
+"slug": "ticketdesk_mcp",
+"managed": false
+},
+{
+"name": "TickTick MCP",
+"path": "/toolkits/ticktick_mcp",
+"slug": "ticktick_mcp",
+"managed": false
+},
+{
+"name": "TIDAL",
+"path": "/toolkits/tidal",
+"slug": "tidal",
+"managed": false
+},
+{
+"name": "TidyCal",
+"path": "/toolkits/tidycal",
+"slug": "tidycal",
+"managed": false
+},
+{
+"name": "TinyFish MCP",
+"path": "/toolkits/tinyfish_mcp",
+"slug": "tinyfish_mcp",
+"managed": false
+},
+{
+"name": "Tipalti",
+"path": "/toolkits/tipalti",
+"slug": "tipalti",
+"managed": false
+},
+{
+"name": "TODOforAI MCP",
+"path": "/toolkits/todoforai_mcp",
+"slug": "todoforai_mcp",
+"managed": false
+},
+{
+"name": "Todoist MCP",
+"path": "/toolkits/todoist_mcp",
+"slug": "todoist_mcp",
+"managed": false
+},
+{
+"name": "Tokenomat MCP",
+"path": "/toolkits/tokenomat_mcp",
+"slug": "tokenomat_mcp",
+"managed": false
+},
+{
+"name": "Toneden",
+"path": "/toolkits/toneden",
+"slug": "toneden",
+"managed": false
+},
+{
+"name": "Transifex MCP",
+"path": "/toolkits/transifex_mcp",
+"slug": "transifex_mcp",
+"managed": false
+},
+{
+"name": "Transloadit MCP",
+"path": "/toolkits/transloadit_mcp",
+"slug": "transloadit_mcp",
+"managed": false
+},
+{
+"name": "Trello MCP",
+"path": "/toolkits/trello_mcp",
+"slug": "trello_mcp",
+"managed": false
+},
+{
+"name": "Trellus MCP",
+"path": "/toolkits/trellus_mcp",
+"slug": "trellus_mcp",
+"managed": false
+},
+{
+"name": "TribuJus MCP",
+"path": "/toolkits/tribujus_mcp",
+"slug": "tribujus_mcp",
+"managed": false
+},
+{
+"name": "TriNet",
+"path": "/toolkits/trinet",
+"slug": "trinet",
+"managed": false
+},
+{
+"name": "Triple Whale",
+"path": "/toolkits/triple_whale",
+"slug": "triple_whale",
+"managed": false
+},
+{
+"name": "TrueList MCP",
+"path": "/toolkits/truelist_mcp",
+"slug": "truelist_mcp",
+"managed": false
+},
+{
+"name": "TruthScan MCP",
+"path": "/toolkits/truthscan_mcp",
+"slug": "truthscan_mcp",
+"managed": false
+},
+{
+"name": "Twelve Data MCP",
+"path": "/toolkits/twelve_data_mcp",
+"slug": "twelve_data_mcp",
+"managed": false
+},
+{
+"name": "Twilio",
+"path": "/toolkits/twilio",
+"slug": "twilio",
+"managed": false
+},
+{
+"name": "Twistly MCP",
+"path": "/toolkits/twistly_mcp",
+"slug": "twistly_mcp",
+"managed": false
+},
+{
+"name": "Twitter",
+"path": "/toolkits/twitter",
+"slug": "twitter",
+"managed": false
+},
+{
+"name": "Typeform MCP",
+"path": "/toolkits/typeform_mcp",
+"slug": "typeform_mcp",
+"managed": false
+},
+{
+"name": "Typefully MCP",
+"path": "/toolkits/typefully_mcp",
+"slug": "typefully_mcp",
+"managed": false
+},
+{
+"name": "Uku MCP",
+"path": "/toolkits/uku_mcp",
+"slug": "uku_mcp",
+"managed": false
+},
+{
+"name": "Unbounce MCP",
+"path": "/toolkits/unbounce_mcp",
+"slug": "unbounce_mcp",
+"managed": false
+},
+{
+"name": "Undercart MCP",
+"path": "/toolkits/undercart_mcp",
+"slug": "undercart_mcp",
+"managed": false
+},
+{
+"name": "Universe",
+"path": "/toolkits/universe",
+"slug": "universe",
+"managed": false
+},
+{
+"name": "Unkey MCP",
+"path": "/toolkits/unkey_mcp",
+"slug": "unkey_mcp",
+"managed": false
+},
+{
+"name": "Unsplash",
+"path": "/toolkits/unsplash",
+"slug": "unsplash",
+"managed": false
+},
+{
+"name": "Unstoppable Domains MCP",
+"path": "/toolkits/unstoppabledomains_mcp",
+"slug": "unstoppabledomains_mcp",
+"managed": false
+},
+{
+"name": "Upload-Post MCP",
+"path": "/toolkits/upload_post_mcp",
+"slug": "upload_post_mcp",
+"managed": false
+},
+{
+"name": "Upstash MCP",
+"path": "/toolkits/upstash_mcp",
+"slug": "upstash_mcp",
+"managed": false
+},
+{
+"name": "UptimeRobot MCP",
+"path": "/toolkits/uptimerobot_mcp",
+"slug": "uptimerobot_mcp",
+"managed": false
+},
+{
+"name": "Useful Work MCP",
+"path": "/toolkits/useful_work_mcp",
+"slug": "useful_work_mcp",
+"managed": false
+},
+{
+"name": "UserJot MCP",
+"path": "/toolkits/userjot_mcp",
+"slug": "userjot_mcp",
+"managed": false
+},
+{
+"name": "Vamo Talent MCP",
+"path": "/toolkits/vamotalent_mcp",
+"slug": "vamotalent_mcp",
+"managed": false
+},
+{
+"name": "Vantage MCP",
+"path": "/toolkits/vantage_mcp",
+"slug": "vantage_mcp",
+"managed": false
+},
+{
+"name": "Vapi MCP",
+"path": "/toolkits/vapi_mcp",
+"slug": "vapi_mcp",
+"managed": false
+},
+{
+"name": "VEED MCP",
+"path": "/toolkits/veed_mcp",
+"slug": "veed_mcp",
+"managed": false
+},
+{
+"name": "Veltake Design MCP",
+"path": "/toolkits/veltake_design_mcp",
+"slug": "veltake_design_mcp",
+"managed": false
+},
+{
+"name": "Veltake Studio MCP",
+"path": "/toolkits/veltake_studio_mcp",
+"slug": "veltake_studio_mcp",
+"managed": false
+},
+{
+"name": "Venngage MCP",
+"path": "/toolkits/venngage_mcp",
+"slug": "venngage_mcp",
+"managed": false
+},
+{
+"name": "Vercel",
+"path": "/toolkits/vercel",
+"slug": "vercel",
+"managed": false
+},
+{
+"name": "Vercel MCP",
+"path": "/toolkits/vercel_mcp",
+"slug": "vercel_mcp",
+"managed": false
+},
+{
+"name": "VeriActa MCP",
+"path": "/toolkits/veriacta_mcp",
+"slug": "veriacta_mcp",
+"managed": false
+},
+{
+"name": "Verli MCP",
+"path": "/toolkits/verli_mcp",
+"slug": "verli_mcp",
+"managed": false
+},
+{
+"name": "Vertical AI MCP",
+"path": "/toolkits/vertical_ai_mcp",
+"slug": "vertical_ai_mcp",
+"managed": false
+},
+{
+"name": "Vibe",
+"path": "/toolkits/vibe",
+"slug": "vibe",
+"managed": false
+},
+{
+"name": "Vibe Prospecting MCP",
+"path": "/toolkits/vibe_prospecting_mcp",
+"slug": "vibe_prospecting_mcp",
+"managed": false
+},
+{
+"name": "VIBEPOST MCP",
+"path": "/toolkits/vibepost_mcp",
+"slug": "vibepost_mcp",
+"managed": false
+},
+{
+"name": "VideoDB MCP",
+"path": "/toolkits/videodb_mcp",
+"slug": "videodb_mcp",
+"managed": false
+},
+{
+"name": "vidIQ MCP",
+"path": "/toolkits/vidiq_mcp",
+"slug": "vidiq_mcp",
+"managed": false
+},
+{
+"name": "ViewMax MCP",
+"path": "/toolkits/viewmax_mcp",
+"slug": "viewmax_mcp",
+"managed": false
+},
+{
+"name": "Vimeo",
+"path": "/toolkits/vimeo",
+"slug": "vimeo",
+"managed": false
+},
+{
+"name": "VirusTotal MCP",
+"path": "/toolkits/virustotal_mcp",
+"slug": "virustotal_mcp",
+"managed": false
+},
+{
+"name": "VoiceFinder MCP",
+"path": "/toolkits/voicefinder_mcp",
+"slug": "voicefinder_mcp",
+"managed": false
+},
+{
+"name": "Voicenotes MCP",
+"path": "/toolkits/voicenotes_mcp",
+"slug": "voicenotes_mcp",
+"managed": false
+},
+{
+"name": "Vonage Business Communications",
+"path": "/toolkits/vonage_business_communications",
+"slug": "vonage_business_communications",
+"managed": false
+},
+{
+"name": "Wachete MCP",
+"path": "/toolkits/wachete_mcp",
+"slug": "wachete_mcp",
+"managed": false
+},
+{
+"name": "Walter Writes MCP",
+"path": "/toolkits/walter_writes_mcp",
+"slug": "walter_writes_mcp",
+"managed": false
+},
+{
+"name": "WaterrAI MCP",
+"path": "/toolkits/api_waterr_ai_mcp",
+"slug": "api_waterr_ai_mcp",
+"managed": false
+},
+{
+"name": "Webcite MCP",
+"path": "/toolkits/webcite_mcp",
+"slug": "webcite_mcp",
+"managed": false
+},
+{
+"name": "Webex Calling",
+"path": "/toolkits/webex_calling",
+"slug": "webex_calling",
+"managed": false
+},
+{
+"name": "Webex Contact Center",
+"path": "/toolkits/webex_contact_center",
+"slug": "webex_contact_center",
+"managed": false
+},
+{
+"name": "Webflow",
+"path": "/toolkits/webflow",
+"slug": "webflow",
+"managed": false
+},
+{
+"name": "Webflow MCP",
+"path": "/toolkits/webflow_mcp",
+"slug": "webflow_mcp",
+"managed": false
+},
+{
+"name": "WebScraping.AI MCP",
+"path": "/toolkits/webscraping_ai_mcp",
+"slug": "webscraping_ai_mcp",
+"managed": false
+},
+{
+"name": "Webshare MCP",
+"path": "/toolkits/webshare_mcp",
+"slug": "webshare_mcp",
+"managed": false
+},
+{
+"name": "Wellness Project MCP",
+"path": "/toolkits/wellness_project_mcp",
+"slug": "wellness_project_mcp",
+"managed": false
+},
+{
+"name": "Whimsical MCP",
+"path": "/toolkits/whimsical_mcp",
+"slug": "whimsical_mcp",
+"managed": false
+},
+{
+"name": "Whooshly MCP",
+"path": "/toolkits/whooshly_mcp",
+"slug": "whooshly_mcp",
+"managed": false
+},
+{
+"name": "Whop",
+"path": "/toolkits/whop",
+"slug": "whop",
+"managed": false
+},
+{
+"name": "WildApricot",
+"path": "/toolkits/wild_apricot",
+"slug": "wild_apricot",
+"managed": false
+},
+{
+"name": "Wispr Flow MCP",
+"path": "/toolkits/wispr_flow_mcp",
+"slug": "wispr_flow_mcp",
+"managed": false
+},
+{
+"name": "Wix",
+"path": "/toolkits/wix",
+"slug": "wix",
+"managed": false
+},
+{
+"name": "Wix MCP",
+"path": "/toolkits/wix_mcp",
+"slug": "wix_mcp",
+"managed": false
+},
+{
+"name": "Wonder MCP",
+"path": "/toolkits/wonder_mcp",
+"slug": "wonder_mcp",
+"managed": false
+},
+{
+"name": "Wonderchat MCP",
+"path": "/toolkits/wonderchat_mcp",
+"slug": "wonderchat_mcp",
+"managed": false
+},
+{
+"name": "WoopSocial MCP",
+"path": "/toolkits/woopsocial_mcp",
+"slug": "woopsocial_mcp",
+"managed": false
+},
+{
+"name": "WordPress.com",
+"path": "/toolkits/wordpress_com",
+"slug": "wordpress_com",
+"managed": false
+},
+{
+"name": "Workable",
+"path": "/toolkits/workable",
+"slug": "workable",
+"managed": false
+},
+{
+"name": "Workday",
+"path": "/toolkits/workday",
+"slug": "workday",
+"managed": false
+},
+{
+"name": "Workday Adaptive Planning",
+"path": "/toolkits/workday_adaptive_planning",
+"slug": "workday_adaptive_planning",
+"managed": false
+},
+{
+"name": "WorkOS MCP",
+"path": "/toolkits/workos_mcp",
+"slug": "workos_mcp",
+"managed": false
+},
+{
+"name": "Writingmate MCP",
+"path": "/toolkits/writingmate_mcp",
+"slug": "writingmate_mcp",
+"managed": false
+},
+{
+"name": "X MCP",
+"path": "/toolkits/x_mcp",
+"slug": "x_mcp",
+"managed": false
+},
+{
+"name": "Xentropy MCP",
+"path": "/toolkits/xentropy_mcp",
+"slug": "xentropy_mcp",
+"managed": false
+},
+{
+"name": "Xero",
+"path": "/toolkits/xero",
+"slug": "xero",
+"managed": false
+},
+{
+"name": "Youvik MCP",
+"path": "/toolkits/youvik_mcp",
+"slug": "youvik_mcp",
+"managed": false
+},
+{
+"name": "Zabio MCP",
+"path": "/toolkits/zabio_mcp",
+"slug": "zabio_mcp",
+"managed": false
+},
+{
+"name": "Zavus MCP",
+"path": "/toolkits/zavus_mcp",
+"slug": "zavus_mcp",
+"managed": false
+},
+{
+"name": "Zelt",
+"path": "/toolkits/zelt",
+"slug": "zelt",
+"managed": false
+},
+{
+"name": "Zernio MCP",
+"path": "/toolkits/zernio_mcp",
+"slug": "zernio_mcp",
+"managed": false
+},
+{
+"name": "Zoho FSM",
+"path": "/toolkits/zoho_fsm",
+"slug": "zoho_fsm",
+"managed": false
+},
+{
+"name": "Zoom Contact Center",
+"path": "/toolkits/zoom_contact_center",
+"slug": "zoom_contact_center",
+"managed": false
+},
+{
+"name": "Zoom Phone",
+"path": "/toolkits/zoom_phone",
+"slug": "zoom_phone",
+"managed": false
+},
+{
+"name": "Zoom Team Chat",
+"path": "/toolkits/zoom_chat",
+"slug": "zoom_chat",
+"managed": false
+},
+{
+"name": "Zoominfo",
+"path": "/toolkits/zoominfo",
+"slug": "zoominfo",
+"managed": false
+}
+]
+}

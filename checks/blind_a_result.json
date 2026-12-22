@@ -1,0 +1,142 @@
+[
+ {
+  "id": "github-01",
+  "result": "confirmed",
+  "why": "The page says this, qualified with 'In general'.",
+  "better_wording": null,
+  "quote": "In general, GitHub Apps are preferred over OAuth apps."
+ },
+ {
+  "id": "github-12",
+  "result": "confirmed",
+  "why": "The page states this for newly created organizations and adds that owners can disable the restrictions.",
+  "better_wording": null,
+  "quote": "When you create a new organization, OAuth app access restrictions are enabled by default."
+ },
+ {
+  "id": "github-13",
+  "result": "partly",
+  "why": "The public-only limit is stated for organizations with OAuth app access restrictions; without them the app is automatically authorized for the organization's resources.",
+  "better_wording": "When an organization with OAuth app access restrictions enabled has not approved the app, the app can only access that organization's public resources.",
+  "quote": "For organizations without OAuth app access restrictions, the application will automatically be authorized"
+ },
+ {
+  "id": "github-15",
+  "result": "partly",
+  "why": "The page limits the change to GitHub.com and says GitHub Enterprise Server instances may not yet support expiring tokens.",
+  "better_wording": "From 5 January 2027, newly registered OAuth apps on GitHub.com will only support expiring user access tokens.",
+  "quote": "newly registered GitHub Apps and OAuth apps on GitHub.com will only support"
+ },
+ {
+  "id": "github-16",
+  "result": "confirmed",
+  "why": "The page gives exactly these two lifetimes for expiring tokens.",
+  "better_wording": null,
+  "quote": "access token expires after eight hours, and the refresh token expires after six"
+ },
+ {
+  "id": "gmail-05",
+  "result": "partly",
+  "why": "Apps requesting only name, email address and profile scopes (including Sign in with Google) are exempt from the seven-day expiry.",
+  "better_wording": "In Testing, a test user's authorization, including any refresh token, expires seven days after consent, unless the app requests only name, email address and profile scopes.",
+  "quote": "their authorizations will not expire after 7 days"
+ },
+ {
+  "id": "gmail-06",
+  "result": "confirmed",
+  "why": "The page says the cap lasts the project's lifetime and cannot be reset, though quotas might be adjusted for specific apps and the cap does not apply when only approved scopes are requested.",
+  "better_wording": null,
+  "quote": "The user cap applies over the entire lifetime of the project"
+ },
+ {
+  "id": "gmail-12",
+  "result": "confirmed",
+  "why": "The body text matches, although the summary box on the same page says brand verification typically takes 2-3 business days.",
+  "better_wording": null,
+  "quote": "automated brand verification process typically takes a few minutes"
+ },
+ {
+  "id": "gmail-13",
+  "result": "confirmed",
+  "why": "The table gives 10 business days and says estimates are not guaranteed and vary with developer responsiveness.",
+  "better_wording": null,
+  "quote": "these estimates are not guaranteed and will vary based on developer responsiveness"
+ },
+ {
+  "id": "gmail-14",
+  "result": "confirmed",
+  "why": "The table gives 6 weeks with the same not-guaranteed footnote.",
+  "better_wording": null,
+  "quote": "these estimates are not guaranteed and will vary based on developer responsiveness"
+ },
+ {
+  "id": "gmail-17",
+  "result": "partly",
+  "why": "The claim drops the page's exceptions (such as personal use, testing and internal use), and the page mostly specifies a third-party server.",
+  "better_wording": "A restricted-scope app that can access the data from or through a third-party server must pass a security assessment, unless it qualifies for an exception such as personal, testing or internal use.",
+  "quote": "Exceptions to verification requirements include personal use, development/testing/staging environments"
+ },
+ {
+  "id": "gmail-20",
+  "result": "confirmed",
+  "why": "The page says this for keeping access to verified restricted scopes, within its section on apps that need a security assessment.",
+  "better_wording": null,
+  "quote": "at least every 12 months after your assessor's Letter of Assessment"
+ },
+ {
+  "id": "gmail-28",
+  "result": "confirmed",
+  "why": "The page states the requirement for external AI agents or similar tools, and also says direct REST callers are limited to Standard Tier quotas.",
+  "better_wording": null,
+  "quote": "External AI agents or similar access tools accessing Google Workspace data must use"
+ },
+ {
+  "id": "linkedin-04",
+  "result": "confirmed",
+  "why": "The page says the super admin has 30 days to verify the app with the unique URL.",
+  "better_wording": null,
+  "quote": "Your Page super admin has 30 days to verify the app"
+ },
+ {
+  "id": "linkedin-10",
+  "result": "confirmed",
+  "why": "The page says this, prefaced by 'At this time'.",
+  "better_wording": null,
+  "quote": "only available to registered legal organizations for commercial use cases only."
+ },
+ {
+  "id": "linkedin-16",
+  "result": "confirmed",
+  "why": "The page gives up to 30 business days for the Advertising API Standard tier request.",
+  "better_wording": null,
+  "quote": "The review process can take up to 30 business days"
+ },
+ {
+  "id": "linkedin-18",
+  "result": "confirmed",
+  "why": "The vendor page says this, although its own FAQ also gives 10-20 days.",
+  "better_wording": null,
+  "quote": "commonly takes one to four weeks"
+ },
+ {
+  "id": "linkedin-19",
+  "result": "confirmed",
+  "why": "The developer reports this, but describes the product under review as 'Share on LinkedIn', not Community Management.",
+  "better_wording": null,
+  "quote": "submitted, and waited two weeks"
+ },
+ {
+  "id": "linkedin-21",
+  "result": "confirmed",
+  "why": "The page says a rejected applicant must create a new app and cannot re-apply with the existing one.",
+  "better_wording": null,
+  "quote": "You won't be able to re-apply for Development tier access"
+ },
+ {
+  "id": "linkedin-27",
+  "result": "confirmed",
+  "why": "The clause is there, subject to 'except as expressly set forth herein' and to vetted-program Additional Terms controlling on conflict; the terms were last revised in December 2022.",
+  "better_wording": null,
+  "quote": "Use the Content or the APIs to automate posting on the LinkedIn Services."
+ }
+]

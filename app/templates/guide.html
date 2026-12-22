@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% from "_strip.html" import strip %}
+{% macro ev(l) %}{% if l %}<span class="cites">{% for i in l %}<a href="#{{ i }}" class="cite {{ C[i].label }}" title="{{ LABELS[C[i].label] }}: {{ C[i].claim }}">{{ order[i] }}</a>{% endfor %}</span>{% else %}<span class="tag estimate">Our estimate</span>{% endif %}{% endmacro %}
+{% block title %}{{ g.app }} OAuth app setup and approval · Greenlit{% endblock %}{% block desc %}{{ G.headline }}{% endblock %}
+{% block main %}<article class="guide"><div class="lead">
+{% if g.kind == 'live' %}<p class="banner">Agent-generated, not reviewed by a person. Check the sources before you rely on it.</p>{% endif %}
+<h1>{{ g.app }}</h1><p class="headline">{{ G.headline }}</p>
+<p class="tools"><button data-copy="link">Copy link</button><a href="/g/{{ g.slug }}.md">Markdown for agents</a><span>Checked {{ g.checked }}</span></p></div>
+<section class="verdict">{{ strip(G.test, "Test with your own account") }}{{ strip(G.launch, "Launch to real users") }}<p class="hint">The time scale is stretched: each mark is a much bigger jump than the last. The striped part is the range.</p>
+<p class="big"><b>Biggest likely blocker</b> {{ G.biggest_blocker }} {{ ev(G.biggest_blocker_evidence) }}</p>
+<p class="big next"><b>Do this next</b> {{ G.next_action }}</p></section>
+<section><h2>Do you need your own app?</h2>
+<p>{% if g.directory.status == 'managed' %}<b>Not necessarily.</b> <a href="{{ g.directory.url }}">Composio already provides an OAuth app for {{ g.directory.name }}</a>.
+{% elif g.directory.status == 'bring_your_own' %}<b>Yes, with Composio you do.</b> Its directory lists <a href="{{ g.directory.url }}">{{ g.directory.name }}</a> as "bring your own OAuth app".
+{% else %}<b>Yes.</b> <a href="{{ g.directory.url }}">Composio's directory</a> has no OAuth entry under this name.{% endif %} <small>Directory copied {{ g.directory.fetched }}.</small></p><p>{{ G.own_app_advice }}</p></section>
+<section><h2>Before you start</h2><ul class="plainlist">{% for p in G.prerequisites %}<li><b>{{ p.item }}</b> <span class="stage">{{ 'To test' if p.needed_for == 'test' else 'To launch' }}</span><br>{{ p.why }} {{ ev(p.evidence) }}</li>{% endfor %}</ul></section>
+<section><h2>Steps</h2>{% for st, name in (('test','Get it working with your own account'),('launch','Open it to real users')) %}{% set some = G.steps|selectattr('stage','equalto',st)|list %}{% if some %}<h3>{{ name }}</h3><ol class="steps"{% if st == 'launch' %} style="counter-reset:s {{ G.steps|selectattr('stage','equalto','test')|list|length }}"{% endif %}>
+{% for s in some %}<li><div><span class="who {{ s.who }}">{{ WHO[s.who] }}</span><h4>{{ s.title }}</h4><p>{{ s.detail }} {{ ev(s.evidence) }}</p>{% if s.link|web %}<p><a href="{{ s.link }}" rel="nofollow noopener">Open {{ s.link|host }}</a></p>{% endif %}</div></li>{% endfor %}</ol>{% endif %}{% endfor %}</section>
+<section><h2>Approval</h2><p><b>What triggers it.</b> {{ G.approval_trigger.text }} {{ ev(G.approval_trigger.evidence) }}</p><p><b>How long it takes.</b> {{ G.launch.wait_text }} {% if G.launch.wait_source == 'not_stated' %}<span class="tag unknown">Unknown</span>{% else %}{{ ev(G.launch.evidence) }}{% endif %}</p>
+<h3>What to submit</h3>{% if G.approval_submit %}<ul>{% for i in G.approval_submit %}<li>{{ i.text }} {{ ev(i.evidence) }}</li>{% endfor %}</ul>{% else %}<p>We found nothing you need to submit.</p>{% endif %}
+<h3>Why apps get rejected</h3>{% if G.approval_rejections %}<ul>{% for i in G.approval_rejections %}<li>{{ i.text }} {{ ev(i.evidence) }}</li>{% endfor %}</ul>{% else %}<p>We found no published reasons.</p>{% endif %}</section>
+<section><h2>If you get stuck</h2><dl class="stuck">{% for b in G.blockers %}<div><dt>{{ b.see }}</dt><dd>{{ b.do }} {{ ev(b.evidence) }}{% if b.contact %}<br><small>Contact: {{ b.contact }}</small>{% endif %}</dd></div>{% endfor %}</dl>
+<h3>Message you can send</h3><div class="msg"><p><small>To: {{ G.message.send_to }}<br>Subject: {{ G.message.subject }}</small></p><div id="msg">{{ G.message.body }}</div><button data-copy="msg">Copy message</button></div></section>
+<section><h2>What we couldn't establish</h2>{% if G.unknowns %}<ul>{% for u in G.unknowns %}<li>{{ u }}</li>{% endfor %}</ul>{% else %}<p>Nothing left open.</p>{% endif %}
+{% if g.attempt %}<h3>What we tried ourselves</h3><p>{{ g.attempt }}</p>{% endif %}</section>
+<section><h2>Evidence</h2><p class="hint">For each source, our code reopened the page and looked for the quoted words.</p><ol class="evidence">{% for c in g.claims %}<li id="{{ c.id }}"><span class="tag {{ c.label }}">{{ LABELS[c.label] }}</span> {{ c.claim }}{% if c.quote %}<q>{{ c.quote }}</q>{% endif %}
+<small>{% if c.url|web %}<a href="{{ c.url }}" rel="nofollow noopener">{{ c.url|host }}</a> · {% endif %}{{ {'found':'Quote found on the page','found_in_browser':'Quote found on the page, using a browser','not_found':'Quote not found on the page','unreadable':'Our check could not read this page','no_source':'No source given'}.get(c.check, 'No source to check' if c.label == 'unknown' else 'Our own attempt') }}</small></li>{% endfor %}</ol></section></article>{% endblock %}
+{% block js %}<script src="/static/guide.js"></script>{% endblock %}

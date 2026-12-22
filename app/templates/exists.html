@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block main %}<section class="narrow"><h1>We already have a recent guide for {{ app }}</h1><p>The agent wrote it in the last two weeks.</p>
+<p><a class="btn" href="/g/{{ slug }}">Open the guide</a></p><form action="/new" method="post"><input type="hidden" name="q" value="{{ q }}"><input type="hidden" name="again" value="1"><button class="plain">Research it again</button></form></section>{% endblock %}

@@ -1,0 +1,260 @@
+{
+  "app": "github",
+  "checked": "2026-12-22",
+  "claims": [
+    {
+      "id": "github-01",
+      "topic": "need_own_app",
+      "claim": "GitHub says GitHub Apps are generally preferred over OAuth apps.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app",
+      "quote": "In general, GitHub Apps are preferred over OAuth apps.",
+      "note": "GitHub Apps use fine-grained permissions and per-repository access. Stated exception: enterprise-level resources need an OAuth app."
+    },
+    {
+      "id": "github-02",
+      "topic": "prerequisite",
+      "claim": "Without a verified email address, a GitHub account cannot authorize OAuth apps.",
+      "label": "official",
+      "url": "https://docs.github.com/en/account-and-profile/reference/email-addresses-reference",
+      "quote": "If you do not verify your email address, you cannot:",
+      "note": "The list under this sentence includes 'Authorize OAuth app applications'. Applies to the developer testing and to every end user."
+    },
+    {
+      "id": "github-03",
+      "topic": "step",
+      "claim": "Register at profile picture, Settings, Developer settings, OAuth apps, New OAuth App.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "quote": "Click New OAuth App.",
+      "note": "Button reads 'Register a new application' for a first app. Can be owned by a personal account or an organization you administer."
+    },
+    {
+      "id": "github-04",
+      "topic": "step",
+      "claim": "The form asks for application name, homepage URL, optional description and authorization callback URL.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "quote": "In \"Homepage URL\", type the full URL to your app's website.",
+      "note": "Order: name, homepage URL, description (optional), callback URL(s), Enable Device Flow (optional), Expire user access tokens (if shown), Register application. Name and description are public."
+    },
+    {
+      "id": "github-05",
+      "topic": "limit",
+      "claim": "An OAuth app can register up to 10 callback URLs.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "quote": "You can enter up to 10 callback URLs.",
+      "note": ""
+    },
+    {
+      "id": "github-06",
+      "topic": "limit",
+      "claim": "A user or organization can own up to 100 OAuth apps.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "quote": "A user or organization can own up to 100 OAuth apps.",
+      "note": ""
+    },
+    {
+      "id": "github-07",
+      "topic": "step",
+      "claim": "With wildcard matching off, the redirect_uri must exactly match a registered callback URL.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "quote": "the redirect URL must exactly match the callback URL.",
+      "note": "With wildcard on, host (excluding subdomains) and port must match and path must be a subdirectory. Single-callback apps created before 3 Aug 2026 have wildcard on. From 1 Feb 2027 URL fragments are rejected."
+    },
+    {
+      "id": "github-08",
+      "topic": "step",
+      "claim": "For local testing, a loopback redirect_uri may use a different port from the registered callback.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "quote": "does not need to match the port specified in the callback URL",
+      "note": "Page recommends 127.0.0.1 or ::1 rather than localhost."
+    },
+    {
+      "id": "github-09",
+      "topic": "step",
+      "claim": "The web flow token exchange requires the client secret.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "quote": "The client secret you received from GitHub for your OAuth app.",
+      "note": "Device flow does not need it. PKCE (S256) is strongly recommended. The temporary code expires after 10 minutes."
+    },
+    {
+      "id": "github-10",
+      "topic": "review_trigger",
+      "claim": "An OAuth app can be used by people outside your organization or enterprise.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "quote": "can be accessed by users outside your organization or enterprise.",
+      "note": "None of the pages read for registration or authorization describes a GitHub review before this."
+    },
+    {
+      "id": "github-11",
+      "topic": "review_wait",
+      "claim": "No GitHub review or wait before other users can authorize an OAuth app is documented.",
+      "label": "unknown",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "quote": "Click Register application.",
+      "note": "Absence of a rule, not an explicit 'no review' statement. The quote only shows where the documented registration steps end. Do not present as GitHub's promise."
+    },
+    {
+      "id": "github-12",
+      "topic": "blocker",
+      "claim": "New organizations have OAuth app access restrictions enabled by default.",
+      "label": "official",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "quote": "OAuth app access restrictions are enabled by default.",
+      "note": "Applies to newly created organizations; owners can disable it."
+    },
+    {
+      "id": "github-13",
+      "topic": "blocker",
+      "claim": "When an organization with OAuth app access restrictions enabled has not approved the app, the app can only access that organization's public resources.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "quote": "will only be able to access the organization's public resources.",
+      "note": "Members can request approval from owners; they first authorize the app for their personal account. No wait time is documented for the owner's decision."
+    },
+    {
+      "id": "github-14",
+      "topic": "blocker",
+      "claim": "Users who have used SAML SSO with an organization need an active SAML session each time they authorize.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "quote": "you must have an active SAML session for each organization",
+      "note": "Applies to organizations with SAML SSO where the user has a linked identity. SAML is a GitHub Enterprise Cloud feature."
+    },
+    {
+      "id": "github-15",
+      "topic": "limit",
+      "claim": "From 5 January 2027, newly registered OAuth apps on GitHub.com will only support expiring user access tokens.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "quote": "will only support expiring user access tokens.",
+      "note": "Checked 22 Dec 2026: apps registered before that date can still deselect expiry. New registrations show it enabled by default, if the option is available."
+    },
+    {
+      "id": "github-16",
+      "topic": "limit",
+      "claim": "Expiring access tokens last eight hours and refresh tokens lapse after six months without use.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "quote": "the refresh token expires after six months without use.",
+      "note": "Best-practices page says 'after six months', without 'without use'. Refresh tokens are single-use. offline_access scope opts a single sign-in into expiry."
+    },
+    {
+      "id": "github-17",
+      "topic": "limit",
+      "claim": "There is a limit of ten tokens per user, application and scope combination.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "quote": "limit of ten tokens that are issued per user/application/scope combination",
+      "note": "Creating more revokes an existing one. Also ten tokens per hour before a re-authorization prompt."
+    },
+    {
+      "id": "github-18",
+      "topic": "limit",
+      "claim": "OAuth apps are limited to 2,000 access token requests per hour.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/rate-limits-for-oauth-apps",
+      "quote": "2,000 access token requests per hour",
+      "note": "Exceeding it temporarily blocks new tokens."
+    },
+    {
+      "id": "github-19",
+      "topic": "limit",
+      "claim": "API calls with OAuth tokens count against the user's own limit, 5,000 requests per hour.",
+      "label": "official",
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "quote": "personal rate limit of 5,000 requests per hour.",
+      "note": "Shared across the user's apps and personal access tokens. 15,000 where the app is owned or approved by a GitHub Enterprise Cloud org and the user is a member. Secondary limits also apply."
+    },
+    {
+      "id": "github-20",
+      "topic": "cost",
+      "claim": "A paid GitHub Marketplace plan for an OAuth app should have at least 200 users first.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+      "quote": "OAuth apps should have a minimum of 200 users.",
+      "note": "Paid plans only, and also require an organization that is a verified publisher. Marketplace is optional for letting users connect."
+    },
+    {
+      "id": "github-21",
+      "topic": "review_submission",
+      "claim": "Publisher verification is requested by an organization and then reviewed by GitHub.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
+      "quote": "GitHub will review your details and let you know",
+      "note": "Needed only for paid plans or the marketplace badge. Checklist includes a verified domain and two-factor authentication."
+    },
+    {
+      "id": "github-22",
+      "topic": "review_wait",
+      "claim": "GitHub publishes no duration for publisher verification or Marketplace listing review.",
+      "label": "unknown",
+      "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
+      "quote": "let you know once your publisher verification is complete.",
+      "note": "Absence of a stated time on this page and on the listing submission page."
+    },
+    {
+      "id": "github-23",
+      "topic": "automation",
+      "claim": "The manifest flow can quickly register a GitHub App, but it is documented only for GitHub Apps.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/sharing-github-apps/registering-a-github-app-from-a-manifest",
+      "quote": "allows someone to quickly register a GitHub App.",
+      "note": "A person still follows a URL and confirms the name; all steps within one hour. URL parameters are likewise GitHub App only. No documented API or manifest for creating an OAuth app."
+    },
+    {
+      "id": "github-24",
+      "topic": "need_own_app",
+      "claim": "A private GitHub App can only be installed on the account that owns it.",
+      "label": "official",
+      "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private",
+      "quote": "it can only be installed on the account that owns the app.",
+      "note": "If choosing a GitHub App instead, set it to public before launch to other users."
+    },
+    {
+      "id": "github-25",
+      "topic": "contact",
+      "claim": "GitHub Free accounts use Community discussions for most issues; direct support covers account, security and abuse.",
+      "label": "official",
+      "url": "https://docs.github.com/en/support/contacting-github-support/creating-a-support-ticket",
+      "quote": "If your account uses GitHub Free, you can speak to GitHub users",
+      "note": "Paid plans can contact GitHub Support directly."
+    }
+  ],
+  "composio_guide": {
+    "url": "https://composio.dev/auth/github",
+    "says_setup_time": false,
+    "says_review_wait": false,
+    "covers_review": "none",
+    "gaps": [
+      "No hands-on setup time (only '7 min read' reading time).",
+      "Does not say whether GitHub reviews the app before other users can connect.",
+      "Organization approval gets one sentence: no default-on rule for new orgs, no request steps for users.",
+      "No SAML SSO session requirement.",
+      "No token expiry or refresh handling, including the 5 January 2027 change.",
+      "No rate or token limits.",
+      "No 100-app or 10-callback limits, or callback matching and wildcard rules.",
+      "No local/loopback testing guidance.",
+      "Notes GitHub recommends GitHub Apps but gives no help choosing."
+    ],
+    "errors_or_outdated": [
+      "The page says its screenshot shows the older /api/v1/auth-apps/add callback URL and that current docs point to /api/v3/toolkits/auth/callback.",
+      "The page's screenshot enables Device Flow, which it then says is usually unnecessary for the web flow."
+    ]
+  },
+  "could_not_find": [
+    "An explicit GitHub statement that OAuth apps need no review before other users authorize them.",
+    "Any official wait time for publisher verification or Marketplace listing review.",
+    "Any wait time for organization owner approval.",
+    "An opened first-hand community report of publisher verification wait times (only an unverified search summary, not recorded).",
+    "A documented API, manifest or URL-parameter way to create an OAuth app.",
+    "An official page on client secret generation or whether it is shown only once."
+  ]
+}

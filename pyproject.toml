@@ -1,0 +1,25 @@
+[project]
+name = "greenlit"
+version = "0.1.0"
+description = "OAuth app setup and approval guides, written by an agent and checked against sources"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "jinja2",
+    "anthropic>=1.5",
+    "httpx",
+    "markdown-it-py",
+    "pydantic>=2",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.37",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

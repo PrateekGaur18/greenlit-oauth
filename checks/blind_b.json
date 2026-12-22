@@ -1,0 +1,77 @@
+[
+ {
+  "id": "slack-01",
+  "claim": "The Slack API Terms bar commercially distributing an app without a separate agreement, usually Marketplace submission plus agreement.",
+  "url": "https://slack.com/terms-of-service/api"
+ },
+ {
+  "id": "slack-13",
+  "claim": "Unlisted apps get 1 request per minute on conversations.history.",
+  "url": "https://docs.slack.dev/reference/methods/conversations.history#non-marketplace-rate-limits"
+ },
+ {
+  "id": "slack-18",
+  "claim": "Marketplace submission is blocked unless the app is installed on 10 or more workspaces active in the past 28 days.",
+  "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide#prerequisites"
+ },
+ {
+  "id": "slack-22",
+  "claim": "Preliminary review feedback takes up to 10 business days.",
+  "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide#when-to-submit"
+ },
+ {
+  "id": "slack-23",
+  "claim": "Functional review feedback takes up to 10 weeks for new submissions.",
+  "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide#functional"
+ },
+ {
+  "id": "slack-25",
+  "claim": "One team reports four rejection rounds over four months before Marketplace listing.",
+  "url": "https://www.getqevo.com/blog/slack-app-review"
+ },
+ {
+  "id": "slack-24",
+  "claim": "Updates to already published apps take up to 6 weeks in functional review.",
+  "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide#functional"
+ },
+ {
+  "id": "quickbooks-06",
+  "claim": "Every app that connects to production QuickBooks Online companies, including private unlisted ones, must submit the app assessment questionnaire.",
+  "url": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ"
+ },
+ {
+  "id": "quickbooks-07",
+  "claim": "Intuit says the assessment result status typically appears on the app dashboard within five minutes of submitting the questionnaire.",
+  "url": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ"
+ },
+ {
+  "id": "quickbooks-09",
+  "claim": "A third-party integration vendor advises budgeting 1 to 3 weeks for Intuit's app assessment.",
+  "url": "https://www.apideck.com/blog/how-to-integrate-your-app-with-quickbooks-online"
+ },
+ {
+  "id": "quickbooks-14",
+  "claim": "After submitting for listing, Intuit emails to set up a call within two business days, and technical review responds in 10 business days once you confirm readiness.",
+  "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review"
+ },
+ {
+  "id": "quickbooks-15",
+  "claim": "The listing security review, run by a third party, takes up to 30 business days from the start of the scan, and marketing review 5 business days after security approval.",
+  "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review"
+ },
+ {
+  "id": "quickbooks-16",
+  "claim": "A developer quoted from Intuit's community forum reported still being in technical review about one month and 10 days after submitting.",
+  "url": "https://satvasolutions.com/blog/intuit-app-store-approval-timeline-developer-guide"
+ },
+ {
+  "id": "quickbooks-19",
+  "claim": "Listing needs a paid partner tier: a listed Builder (free) app is subject to removal unless the developer subscribes to Silver.",
+  "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq"
+ },
+ {
+  "id": "quickbooks-23",
+  "claim": "Intuit's terms forbid using, or letting third parties use, Intuit content or user data to train or fine-tune AI models.",
+  "url": "https://developer.intuit.com/app/developer/qbo/docs/legal-agreements/intuit-terms-of-service-for-intuit-developer-services"
+ }
+]

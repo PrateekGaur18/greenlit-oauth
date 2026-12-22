@@ -1,0 +1,107 @@
+[
+ {
+  "id": "slack-01",
+  "result": "confirmed",
+  "why": "The terms forbid commercial distribution (anything users could pay for, including freemium or a free app tied to a paid product) without a separate agreement, which for most apps means Marketplace submission and agreement.",
+  "better_wording": null,
+  "quote": "You may not Commercially Distribute an Application that integrates with the Slack APIs"
+ },
+ {
+  "id": "slack-13",
+  "result": "partly",
+  "why": "The limit applies only to non-Marketplace apps distributed outside their own org that were created, or newly installed, after 29 May 2025; internal apps and earlier installs keep Tier 3.",
+  "better_wording": "Non-Marketplace apps distributed outside their own org get 1 request per minute (max 15 messages) on conversations.history if created after 29 May 2025, or for new installs of older apps after that date; internal apps and earlier installs are not affected.",
+  "quote": "These limits apply to apps created after May 29, 2025"
+ },
+ {
+  "id": "slack-18",
+  "result": "partly",
+  "why": "The page exempts security and compliance partners working with the Discovery API.",
+  "better_wording": "Marketplace submission is blocked unless the app is installed on 10 or more workspaces active in the past 28 days (security and compliance partners using the Discovery API are exempt).",
+  "quote": "this does not apply to security & compliance partners"
+ },
+ {
+  "id": "slack-22",
+  "result": "confirmed",
+  "why": "The page says preliminary feedback generally takes up to 10 business days, and resubmitting resets the queue position for the next stage.",
+  "better_wording": null,
+  "quote": "preliminary part of the review takes up to 10 business days"
+ },
+ {
+  "id": "slack-23",
+  "result": "confirmed",
+  "why": "The page gives up to 10 weeks for functional review feedback on new submissions, and says times vary with volume.",
+  "better_wording": null,
+  "quote": "functional review takes up to 10 weeks for new submissions"
+ },
+ {
+  "id": "slack-25",
+  "result": "confirmed",
+  "why": "Qevo's own blog, dated 2026-08-19, reports four rounds of rejections over four months and says the app is now live on the Marketplace.",
+  "better_wording": null,
+  "quote": "We went through 4 rounds of rejections over 4 months"
+ },
+ {
+  "id": "slack-24",
+  "result": "confirmed",
+  "why": "The page gives up to 6 weeks for published apps resubmitting changes, noting that small copy or URL edits are usually handled much faster.",
+  "better_wording": null,
+  "quote": "6 weeks for published apps resubmitting changes"
+ },
+ {
+  "id": "quickbooks-06",
+  "result": "confirmed",
+  "why": "The FAQ says any app with connections to production companies must submit the questionnaire, including private unlisted apps.",
+  "better_wording": null,
+  "quote": "If your app has any connections to production QuickBooks Online companies"
+ },
+ {
+  "id": "quickbooks-07",
+  "result": "confirmed",
+  "why": "The FAQ says the assessment status typically appears on the app dashboard within five minutes of submission.",
+  "better_wording": null,
+  "quote": "Typically within five minutes, you will also see the status"
+ },
+ {
+  "id": "quickbooks-09",
+  "result": "confirmed",
+  "why": "Apideck, which sells a unified accounting API, says to budget 1-3 weeks under its app assessment section.",
+  "better_wording": null,
+  "quote": "Budget 1-3 weeks. Fill in the questionnaire thoroughly"
+ },
+ {
+  "id": "quickbooks-14",
+  "result": "partly",
+  "why": "The durations match, but the page says these response times are estimates and not a guarantee, which the claim omits.",
+  "better_wording": "After you submit for listing, Intuit says it will email within two business days to set up a call, and estimates a technical review response 10 business days after you confirm readiness (not guaranteed).",
+  "quote": "Response times are estimates only and do not constitute a guarantee"
+ },
+ {
+  "id": "quickbooks-15",
+  "result": "partly",
+  "why": "The page adds that the 30 days follow completion of setup, may vary with vendor availability and, like all its timelines, are estimates and not guaranteed.",
+  "better_wording": "Intuit estimates the third-party security review at up to 30 business days from the start of the scan (after setup, subject to vendor availability) and marketing review at 5 business days after security approval; neither is guaranteed.",
+  "quote": "following completion of setup. Timelines may vary"
+ },
+ {
+  "id": "quickbooks-16",
+  "result": "confirmed",
+  "why": "The article (published January 2026) quotes a forum developer saying the app was still in technical review about 1 month and 10 days after submission; the post's own date was not seen.",
+  "better_wording": null,
+  "quote": "approx. 1 month and 10 days ago"
+ },
+ {
+  "id": "quickbooks-19",
+  "result": "partly",
+  "why": "The removal warning is for apps already listed at Builder tier, and the same page says listing is available to Gold and Platinum partners, so it does not show that Silver is enough for a new listing.",
+  "better_wording": "An app already listed while on the free Builder tier stays temporarily but is subject to removal unless the developer subscribes to Silver; the same FAQ also says listing is available to Gold and Platinum partners.",
+  "quote": "While a listing is available to Gold and Platinum partners"
+ },
+ {
+  "id": "quickbooks-23",
+  "result": "confirmed",
+  "why": "The developer terms (updated 12 November 2026, enforceable for existing developers from 12 December 2026) forbid this, including derived or aggregated data.",
+  "better_wording": null,
+  "quote": "to train, fine-tune, or otherwise develop any artificial intelligence"
+ }
+]

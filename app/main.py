@@ -1,0 +1,248 @@
+import asyncio
+import hashlib
+import json
+import math
+import os
+import re
+import secrets
+import threading
+import time
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, Form, Request
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from markdown_it import MarkdownIt
+
+from . import agent, db, directory
+
+ROOT = Path(__file__).parent
+LIB = ROOT.parent / "library"
+PER_PERSON_HOURLY = int(os.environ.get("RUNS_PER_HOUR", 6))
+DAILY_USD = float(os.environ.get("DAILY_USD", 10))
+MAX_AT_ONCE = int(os.environ.get("MAX_AT_ONCE", 2))
+SALT = secrets.token_hex(8)
+start_lock = threading.Lock()
+
+
+@asynccontextmanager
+async def lifespan(_):
+    db.init()
+    yield
+
+
+app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+T = Jinja2Templates(directory=ROOT / "templates")
+
+LABELS = {"tested": "Tested", "official": "Official source", "community": "Community report",
+          "estimate": "Our estimate", "unknown": "Unknown", "unconfirmed": "Unconfirmed"}
+WHO = {"agent": "Agent can do", "prepare": "Agent prepares, you submit", "you": "Only you"}
+WAIT = {"official": "Official source", "community": "Community report", "estimate": "Our estimate",
+        "not_stated": "Unknown", "no_review": "No review found"}
+
+
+def library():
+    out = [{"slug": p.stem, **json.loads(p.read_text())} for p in LIB.glob("*.json")]
+    return sorted(out, key=lambda g: g.get("order", 99))
+
+
+def get_guide(slug):
+    if not re.fullmatch(r"[a-z0-9-]{1,60}", slug):
+        return None
+    p = LIB / f"{slug}.json"
+    if p.exists():
+        return {"slug": slug, **json.loads(p.read_text())}
+    r = db.q("SELECT body FROM guides WHERE slug=?", slug)
+    return {"slug": slug, **json.loads(r[0]["body"])} if r else None
+
+
+def mins(a, b):
+    def f(m):
+        return f"{m} min" if m < 90 else f"{m / 60:.1f}".rstrip("0").rstrip(".") + " hours"
+    if a == b:
+        return f(a)
+    if b < 90:
+        return f"{a}–{b} min"
+    if a < 90:
+        return f"{f(a)} to {f(b)}"
+    return f(a).replace(" hours", "") + "–" + f(b)
+
+
+LO, HI = math.log10(10), math.log10(60 * 24 * 180)  # 10 minutes to 6 months, on a log scale
+
+
+def pos(minutes):
+    return round(100 * (min(max(math.log10(max(minutes, 10)), LO), HI) - LO) / (HI - LO), 1)
+
+
+def track(f):
+    """Positions for the time strip: your work, then the provider's wait."""
+    d = {"work": max(pos(f["hands_on_max_minutes"]), 3)}
+    if f["wait_max_days"]:
+        d["wait_min"] = max(pos((f["wait_min_days"] or 0) * 1440), d["work"])
+        d["wait_max"] = max(pos(f["wait_max_days"] * 1440), d["wait_min"] + 3)
+    return d
+
+
+TICKS = [("1 hour", pos(60)), ("1 day", pos(1440)), ("1 week", pos(10080)), ("1 month", pos(43200)), ("6 months", 100)]
+T.env.globals.update(LABELS=LABELS, WHO=WHO, WAIT=WAIT, mins=mins, track=track, TICKS=TICKS)
+T.env.filters["host"] = lambda u: re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0]
+T.env.filters["web"] = lambda u: u if u and re.match(r"https?://", u) else None
+
+
+def page(req, name, status=200, **ctx):
+    return T.TemplateResponse(req, name, ctx, status_code=status)
+
+
+def md(g):
+    ids, G = {c["id"]: c for c in g["claims"]}, g["guide"]
+
+    def ev(l):
+        return " " + "".join(f"[{i}]" for i in l) if l else " (our estimate)"
+    o = [f"# {g['app']}: setting up your own OAuth app", "", G["headline"], "",
+         f"Checked {g['checked']}. " + ("Library guide." if g["kind"] == "library" else "Agent-generated, not reviewed by a person."), "",
+         "## Verdict", "", "| | Difficulty | Your work | Provider's wait |", "|---|---|---|---|"]
+    for k, n in (("test", "Test with your own account"), ("launch", "Launch to real users")):
+        f = G[k]
+        o.append(f"| {n} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {f['wait_text']} ({WAIT[f['wait_source']]}) |")
+    o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{ev(G['biggest_blocker_evidence'])}", "",
+          "## Do you need your own app?", "", G["own_app_advice"], "", "## Before you start", ""]
+    o += [f"- {p['item']}: {p['why']} (needed to {p['needed_for']}){ev(p['evidence'])}" for p in G["prerequisites"]]
+    o += ["", "## Steps", ""]
+    o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; {s['stage']}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}" for n, s in enumerate(G["steps"], 1)]
+    o += ["", "## Approval", "", G["approval_trigger"]["text"] + ev(G["approval_trigger"]["evidence"]), "", "What to submit:", ""]
+    o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_submit"]] or ["- Nothing found"]
+    o += ["", "Common reasons for rejection:", ""]
+    o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_rejections"]] or ["- None published that we found"]
+    o += ["", "## If you get stuck", ""]
+    o += [f"- If you see: {b['see']} Do: {b['do']}{' Contact: ' + b['contact'] if b['contact'] else ''}{ev(b['evidence'])}" for b in G["blockers"]]
+    o += ["", f"Message to send ({G['message']['send_to']}). Subject: {G['message']['subject']}", "", "```", G["message"]["body"], "```", "",
+          "## Do this next", "", G["next_action"], "", "## What we could not establish", ""]
+    o += [f"- {u}" for u in G["unknowns"]] + ["", "## Evidence", ""]
+    o += [f"- [{i}] {LABELS[c['label']]}: {c['claim']}" + (f' "{c["quote"]}"' if c.get("quote") else "") + (f" {c['url']}" if c.get("url") else "") for i, c in ids.items()]
+    return "\n".join(o) + "\n"
+
+
+@app.get("/", response_class=HTMLResponse)
+def home(request: Request):
+    recent = [json.loads(r["result"]) for r in db.q("SELECT result FROM runs WHERE status='done' ORDER BY finished DESC LIMIT 6")]
+    return page(request, "home.html", guides=library(), recent=recent)
+
+
+def person(request):
+    ip = request.headers.get("x-real-ip") or request.headers.get("x-forwarded-for", "").split(",")[-1].strip() or request.client.host
+    return hashlib.sha256((SALT + ip).encode()).hexdigest()[:16]
+
+
+@app.post("/new")
+def new(request: Request, q: str = Form(""), again: str = Form("")):
+    q = re.sub(r"\s+", " ", re.sub(r"[\x00-\x1f]", " ", q)).strip()
+    if not 2 <= len(q) <= 120:
+        return page(request, "message.html", 400, title="Type an app name or website", text="Use 2 to 120 characters, for example Granola or granola.ai.")
+    if not again:
+        key = directory.norm(q)
+        for g in library():
+            if key in {directory.norm(g["app"]), g["slug"], directory.norm(re.sub(r"^https?://(www\.)?|/.*$", "", g["website"] or ""))} | set(g.get("aliases", [])):
+                return RedirectResponse(f"/g/{g['slug']}", 303)
+        for r in db.q("SELECT result FROM runs WHERE status='done' AND lower(query)=? AND finished>? ORDER BY finished DESC LIMIT 1", q.lower(), time.time() - 14 * 86400):
+            return page(request, "exists.html", q=q, **json.loads(r["result"]))
+    who, now = person(request), time.time()
+    with start_lock:
+        if db.q("SELECT count(*) n FROM runs WHERE who=? AND started>?", who, now - 3600)[0]["n"] >= PER_PERSON_HOURLY:
+            return page(request, "message.html", 429, title="You've reached the hourly limit", text=f"Each person can start {PER_PERSON_HOURLY} live guides an hour, to keep costs in check. The library guides are always open.")
+        spent = db.q("SELECT coalesce(sum(cost),0) s FROM runs WHERE started>?", now - 86400)[0]["s"]
+        busy = db.q("SELECT count(*) n FROM runs WHERE status='running'")[0]["n"]
+        if spent + busy * agent.MAX_RUN_USD >= DAILY_USD:
+            return page(request, "message.html", 429, title="Today's budget is used up", text="Live guides cost money to write, so there is a daily limit. Please try again tomorrow, or use the library guides.")
+        if busy >= MAX_AT_ONCE:
+            return page(request, "message.html", 429, title="The agent is busy", text="Two guides are being written right now. Please try again in about three minutes.")
+        run = secrets.token_hex(6)
+        db.x("INSERT INTO runs(id, query, who, status, started) VALUES(?,?,?,?,?)", run, q, who, "running", now)
+    db.event(run, kind="phase", text=f"Started on “{q}”")
+    threading.Thread(target=agent.run_job, args=(run, q), daemon=True).start()
+    return RedirectResponse(f"/run/{run}", 303)
+
+
+@app.get("/run/{run}", response_class=HTMLResponse)
+def show_run(request: Request, run: str):
+    r = db.q("SELECT id, query, status, result, started, finished FROM runs WHERE id=?", run)
+    if not r:
+        return page(request, "message.html", 404, title="We don't have that run", text="The link may be mistyped. Start a new guide from the home page.")
+    r = r[0]
+    result = json.loads(r["result"] or "{}")
+    if r["status"] == "done":
+        return RedirectResponse(f"/g/{result['slug']}", 303)
+    return page(request, "run.html", r=r, result=result, now=time.time())
+
+
+@app.get("/run/{run}/events")
+async def events(request: Request, run: str):
+    last = request.headers.get("last-event-id", "0")
+    last = int(last) if last.isdigit() else 0
+
+    async def go():
+        n, beat = last, time.time()
+        while not await request.is_disconnected():
+            st = db.q("SELECT status, result FROM runs WHERE id=?", run)  # read before events, so none are missed at the end
+            for e in db.q("SELECT n, body FROM events WHERE run=? AND n>? ORDER BY n", run, n):
+                n = e["n"]
+                yield f"id: {n}\ndata: {e['body']}\n\n"
+            if not st or st[0]["status"] != "running":
+                yield f"event: end\ndata: {json.dumps({'status': st[0]['status'] if st else 'failed', **json.loads((st[0]['result'] if st else None) or '{}')})}\n\n"
+                return
+            if time.time() - beat > 10:
+                beat = time.time()
+                yield ": still working\n\n"
+            await asyncio.sleep(0.4)
+    return StreamingResponse(go(), media_type="text/event-stream", headers={"X-Accel-Buffering": "no", "Cache-Control": "no-cache"})
+
+
+@app.get("/g/{slug}.md", response_class=PlainTextResponse)
+def guide_md(slug: str):
+    g = get_guide(slug)
+    return PlainTextResponse(md(g), media_type="text/markdown; charset=utf-8") if g else PlainTextResponse("Not found", 404)
+
+
+@app.get("/g/{slug}.json")
+def guide_json(slug: str):
+    g = get_guide(slug)
+    return JSONResponse(g) if g else JSONResponse({"error": "not found"}, 404)
+
+
+@app.get("/g/{slug}", response_class=HTMLResponse)
+def guide(request: Request, slug: str):
+    g = get_guide(slug)
+    if not g:
+        return page(request, "message.html", 404, title="We don't have that guide", text="The link may be mistyped. Search for the app from the home page.")
+    order = {c["id"]: n for n, c in enumerate(g["claims"], 1)}
+    return page(request, "guide.html", g=g, G=g["guide"], C={c["id"]: c for c in g["claims"]}, order=order)
+
+
+def doc_page(request, name, title):
+    p = ROOT.parent / "docs" / name
+    body = MarkdownIt("commonmark", {"html": False}).enable("table").render(p.read_text()) if p.exists() else ""
+    return page(request, "doc.html", title=title, body=body)
+
+
+@app.get("/checks", response_class=HTMLResponse)
+def checks(request: Request):
+    return doc_page(request, "checks.md", "What we checked")
+
+
+@app.get("/approach", response_class=HTMLResponse)
+def approach(request: Request):
+    return doc_page(request, "approach.md", "Why it works this way")
+
+
+@app.get("/llms.txt", response_class=PlainTextResponse)
+def llms(request: Request):
+    b = str(request.base_url)
+    return "# Greenlit\n\n> How to set up your own OAuth app with a provider and get it approved.\n\n" + "".join(f"- [{g['app']}]({b}g/{g['slug']}.md): {g['guide']['headline']}\n" for g in library())
+
+
+@app.get("/healthz")
+def healthz():
+    return {"ok": True, "guides": len(library()), "runs": db.q("SELECT count(*) n FROM runs")[0]["n"]}

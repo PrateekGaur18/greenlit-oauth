@@ -404,11 +404,28 @@ def tidy(g, claims):
         need = {"official": ("official", "tested"), "community": ("community", "official", "tested")}.get(f["wait_source"])
         if need and not any(ok[i]["label"] in need for i in f["evidence"]):
             f.update(wait_source="estimate" if f["wait_max_days"] is not None else "not_stated")
+        sourced_wait(f, claims)
         if f["wait_source"] == "not_stated":
             f.update(wait_min_days=None, wait_max_days=None, wait_text="Provider doesn't say")
     if not any(c.get("topic", "").startswith("review_") and c["label"] != "unknown" for c in claims):
         no_review_facts(g)
     return g
+
+
+DURATION = re.compile(r"(\d|\b(a|an|one|two|three|four|five|six|several|few))[\w\s,.–-]{0,12}\b(minute|hour|day|week|month|year)s?\b", re.I)
+
+
+def sourced_wait(f, claims):
+    """A length of time counts as sourced only if a cited quote states one."""
+    if f["wait_source"] not in ("official", "community"):
+        return
+    quotes = " ".join((c.get("quote") or "") + " " + (c.get("note") or "") for c in claims if c["id"] in f["evidence"])
+    if DURATION.search(quotes):
+        return
+    if DURATION.search(f["wait_text"]):
+        f["wait_source"] = "estimate"
+    else:
+        f.update(wait_min_days=None, wait_max_days=None)
 
 
 def no_review_facts(g):

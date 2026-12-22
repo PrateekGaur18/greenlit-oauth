@@ -58,7 +58,12 @@ def get_guide(slug):
     if p.exists():
         return {"slug": slug, **json.loads(p.read_text())}
     r = db.q("SELECT body FROM guides WHERE slug=?", slug)
-    return {"slug": slug, **json.loads(r[0]["body"])} if r else None
+    if not r:
+        return None
+    g = json.loads(r[0]["body"])
+    for k in ("test", "launch"):  # guides saved before this rule existed
+        agent.sourced_wait(g["guide"][k], g["claims"])
+    return {"slug": slug, **g}
 
 
 def mins(a, b):

@@ -157,7 +157,7 @@
    },
    {
     "title": "Create the OAuth client",
-    "detail": "In Google Auth platform, create an OAuth client of type Web application. In the Composio dashboard, start a Gmail setup that uses your own credentials and copy the redirect URL shown there. Paste it exactly into the client's authorized redirect URIs. Use the dashboard's URL, not one from an article, because the published ones differ. Tick 'Use this client for an AI-powered agent', and use a different client for any ordinary, non-agent features. Google's Workspace MCP servers reject clients without it. Google shows the secret when you create the client, so save it somewhere safe straight away. We found no documented command-line way to do this step.",
+    "detail": "In Google Auth platform, create an OAuth client of type Web application. In the Composio dashboard, start a Gmail setup that uses your own credentials and copy the redirect URL shown there. Paste it exactly into the client's authorized redirect URIs. Use the dashboard's URL, not one from an article, because the published ones differ. The form has a box, 'Use this client for an AI-powered agent'. Google says to use a client with this setting for agents and a separate one for ordinary features, and its Workspace MCP servers reject clients without it. We have not tested a ticked client with Composio, so if the connection in step 6 fails, ask Composio about this setting. Google shows the secret when you create the client, so save it somewhere safe straight away. We found no documented command-line way to do this step.",
     "stage": "test",
     "who": "prepare",
     "link": null,
@@ -388,6 +388,7 @@
   "unknowns": [
    "The managed Composio app's permissions, user limits and review status with Google. We did not check them.",
    "How the 1 February 2027 rule for external AI agents applies to calls made through Composio.",
+   "Whether an OAuth client marked for AI agents works with Composio's Gmail tools. We ticked the box but did not connect a mailbox.",
    "Whether Google's 6-week estimate for reading mail includes the security assessment.",
    "What the security assessment costs or how long it takes, according to Google. Only vendor prices and community reports were found.",
    "How long a review really takes. Google's own pages give different figures, and one warns verification might take several months.",

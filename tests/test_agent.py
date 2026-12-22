@@ -160,3 +160,13 @@ def test_no_review_facts_never_becomes_easy():
     out = agent.tidy(g, [{"id": "e1", "topic": "review_trigger", "label": "unknown", "claim": "We did not find one"}])
     assert out["launch"]["difficulty"] == "Medium" and out["launch"]["wait_source"] == "not_stated"
     assert out["launch"]["hands_on_max_minutes"] >= 15 and out["unknowns"] and out["test"]["difficulty"] == "Easy"
+
+
+def test_a_wait_in_days_needs_a_quote_that_says_so():
+    def run(text, quote):
+        f = dict(wait_source="official", wait_text=text, wait_min_days=15, wait_max_days=30, evidence=["e1"])
+        agent.sourced_wait(f, [{"id": "e1", "quote": quote}])
+        return f["wait_source"], f["wait_max_days"]
+    assert run("Reviews paused until January 5th, 2027", "Integration reviews are paused until January 5th, 2027") == ("official", None)
+    assert run("About 2 weeks", "Smaller teams may face a legal review") == ("estimate", 30)
+    assert run("About 30 days", "Reviews usually take 30 days") == ("official", 30)

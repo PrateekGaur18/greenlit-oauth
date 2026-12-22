@@ -31,7 +31,7 @@ The same day, an agent followed our Gmail guide in a real, personal Google accou
 
 | What the guide said | What happened | Result | What changed |
 |---|---|---|---|
-| Nothing about a setting for AI agents | Google's form has a box, "Use this client for an AI-powered agent". Its docs say agents need their own client, and its Workspace MCP servers reject clients without the setting | **We had missed this** | Now part of the client step, with a matching fix under "If you get stuck" |
+| Nothing about a setting for AI agents | Google's form has a box, "Use this client for an AI-powered agent". Its docs say agents need their own client, and its Workspace MCP servers reject clients without the setting | **We had missed this** | Now part of the client step, with a matching fix under "If you get stuck". Whether a ticked client works with Composio is still untested |
 | Sending mail is sensitive. Reading mail, even only headers, is restricted | Google's console sorted all four permissions we tried the same way | **Confirmed** | Now marked Tested |
 | Google checks the domains in your redirect addresses | A Composio address put composio.dev on our app's own domain list | **Confirmed** | The step says so. Whether Google accepts it in review is still unknown |
 | Add yourself as a test user | Without that, even the app's creator is blocked | **Improved** | The guide says why, and quotes the exact error |
@@ -155,6 +155,7 @@ Each guide lists these too. We left the gap instead of guessing.
 
 - The managed Composio app's permissions, user limits and review status with Google. We did not check them.
 - How the 1 February 2027 rule for external AI agents applies to calls made through Composio.
+- Whether an OAuth client marked for AI agents works with Composio's Gmail tools. We ticked the box but did not connect a mailbox.
 - Whether Google's 6-week estimate for reading mail includes the security assessment.
 - What the security assessment costs or how long it takes, according to Google. Only vendor prices and community reports were found.
 - How long a review really takes. Google's own pages give different figures, and one warns verification might take several months.

@@ -4,9 +4,9 @@ Guides like these go wrong quietly, so we checked them in three ways. This page 
 
 | Check | How | Result |
 |---|---|---|
-| Every quote | Our code reopened each cited page and searched for the exact words | 141 of 141 quotes found, 24 of them only after opening the page in a real browser |
+| Every quote | Our code reopened each cited page and searched for the exact words | 144 of 144 quotes found, 24 of them only after opening the page in a real browser |
 | 35 key claims | A separate AI reviewer saw only the claim and its link, not our guide | 26 confirmed, 9 corrected, 0 wrong |
-| Real setup attempts | We follow the guide ourselves | GitHub: we registered a real OAuth app and reached the sign-in screen. The main claims held, and we corrected three details. No other app tried yet |
+| Real setup attempts | We follow the guide ourselves | GitHub and Gmail: we created a real OAuth app for each and went as far as the sign-in screen. Most of what we checked held. We corrected several steps and found a Google setting for AI agents that we had missed |
 
 **The main lesson: a matching quote is not enough.** All 35 reviewed claims have a quote that is on the cited page. The reviewer still found 9 that said too much, usually because we had dropped an exception. So a found quote shows where a claim came from, and it takes a second reader to show that the claim is right.
 
@@ -24,6 +24,21 @@ On 22 December 2026 an AI agent followed our GitHub guide in a real, personal ac
 | A wrong address shows "a redirect or callback URL error" | We caused it on purpose and read the exact message | **Improved** | The guide quotes the message, so you can search for it |
 
 **Where the agent stopped:** at the sign-in screen. The account owner has to approve the connection and create the secret. We have not tested the token exchange, the Composio connection or an organisation's approval.
+
+## Our real setup attempt: Gmail
+
+The same day, an agent followed our Gmail guide in a real, personal Google account. The owner agreed to Google's terms.
+
+| What the guide said | What happened | Result | What changed |
+|---|---|---|---|
+| Nothing about a setting for AI agents | Google's form has a box, "Use this client for an AI-powered agent". Its docs say agents need their own client, and its Workspace MCP servers reject clients without the setting | **We had missed this** | Now part of the client step, with a matching fix under "If you get stuck" |
+| Sending mail is sensitive. Reading mail, even only headers, is restricted | Google's console sorted all four permissions we tried the same way | **Confirmed** | Now marked Tested |
+| Google checks the domains in your redirect addresses | A Composio address put composio.dev on our app's own domain list | **Confirmed** | The step says so. Whether Google accepts it in review is still unknown |
+| Add yourself as a test user | Without that, even the app's creator is blocked | **Improved** | The guide says why, and quotes the exact error |
+| Don't choose "Personal" as the audience | The form offers only Internal and External. Personal mode is a separate setup | **Corrected** | The step explains the difference |
+| Only a person can do the console steps | An agent filled in the forms in a signed-in browser | **Corrected** | Two steps now say an agent can prepare them |
+
+**Where the agent stopped:** at Google's "Access blocked" screen. Agreeing to Google's terms was the owner's decision. We submitted nothing for review, and we have not tested a mailbox connection or Composio.
 
 ## Things we learned that changed the guides
 

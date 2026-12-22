@@ -1,306 +1,397 @@
 {
-  "app": "gmail",
-  "checked": "2026-12-22",
-  "claims": [
-    {
-      "id": "gmail-01",
-      "topic": "need_own_app",
-      "label": "official",
-      "claim": "Composio's catalog lists Gmail as a toolkit with a Composio-managed OAuth app.",
-      "url": "https://docs.composio.dev/toolkits/managed-auth",
-      "quote": "Composio-managed OAuth available",
-      "note": "Source is Composio, not Google. Catalog page; exact URL fetched was the .md version."
-    },
-    {
-      "id": "gmail-02",
-      "topic": "automation",
-      "label": "official",
-      "claim": "Google APIs, including Gmail, can be enabled from the command line with gcloud services enable.",
-      "url": "https://developers.google.com/workspace/guides/enable-apis",
-      "quote": "Google Cloud CLI by running the gcloud services enable API_SERVICE_ID command",
-      "note": "Gmail service ID is gmail.googleapis.com per the table on the same page. Projects can likewise be created with gcloud projects create (developers.google.com/workspace/guides/create-project)."
-    },
-    {
-      "id": "gmail-03",
-      "topic": "step",
-      "label": "official",
-      "claim": "In Google Auth platform you set app name, support email, audience and contact email, and agree to the User Data Policy.",
-      "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
-      "quote": "review the Google API Services User Data Policy and if you agree",
-      "note": "Documented as console steps."
-    },
-    {
-      "id": "gmail-04",
-      "topic": "limit",
-      "label": "official",
-      "claim": "An External app in Testing is limited to 100 listed test users.",
-      "url": "https://support.google.com/cloud/answer/15549945",
-      "quote": "limited to up to 100 test users listed in the OAuth consent screen",
-      "note": ""
-    },
-    {
-      "id": "gmail-05",
-      "topic": "limit",
-      "label": "official",
-      "claim": "In Testing, a test user's authorization, including any refresh token, expires seven days after consent, unless the app requests only name, email address and profile scopes.",
-      "url": "https://support.google.com/cloud/answer/15549945",
-      "quote": "Authorizations by a test user will expire seven days from the time",
-      "note": "Exception: only name, email and profile scopes. So Gmail scopes expire."
-    },
-    {
-      "id": "gmail-06",
-      "topic": "limit",
-      "label": "official",
-      "claim": "The unverified-app user cap (100 new users) applies for the project's lifetime and cannot be reset.",
-      "url": "https://support.google.com/cloud/answer/15549945",
-      "quote": "applies over the entire lifetime of the project, and it cannot be reset",
-      "note": "Separate from the 100 listed test users in Testing. The 100 figure is in the table on the same page."
-    },
-    {
-      "id": "gmail-07",
-      "topic": "need_own_app",
-      "label": "official",
-      "claim": "A Personal mode app, usable only by its creator, needs no verification and has no 7-day token expiry.",
-      "url": "https://support.google.com/cloud/answer/15549945",
-      "quote": "are not subject to the OAuth user cap or 7-day test user token expiration",
-      "note": "Chosen once at setup; cannot convert to External. Useless for launching to other users. Older help text still describes 'personal use' as a few known users."
-    },
-    {
-      "id": "gmail-08",
-      "topic": "need_own_app",
-      "label": "official",
-      "claim": "Apps used only inside your own Workspace or Cloud Identity organisation (Internal) need not be submitted for verification.",
-      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
-      "quote": "used only by people in your Google Workspace or Cloud",
-      "note": "Project must be owned by the organisation; admin approval may still be needed."
-    },
-    {
-      "id": "gmail-09",
-      "topic": "review_trigger",
-      "label": "official",
-      "claim": "gmail.labels and two add-on scopes (gmail.addons.current.action.compose, gmail.addons.current.message.action) are the non-sensitive Gmail scopes.",
-      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
-      "quote": "https://www.googleapis.com/auth/gmail.labels See and edit your email labels.",
-      "note": ""
-    },
-    {
-      "id": "gmail-10",
-      "topic": "review_trigger",
-      "label": "official",
-      "claim": "Sensitive Gmail scopes are gmail.send and the add-on scopes gmail.addons.current.message.metadata and gmail.addons.current.message.readonly.",
-      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
-      "quote": "https://www.googleapis.com/auth/gmail.send Send email on your behalf.",
-      "note": ""
-    },
-    {
-      "id": "gmail-11",
-      "topic": "review_trigger",
-      "label": "official",
-      "claim": "Restricted Gmail scopes: https://mail.google.com/, gmail.readonly, gmail.metadata, gmail.modify, gmail.insert, gmail.compose, gmail.settings.basic, gmail.settings.sharing.",
-      "url": "https://support.google.com/cloud/answer/13464325",
-      "quote": "https://mail.google.com/ (includes any usage of IMAP, SMTP, and POP3 protocols)",
-      "note": ""
-    },
-    {
-      "id": "gmail-12",
-      "topic": "review_wait",
-      "label": "official",
-      "claim": "Brand verification usually takes minutes when automated, or 2-3 business days if it needs manual review.",
-      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
-      "quote": "manual review process that usually takes 2-3 business days",
-      "note": "Same page: automated process typically takes a few minutes."
-    },
-    {
-      "id": "gmail-13",
-      "topic": "review_wait",
-      "label": "official",
-      "claim": "Google estimates 10 business days for sensitive-scope verification, not guaranteed.",
-      "url": "https://support.google.com/cloud/answer/13463817",
-      "quote": "Additional Requirements for Specific API Scopes. 10 Business days",
-      "note": "Sensitive-scope page says 'can take up to 10 days'. Unverified-apps page says verification might require several months."
-    },
-    {
-      "id": "gmail-14",
-      "topic": "review_wait",
-      "label": "official",
-      "claim": "Google estimates 6 weeks for restricted-scope verification, not guaranteed and dependent on developer responsiveness.",
-      "url": "https://support.google.com/cloud/answer/13463817",
-      "quote": "deleting user data upon user request. 6 weeks",
-      "note": "Restricted page says 'several weeks'. Page does not say whether 6 weeks includes the CASA assessment."
-    },
-    {
-      "id": "gmail-15",
-      "topic": "review_wait",
-      "label": "community",
-      "claim": "Nango says well-prepared customers often get restricted-scope Trust & Safety approval in under a week, with CASA the longer part.",
-      "url": "https://nango.dev/docs/api-integrations/google-shared/google-security-review.md",
-      "quote": "CASA is usually the longer leg, not Google's review itself.",
-      "note": "Integration vendor's report, undated."
-    },
-    {
-      "id": "gmail-16",
-      "topic": "blocker",
-      "label": "community",
-      "claim": "A developer reported waiting over two months for the CASA instruction email for Gmail scopes.",
-      "url": "https://discuss.google.dev/t/never-received-casa-assessment-email-oauth-verification-blocked-gmail-scopes/344672",
-      "quote": "waited 2+ months and checked spam thoroughly",
-      "note": "Google Developer forum, 30 March 2026. Poster calls the scopes 'sensitive'."
-    },
-    {
-      "id": "gmail-17",
-      "topic": "review_trigger",
-      "label": "official",
-      "claim": "A restricted-scope app that can access the data from or through a third-party server must pass a security assessment, unless it qualifies for an exception such as personal, testing or internal use.",
-      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
-      "quote": "has the ability to access data from or through a third-party server",
-      "note": "Likely applies when Composio's servers handle tokens or data (interpretation)."
-    },
-    {
-      "id": "gmail-18",
-      "topic": "cost",
-      "label": "unknown",
-      "claim": "Google charges no fee and publishes no price; you negotiate cost with an authorized independent assessor.",
-      "url": "https://support.google.com/cloud/answer/13463817",
-      "quote": "cost for such a service is agreed on between the developer and the assessor",
-      "note": ""
-    },
-    {
-      "id": "gmail-19",
-      "topic": "cost",
-      "label": "community",
-      "claim": "One assessor reseller, Secusy, lists CASA AL1 (Tier 2) from $499 to $3,000 and AL2 at $2,999 plus $500.",
-      "url": "https://www.secusy.ai/blog/google-casa-assessment-cost",
-      "quote": "AL1 (Tier 2), and $2,999 for AL2 (Tier 3), per application",
-      "note": "Vendor price list excluding taxes. Nango cites TAC Security at $540-$720 and Prescient at $3,000+."
-    },
-    {
-      "id": "gmail-20",
-      "topic": "cost",
-      "label": "official",
-      "claim": "Restricted-scope apps must be reverified and reassessed at least every 12 months after the assessor's approval letter.",
-      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
-      "quote": "at least every 12 months after your assessor's Letter of Assessment",
-      "note": "Other Google pages call it Letter of Validation."
-    },
-    {
-      "id": "gmail-21",
-      "topic": "review_submission",
-      "label": "official",
-      "claim": "You need a homepage on a verified domain you own, describing the app and linking the privacy policy.",
-      "url": "https://support.google.com/cloud/answer/13464321",
-      "quote": "The homepage must be hosted on a verified domain you own",
-      "note": ""
-    },
-    {
-      "id": "gmail-22",
-      "topic": "review_submission",
-      "label": "official",
-      "claim": "Submission needs a demo video showing the end-to-end flow, including the OAuth grant and each scope's use.",
-      "url": "https://support.google.com/cloud/answer/13464321",
-      "quote": "Must show the end-to-end flow of your app including the OAuth grant process",
-      "note": ""
-    },
-    {
-      "id": "gmail-23",
-      "topic": "rejection",
-      "label": "official",
-      "claim": "An insufficient justification for why narrower scopes will not work can get verification rejected.",
-      "url": "https://support.google.com/cloud/answer/13464321",
-      "quote": "If your justification is deemed insufficient, your app verification request may be rejected.",
-      "note": ""
-    },
-    {
-      "id": "gmail-24",
-      "topic": "review_trigger",
-      "label": "official",
-      "claim": "Gmail scopes are allowed only for approved use cases such as email clients, backup, productivity and reporting.",
-      "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
-      "quote": "Only request access to Google Workspace developer products and services when your application",
-      "note": "Productivity examples include CRM and generative AI summaries."
-    },
-    {
-      "id": "gmail-25",
-      "topic": "blocker",
-      "label": "official",
-      "claim": "Brand verification requires Search Console ownership of authorized domains, which include web clients' redirect URI domains.",
-      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
-      "quote": "also needs to include the redirect URIs or JavaScript origins",
-      "note": "So a callback on composio.dev cannot be verified by you (inference)."
-    },
-    {
-      "id": "gmail-26",
-      "topic": "prerequisite",
-      "label": "official",
-      "claim": "Google's OAuth policy allows redirect URI domains you own, are authorized to use or are licensed to use.",
-      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
-      "quote": "explicitly given license to use (for example, as part of a service agreement",
-      "note": "Policy permission is separate from the Search Console verification requirement."
-    },
-    {
-      "id": "gmail-27",
-      "topic": "limit",
-      "label": "official",
-      "claim": "Limited Use forbids using Workspace data to train or improve AI models beyond that user's personalized model.",
-      "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
-      "quote": "create, train, or improve a machine learning or artificial intelligence model",
-      "note": ""
-    },
-    {
-      "id": "gmail-28",
-      "topic": "blocker",
-      "label": "official",
-      "claim": "From 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli.",
-      "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
-      "quote": "External AI agents or similar access tools accessing Google Workspace data must use",
-      "note": "Not yet in force on check date. Internal use cases exempt. Terms: workspace.google.com/terms/ai-tools (modified 21 Dec 2026). Effect on Composio-brokered REST calls is not stated."
-    },
-    {
-      "id": "gmail-29",
-      "topic": "blocker",
-      "label": "official",
-      "claim": "Workspace admins can restrict Gmail so that only apps they configured as trusted get restricted or high-risk scope access.",
-      "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
-      "quote": "only internal and third-party apps configured with a Trusted",
-      "note": "The high-risk list includes gmail.send and gmail.readonly."
-    },
-    {
-      "id": "gmail-30",
-      "topic": "contact",
-      "label": "official",
-      "claim": "For unapproved-scope problems, Google says to reply to the verification team's last email.",
-      "url": "https://support.google.com/cloud/answer/13463817",
-      "quote": "directly responding to the last email that the verification team sent you",
-      "note": ""
-    }
-  ],
-  "composio_guide": {
-    "url": "https://composio.dev/auth/gmail",
-    "says_setup_time": false,
-    "says_review_wait": false,
-    "covers_review": "mentions",
-    "gaps": [
-      "No review wait for brand, sensitive or restricted verification ('5 min read' is reading time only)",
-      "Security assessment named, but no assessor, cost, lab process or annual renewal",
-      "Neither the 100 test-user cap nor the lifetime 100 unverified-user cap",
-      "Does not list submission materials: homepage, privacy policy content, demo video, scope justification",
-      "No rejection reasons and no advice to downscope (gmail.send is sensitive, not restricted)",
-      "No Limited Use or AI-training rules, no approved use cases",
-      "No mention of the 1 February 2027 MCP requirement for external AI agents",
-      "No Personal mode option",
-      "It does cover: own-domain redirect forwarding, gmail.readonly being restricted, security assessment, 7-day testing expiry, admin access policy"
-    ],
-    "errors_or_outdated": [
-      "Inconsistency observed: step 4 gives callback https://backend.composio.dev/api/v1/auth-apps/add, but the forwarding code targets /api/v3/toolkits/auth/callback; not tested which is current"
-    ]
+ "app": "gmail",
+ "checked": "2026-12-22",
+ "claims": [
+  {
+   "id": "gmail-01",
+   "topic": "need_own_app",
+   "label": "official",
+   "claim": "Composio's catalog lists Gmail as a toolkit with a Composio-managed OAuth app.",
+   "url": "https://docs.composio.dev/toolkits/managed-auth",
+   "quote": "Composio-managed OAuth available",
+   "note": "Source is Composio, not Google. Catalog page; exact URL fetched was the .md version."
   },
-  "could_not_find": [
-    "Programmatic OAuth client creation: only the IAP OAuth Admin API found, shut down 19 March 2026 (cloud.google.com/iap/docs/programmatic-oauth-clients)",
-    "A Google-published price or duration for the CASA assessment",
-    "Whether Google's 6-week restricted estimate includes CASA",
-    "A documented gcloud or API route to configure the consent screen or create a general web OAuth client",
-    "An official direct contact address for stuck verifications beyond replying to the review email",
-    "Official rejection-rate or common-rejection ranking (only remediation examples)",
-    "Whether the Feb 2027 MCP requirement applies to tokens brokered by a platform such as Composio",
-    "Names of CASA authorized labs as page text (assessor page shows logos only)"
+  {
+   "id": "gmail-02",
+   "topic": "automation",
+   "label": "official",
+   "claim": "Google APIs, including Gmail, can be enabled from the command line with gcloud services enable.",
+   "url": "https://developers.google.com/workspace/guides/enable-apis",
+   "quote": "Google Cloud CLI by running the gcloud services enable API_SERVICE_ID command",
+   "note": "Gmail service ID is gmail.googleapis.com per the table on the same page. Projects can likewise be created with gcloud projects create (developers.google.com/workspace/guides/create-project)."
+  },
+  {
+   "id": "gmail-03",
+   "topic": "step",
+   "label": "official",
+   "claim": "In Google Auth platform you set app name, support email, audience and contact email, and agree to the User Data Policy.",
+   "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+   "quote": "review the Google API Services User Data Policy and if you agree",
+   "note": "Documented as console steps."
+  },
+  {
+   "id": "gmail-04",
+   "topic": "limit",
+   "label": "official",
+   "claim": "An External app in Testing is limited to 100 listed test users.",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "quote": "limited to up to 100 test users listed in the OAuth consent screen",
+   "note": ""
+  },
+  {
+   "id": "gmail-05",
+   "topic": "limit",
+   "label": "official",
+   "claim": "In Testing, a test user's authorization, including any refresh token, expires seven days after consent, unless the app requests only name, email address and profile scopes.",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "quote": "Authorizations by a test user will expire seven days from the time",
+   "note": "Exception: only name, email and profile scopes. So Gmail scopes expire."
+  },
+  {
+   "id": "gmail-06",
+   "topic": "limit",
+   "label": "official",
+   "claim": "The unverified-app user cap (100 new users) applies for the project's lifetime and cannot be reset.",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "quote": "applies over the entire lifetime of the project, and it cannot be reset",
+   "note": "Separate from the 100 listed test users in Testing. The 100 figure is in the table on the same page."
+  },
+  {
+   "id": "gmail-07",
+   "topic": "need_own_app",
+   "label": "official",
+   "claim": "A Personal mode app, usable only by its creator, needs no verification and has no 7-day token expiry.",
+   "url": "https://support.google.com/cloud/answer/15549945",
+   "quote": "are not subject to the OAuth user cap or 7-day test user token expiration",
+   "note": "Chosen once at setup; cannot convert to External. Useless for launching to other users. Older help text still describes 'personal use' as a few known users."
+  },
+  {
+   "id": "gmail-08",
+   "topic": "need_own_app",
+   "label": "official",
+   "claim": "Apps used only inside your own Workspace or Cloud Identity organisation (Internal) need not be submitted for verification.",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "quote": "used only by people in your Google Workspace or Cloud",
+   "note": "Project must be owned by the organisation; admin approval may still be needed."
+  },
+  {
+   "id": "gmail-09",
+   "topic": "review_trigger",
+   "label": "official",
+   "claim": "gmail.labels and two add-on scopes (gmail.addons.current.action.compose, gmail.addons.current.message.action) are the non-sensitive Gmail scopes.",
+   "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+   "quote": "https://www.googleapis.com/auth/gmail.labels See and edit your email labels.",
+   "note": ""
+  },
+  {
+   "id": "gmail-10",
+   "topic": "review_trigger",
+   "label": "official",
+   "claim": "Sensitive Gmail scopes are gmail.send and the add-on scopes gmail.addons.current.message.metadata and gmail.addons.current.message.readonly.",
+   "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+   "quote": "https://www.googleapis.com/auth/gmail.send Send email on your behalf.",
+   "note": ""
+  },
+  {
+   "id": "gmail-11",
+   "topic": "review_trigger",
+   "label": "official",
+   "claim": "Restricted Gmail scopes: https://mail.google.com/, gmail.readonly, gmail.metadata, gmail.modify, gmail.insert, gmail.compose, gmail.settings.basic, gmail.settings.sharing.",
+   "url": "https://support.google.com/cloud/answer/13464325",
+   "quote": "https://mail.google.com/ (includes any usage of IMAP, SMTP, and POP3 protocols)",
+   "note": ""
+  },
+  {
+   "id": "gmail-12",
+   "topic": "review_wait",
+   "label": "official",
+   "claim": "Brand verification usually takes minutes when automated, or 2-3 business days if it needs manual review.",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "quote": "manual review process that usually takes 2-3 business days",
+   "note": "Same page: automated process typically takes a few minutes."
+  },
+  {
+   "id": "gmail-13",
+   "topic": "review_wait",
+   "label": "official",
+   "claim": "Google estimates 10 business days for sensitive-scope verification, not guaranteed.",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "quote": "Additional Requirements for Specific API Scopes. 10 Business days",
+   "note": "Sensitive-scope page says 'can take up to 10 days'. Unverified-apps page says verification might require several months."
+  },
+  {
+   "id": "gmail-14",
+   "topic": "review_wait",
+   "label": "official",
+   "claim": "Google estimates 6 weeks for restricted-scope verification, not guaranteed and dependent on developer responsiveness.",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "quote": "deleting user data upon user request. 6 weeks",
+   "note": "Restricted page says 'several weeks'. Page does not say whether 6 weeks includes the CASA assessment."
+  },
+  {
+   "id": "gmail-15",
+   "topic": "review_wait",
+   "label": "community",
+   "claim": "Nango says well-prepared customers often get restricted-scope Trust & Safety approval in under a week, with CASA the longer part.",
+   "url": "https://nango.dev/docs/api-integrations/google-shared/google-security-review.md",
+   "quote": "CASA is usually the longer leg, not Google's review itself.",
+   "note": "Integration vendor's report, undated."
+  },
+  {
+   "id": "gmail-16",
+   "topic": "blocker",
+   "label": "community",
+   "claim": "A developer reported waiting over two months for the CASA instruction email for Gmail scopes.",
+   "url": "https://discuss.google.dev/t/never-received-casa-assessment-email-oauth-verification-blocked-gmail-scopes/344672",
+   "quote": "waited 2+ months and checked spam thoroughly",
+   "note": "Google Developer forum, 30 March 2026. Poster calls the scopes 'sensitive'."
+  },
+  {
+   "id": "gmail-17",
+   "topic": "review_trigger",
+   "label": "official",
+   "claim": "A restricted-scope app that can access the data from or through a third-party server must pass a security assessment, unless it qualifies for an exception such as personal, testing or internal use.",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "quote": "has the ability to access data from or through a third-party server",
+   "note": "Likely applies when Composio's servers handle tokens or data (interpretation)."
+  },
+  {
+   "id": "gmail-18",
+   "topic": "cost",
+   "label": "unknown",
+   "claim": "Google charges no fee and publishes no price; you negotiate cost with an authorized independent assessor.",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "quote": "cost for such a service is agreed on between the developer and the assessor",
+   "note": ""
+  },
+  {
+   "id": "gmail-19",
+   "topic": "cost",
+   "label": "community",
+   "claim": "One assessor reseller, Secusy, lists CASA AL1 (Tier 2) from $499 to $3,000 and AL2 at $2,999 plus $500.",
+   "url": "https://www.secusy.ai/blog/google-casa-assessment-cost",
+   "quote": "AL1 (Tier 2), and $2,999 for AL2 (Tier 3), per application",
+   "note": "Vendor price list excluding taxes. Nango cites TAC Security at $540-$720 and Prescient at $3,000+."
+  },
+  {
+   "id": "gmail-20",
+   "topic": "cost",
+   "label": "official",
+   "claim": "Restricted-scope apps must be reverified and reassessed at least every 12 months after the assessor's approval letter.",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "quote": "at least every 12 months after your assessor's Letter of Assessment",
+   "note": "Other Google pages call it Letter of Validation."
+  },
+  {
+   "id": "gmail-21",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "You need a homepage on a verified domain you own, describing the app and linking the privacy policy.",
+   "url": "https://support.google.com/cloud/answer/13464321",
+   "quote": "The homepage must be hosted on a verified domain you own",
+   "note": ""
+  },
+  {
+   "id": "gmail-22",
+   "topic": "review_submission",
+   "label": "official",
+   "claim": "Submission needs a demo video showing the end-to-end flow, including the OAuth grant and each scope's use.",
+   "url": "https://support.google.com/cloud/answer/13464321",
+   "quote": "Must show the end-to-end flow of your app including the OAuth grant process",
+   "note": ""
+  },
+  {
+   "id": "gmail-23",
+   "topic": "rejection",
+   "label": "official",
+   "claim": "An insufficient justification for why narrower scopes will not work can get verification rejected.",
+   "url": "https://support.google.com/cloud/answer/13464321",
+   "quote": "If your justification is deemed insufficient, your app verification request may be rejected.",
+   "note": ""
+  },
+  {
+   "id": "gmail-24",
+   "topic": "review_trigger",
+   "label": "official",
+   "claim": "Gmail scopes are allowed only for approved use cases such as email clients, backup, productivity and reporting.",
+   "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "quote": "Only request access to Google Workspace developer products and services when your application",
+   "note": "Productivity examples include CRM and generative AI summaries."
+  },
+  {
+   "id": "gmail-25",
+   "topic": "blocker",
+   "label": "official",
+   "claim": "Brand verification requires Search Console ownership of authorized domains, which include web clients' redirect URI domains.",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "quote": "also needs to include the redirect URIs or JavaScript origins",
+   "note": "So a callback on composio.dev cannot be verified by you (inference)."
+  },
+  {
+   "id": "gmail-26",
+   "topic": "prerequisite",
+   "label": "official",
+   "claim": "Google's OAuth policy allows redirect URI domains you own, are authorized to use or are licensed to use.",
+   "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+   "quote": "explicitly given license to use (for example, as part of a service agreement",
+   "note": "Policy permission is separate from the Search Console verification requirement."
+  },
+  {
+   "id": "gmail-27",
+   "topic": "limit",
+   "label": "official",
+   "claim": "Limited Use forbids using Workspace data to train or improve AI models beyond that user's personalized model.",
+   "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+   "quote": "create, train, or improve a machine learning or artificial intelligence model",
+   "note": ""
+  },
+  {
+   "id": "gmail-28",
+   "topic": "blocker",
+   "label": "official",
+   "claim": "From 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli.",
+   "url": "https://developers.google.com/workspace/guides/quota-usage-tiers",
+   "quote": "External AI agents or similar access tools accessing Google Workspace data must use",
+   "note": "Not yet in force on check date. Internal use cases exempt. Terms: workspace.google.com/terms/ai-tools (modified 21 Dec 2026). Effect on Composio-brokered REST calls is not stated."
+  },
+  {
+   "id": "gmail-29",
+   "topic": "blocker",
+   "label": "official",
+   "claim": "Workspace admins can restrict Gmail so that only apps they configured as trusted get restricted or high-risk scope access.",
+   "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
+   "quote": "only internal and third-party apps configured with a Trusted",
+   "note": "The high-risk list includes gmail.send and gmail.readonly."
+  },
+  {
+   "id": "gmail-30",
+   "topic": "contact",
+   "label": "official",
+   "claim": "For unapproved-scope problems, Google says to reply to the verification team's last email.",
+   "url": "https://support.google.com/cloud/answer/13463817",
+   "quote": "directly responding to the last email that the verification team sent you",
+   "note": ""
+  },
+  {
+   "id": "gmail-31",
+   "topic": "step",
+   "claim": "If your product has both ordinary user features and AI agent workflows, Google says you must use a separate OAuth client for each, and an agentic client only for agents.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "quote": "Use exclusively for AI agents, automated tool execution, and Model Context Protocol (MCP) integrations.",
+   "note": null
+  },
+  {
+   "id": "gmail-32",
+   "topic": "blocker",
+   "claim": "Google Workspace MCP servers require user sign-in clients to have 'Use this client for an AI-powered agent' selected.",
+   "label": "official",
+   "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+   "quote": "User-delegated OAuth 2.0 client IDs that call the Google Workspace MCP servers must have",
+   "note": null
+  },
+  {
+   "id": "gmail-33",
+   "topic": "step",
+   "claim": "Marking a client as agentic gives no extra access. Consent and app verification still apply.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/15549257",
+   "quote": "Tagging an OAuth client does not grant additional scopes or privileges to access user data.",
+   "note": null
+  },
+  {
+   "id": "gmail-34",
+   "topic": "step",
+   "claim": "We set up a Gmail OAuth app on 22 December 2026 in a personal Google account, with no card and no review.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "Tested as far as the sign-in screen. We did not add a test user, connect a mailbox, publish or submit anything."
+  },
+  {
+   "id": "gmail-35",
+   "topic": "step",
+   "claim": "Google's own console sorted gmail.labels as non-sensitive, gmail.send as sensitive, and gmail.readonly and gmail.metadata as restricted.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "Seen on the Data Access page."
+  },
+  {
+   "id": "gmail-36",
+   "topic": "step",
+   "claim": "The permission picker lists only APIs that are turned on. You can also paste a permission's full address.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "We pasted four Gmail permissions before turning on the Gmail API, and it worked."
+  },
+  {
+   "id": "gmail-37",
+   "topic": "blocker",
+   "claim": "Adding a Composio redirect address put composio.dev on our app's list of authorized domains automatically.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "Seen on the Branding page. Whether Google accepts it in review is untested."
+  },
+  {
+   "id": "gmail-38",
+   "topic": "blocker",
+   "claim": "Someone who isn't a listed test user sees 'Access blocked: [app] has not completed the Google verification process' and 'Error 403: access_denied'. This includes the person who created the app.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "We tried it with the creator's own account."
+  },
+  {
+   "id": "gmail-39",
+   "topic": "review_submission",
+   "claim": "'Publish app' stays greyed out until the Branding page is complete.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "Seen on the Audience page of a new app."
+  },
+  {
+   "id": "gmail-40",
+   "topic": "step",
+   "claim": "The standard setup offered two audiences, Internal and External. It did not offer Personal.",
+   "label": "tested",
+   "url": null,
+   "quote": null,
+   "note": "Personal mode has its own setup page, which we did not use."
+  }
+ ],
+ "composio_guide": {
+  "url": "https://composio.dev/auth/gmail",
+  "says_setup_time": false,
+  "says_review_wait": false,
+  "covers_review": "mentions",
+  "gaps": [
+   "No review wait for brand, sensitive or restricted verification ('5 min read' is reading time only)",
+   "Security assessment named, but no assessor, cost, lab process or annual renewal",
+   "Neither the 100 test-user cap nor the lifetime 100 unverified-user cap",
+   "Does not list submission materials: homepage, privacy policy content, demo video, scope justification",
+   "No rejection reasons and no advice to downscope (gmail.send is sensitive, not restricted)",
+   "No Limited Use or AI-training rules, no approved use cases",
+   "No mention of the 1 February 2027 MCP requirement for external AI agents",
+   "No Personal mode option",
+   "It does cover: own-domain redirect forwarding, gmail.readonly being restricted, security assessment, 7-day testing expiry, admin access policy"
+  ],
+  "errors_or_outdated": [
+   "Inconsistency observed: step 4 gives callback https://backend.composio.dev/api/v1/auth-apps/add, but the forwarding code targets /api/v3/toolkits/auth/callback; not tested which is current"
   ]
+ },
+ "could_not_find": [
+  "Programmatic OAuth client creation: only the IAP OAuth Admin API found, shut down 19 March 2026 (cloud.google.com/iap/docs/programmatic-oauth-clients)",
+  "A Google-published price or duration for the CASA assessment",
+  "Whether Google's 6-week restricted estimate includes CASA",
+  "A documented gcloud or API route to configure the consent screen or create a general web OAuth client",
+  "An official direct contact address for stuck verifications beyond replying to the review email",
+  "Official rejection-rate or common-rejection ranking (only remediation examples)",
+  "Whether the Feb 2027 MCP requirement applies to tokens brokered by a platform such as Composio",
+  "Names of CASA authorized labs as page text (assessor page shows logos only)"
+ ],
+ "attempt": "On 22 December 2026 an AI agent followed this guide in a real, personal Google account, with the owner's permission and agreement to Google's terms. It created a project, the consent screen, four Gmail permissions and an OAuth client, then opened the sign-in screen and was blocked, because the account was not a listed test user. It stopped there. We have not tested a mailbox connection, Composio, the command-line route or Google's review."
 }

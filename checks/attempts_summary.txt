@@ -1,1 +1,1 @@
-GitHub: we registered a real OAuth app and reached the sign-in screen. The main claims held, and we corrected three details. No other app tried yet
+GitHub and Gmail: we created a real OAuth app for each and went as far as the sign-in screen. Most of what we checked held. We corrected several steps and found a Google setting for AI agents that we had missed

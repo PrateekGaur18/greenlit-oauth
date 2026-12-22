@@ -219,7 +219,7 @@ def md(g):
     if not says and g["directory"].get("name") and g["kind"] == "live":
         o += [f"Read Composio's page for {g['directory']['name']} before you start. It has Composio's own setup notes and any warning about its managed app, and this guide did not pick them up.", ""]
     if g["directory"]["status"] == "managed":
-        o += ["Fastest route, with Composio's managed app: run the quickstart (" + QUICKSTART + "), ask your agent for one real task in this app, open the Connect Link it gives you and approve with a test account. Then check the scopes cover what you need. Our estimate: 15 to 30 minutes. No app for you to register and no provider review for you to pass. In general, Composio says managed apps work in production. " + VS, "", "When the managed app stops being enough:", ""]
+        o += ["Fastest route, with Composio's managed app: run the quickstart (" + QUICKSTART + "), ask your agent for one real task in this app, open the Connect Link it gives you and approve with a test account. Then check the access it asked for (its scopes, or the provider's own word for them) covers what you need. Our estimate: 15 to 30 minutes. No app for you to register and no provider review for you to pass. In general, Composio says managed apps work in production. " + VS, "", "When the managed app stops being enough:", ""]
         o += [f"- {a} {b} {u}" for a, b, u in MANAGED] + [""]
     o += ["How the pieces fit: the provider's OAuth app gives you a client ID and a client secret. You put them into a Composio auth config (Composio calls one with your own app a custom auth config). Each of your users who connects through it becomes one connected account.", "",
           f"## Your own {g['app']} app: what it takes, in two stages", "", G["headline"], "", "Everything from here down is for setting up your own app.", "",
@@ -251,7 +251,7 @@ def md(g):
           "What to prepare:" if free else "What to submit:", ""]
     o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_submit"]] or ["- We found no submission rules."]
     o += ["", "What can still block you:" if free else "Why apps get rejected:", ""]
-    o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_rejections"]] or ["- None published that we found."]
+    o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_rejections"]] or ["- No review rules found. For other problems, see If you get stuck." if free else "- None published that we found."]
     o += ["", "## If you get stuck", ""]
     o += [f"- If you see: {b['see']} Do: {b['do']}{' Contact: ' + b['contact'] if b['contact'] else ''}{ev(b['evidence'])}" for b in G["blockers"]]
     o += ["", f"Message to send ({G['message']['send_to']}). Subject: {G['message']['subject']}", "", "```", G["message"]["body"], "```", "",

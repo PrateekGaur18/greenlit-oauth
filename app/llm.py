@@ -1,6 +1,7 @@
 """Thin clients for the two free services: Gemini (the model) and Tavily (search, and reading pages built by scripts)."""
 import os
 import random
+import re
 import time
 
 import httpx
@@ -19,8 +20,9 @@ class Unavailable(Exception):
 
 def _post(url, headers, body, timeout, tries=3):
     err = Unavailable("down")
+    waited = False
     for n in range(tries):
-        if n:
+        if n and not waited:
             time.sleep(2 ** (n + 1) + random.random())
         try:
             r = httpx.post(url, headers=headers, json=body, timeout=timeout)
@@ -32,7 +34,14 @@ def _post(url, headers, body, timeout, tries=3):
         # Bodies can echo the request, never the key (it is only in a header).
         kind = ("limit" if r.status_code in (429, 432, 433) else "down" if r.status_code in (408, 500, 502, 503, 504)
                 else "auth" if r.status_code in (401, 403) else "bad")
-        err = Unavailable(kind, f"{r.status_code} {r.text[:400]}")
+        err = Unavailable(kind, f"{r.status_code} {r.text[:600]}")
+        if kind == "limit" and url == GEMINI:
+            if re.search(r"per.?day", r.text, re.I) or waited:
+                break  # today's allowance is gone: let the next model try
+            m = re.search(r"retry(?:Delay\W+| in )(\d+)", r.text)
+            waited = True
+            time.sleep(min(int(m[1]) + 1 if m else 20, 45))  # only this minute's allowance is gone
+            continue
         if kind in ("auth", "bad") or r.status_code in (432, 433):
             break
     raise err

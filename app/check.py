@@ -61,7 +61,49 @@ def _squash(s: str) -> str:
     return re.sub(r"[\W_]+", "", html.unescape(s).lower())
 
 
+def show_emails(raw: str) -> str:
+    """Some sites hide addresses from readers as "[email protected]". Put the real one back, so nobody has to guess it."""
+    def real(m):
+        b = bytes.fromhex(m[1])
+        return bytes(x ^ b[0] for x in b[1:]).decode("utf-8", "replace")
+    raw = re.sub(r"<(?:a|span)\b[^>]*data-cfemail=\"((?:[0-9a-f]{2}){4,})\"[^>]*>[\s\S]*?</(?:a|span)>", real, raw, flags=re.I)
+    return raw
+
+
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def exact_part(text: str, quote: str) -> str | None:
+    """The longest run of 7 or more words from `quote` that is really on the page, or None.
+    Models often join two sentences or add a label; the true part is still good evidence."""
+    page, words = _squash(text), quote.split()
+    for size in range(min(len(words), 30), 6, -1):
+        for i in range(len(words) - size + 1):
+            part = " ".join(words[i:i + size])
+            if "..." not in part and "…" not in part and _squash(part) in page:
+                return part
+    return None
+
+
+# Providers whose developer docs live on a parent company's domain.
+PARENTS = {"linkedin": ["microsoft"], "github": ["microsoft"], "slack": ["salesforce"], "quickbooks": ["intuit"], "mailchimp": ["intuit"],
+           "youtube": ["google"], "gmail": ["google"], "instagram": ["facebook", "meta"], "whatsapp": ["facebook", "meta"],
+           "jira": ["atlassian"], "confluence": ["atlassian"], "trello": ["atlassian"]}
+
+
+def is_official(url: str, name: str, website: str | None) -> bool:
+    """True when a part of the page's host is the provider's own name, as in docs.example.com or example.readme.io."""
+    host = lambda u: (urlparse(u if "://" in u else "https://" + u).hostname or "").removeprefix("www.")
+    first = re.split(r"[^a-z0-9]+", name.lower())[0]
+    known = {re.sub(r"[^a-z0-9]", "", name.lower()), *PARENTS.get(first, [])}
+    if website:
+        parts = host(website).split(".")
+        known.add(parts[-3] if len(parts) > 2 and len(parts[-2]) <= 3 else parts[-2] if len(parts) > 1 else parts[0])
+    return bool(known & {re.sub(r"[^a-z0-9]", "", p) for p in host(url).split(".")[:-1]} - {"", "co", "com", "app"})
+
+
 def page_text(raw: str) -> str:
+    raw = show_emails(raw)
     body = re.sub(r"<(script|style|svg|noscript)\b[\s\S]*?</\1>", " ", raw, flags=re.I)
     body = re.sub(r"</?(p|div|li|tr|h[1-6]|br|section|table|ul|ol|pre)\b[^>]*>", "\n", body, flags=re.I)
     text = html.unescape(re.sub(r"<[^>]+>", " ", body))
@@ -70,6 +112,7 @@ def page_text(raw: str) -> str:
 
 def quote_status(raw: str, quote: str) -> str:
     """found | not_found | unreadable"""
+    raw = show_emails(raw)
     body = re.sub(r"<(script|style)\b[\s\S]*?</\1>", " ", raw, flags=re.I)
     visible = _squash(re.sub(r"<[^>]+>", "", body))
     parts = [_squash(p) for p in re.split(r"\.\.\.|…", quote)]

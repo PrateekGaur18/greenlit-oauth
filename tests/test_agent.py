@@ -1,12 +1,14 @@
 """The whole live path with fake Gemini, Tavily and web pages."""
 import json
 import pytest
-from app import agent, db, llm
+from app import agent, check, db, llm
 
 PAGE = "<p>Every new app is reviewed within ten business days of submission.</p>" + "<p>Ordinary words to fill the page out.</p>" * 40
 CLAIMS = [dict(topic="review_wait", claim="Review takes ten business days.", label="official", url="https://docs.example.com/a", quote="reviewed within ten business days"),
           dict(topic="cost", claim="It is free.", label="official", url="https://docs.example.com/a", quote="completely free of any charge"),
           dict(topic="step", claim="Every new app is reviewed.", label="official", url="https://docs.example.com/a", quote="Every new app is reviewed"),
+          dict(topic="limit", claim="Reviews are counted from submission.", label="official", url="https://docs.example.com/a", quote="within ten business days of submission"),
+          dict(topic="blocker", claim="New apps wait for review.", label="official", url="https://docs.example.com/a", quote="new app is reviewed within ten business days"),
           dict(topic="contact", claim="No contact is published.", label="unknown", url=None, quote=None)]
 FIN = dict(difficulty="Hard", rule="Review first.", hands_on_min_minutes=20, hands_on_max_minutes=40, hands_on_basis="Our estimate",
            wait_min_days=14, wait_max_days=14, wait_text="10 business days", wait_source="official", evidence=["e1", "nope"])
@@ -53,15 +55,15 @@ def go(monkeypatch):
 
 
 GOOD = [[call("web_search", query="example oauth"), call("read_page", url="https://docs.example.com/a")], [call("identify", **OK)],
-        [call("record_claims", claims=CLAIMS)], said("done"), said(GUIDE)]
+        said("done"), said("done"), said("done"), said(dict(claims=CLAIMS)), said(dict(claims=CLAIMS)), said(GUIDE)]
 
 
 def test_full_run(go):
     r, res, seen = go("full", GOOD)
-    assert r["status"] == "done" and r["calls"] == 5 and r["tokens"] == 500
+    assert r["status"] == "done" and r["calls"] == 8 and r["tokens"] == 800
     g = json.loads(db.q("SELECT body FROM guides WHERE slug=?", res["slug"])[0]["body"])
-    assert [c["check"] for c in g["claims"]] == ["found", "not_found", "found", "not_applicable"]
-    assert g["claims"][1]["label"] == "unconfirmed"            # a quote that isn't on the page loses its source label
+    assert [c["check"] for c in g["claims"]] == ["found"] * 4 + ["not_applicable"]  # the claim with a made-up quote was refused
+    assert any("not on that page" in json.dumps(h) for _, hist, _ in seen for h in hist)  # and the model was told why
     assert g["guide"]["launch"]["evidence"] == ["e1"]          # made-up evidence ids are dropped
     assert g["guide"]["steps"][0]["link"] is None              # only web links survive
     assert [h["type"] for h in seen[1][1]] == ["user_input", "function_call", "function_call", "function_result", "function_result"]
@@ -71,22 +73,23 @@ def test_full_run(go):
 
 @pytest.mark.parametrize("status", ["ambiguous", "not_found", "no_oauth"])
 def test_other_endings(go, status):
-    r, res, _ = go(status, [[call("identify", **{**OK, "status": status})]])
+    r, res, _ = go(status, [[call("identify", **{**OK, "status": status})]] * 2)
     assert r["status"] == status and res["name"] == "Example"
 
 
 def test_second_model_takes_over_at_the_start(go):
     r, _, seen = go("swap", [llm.Unavailable("limit")] + GOOD)
     assert r["status"] == "done" and seen[0][0] != seen[1][0] == seen[2][0]
+    assert seen[-1][0] == agent.WRITERS[0]
 
 
 def test_all_limits_reached(go):
-    r, res, _ = go("limit", [llm.Unavailable("limit")] * 2)
+    r, res, _ = go("limit", [llm.Unavailable("limit")] * len(agent.READERS))
     assert r["status"] == "failed" and "allowance" in res["message"]
 
 
 def test_bad_draft_twice(go):
-    r, res, _ = go("draft", GOOD[:4] + [said("{}"), said("not json")])
+    r, res, _ = go("draft", GOOD[:-1] + [said("{}"), said("not json")])
     assert r["status"] == "failed" and "format check" in res["message"]
 
 
@@ -96,3 +99,34 @@ def test_private_page_is_refused():
 
 def test_schema_has_no_refs():
     assert "$ref" not in json.dumps(agent.flat(agent.Guide.model_json_schema())) and "$defs" not in json.dumps(agent.TOOLS)
+
+
+def test_hidden_email_is_restored_not_guessed():
+    key, addr = 0x2a, "dev@example.com"
+    hexed = bytes([key, *(ord(ch) ^ key for ch in addr)]).hex()
+    page = f'<p>Write to <a class="__cf_email__" data-cfemail="{hexed}">[email&#160;protected]</a> for help.</p>'
+    assert addr in check.page_text(page)
+    r = agent.Run("x"); r.pages["https://docs.example.com/c"] = "Contact us via [email protected] to ask for any assistance"
+    c = dict(topic="contact", claim="Email help@example.com.", label="official", url="https://docs.example.com/c", quote="Contact us via [email protected] to ask for any assistance")
+    assert "email address" in agent.vet(r, c, None)
+
+
+def test_only_the_provider_is_official():
+    ok = lambda u, n="Pipedrive", w="https://www.pipedrive.com": check.is_official(u, n, w)
+    assert ok("https://pipedrive.readme.io/docs/x") and ok("https://developers.pipedrive.com/x")
+    assert not ok("https://crmbooster.io/en/blog/pipedrive-marketplace") and not ok("https://pipedrive-experts.com/x")
+    assert ok("https://learn.microsoft.com/en-us/linkedin/x", "LinkedIn", "linkedin.com")
+    assert ok("https://developers.google.com/x", "Google Calendar", "https://calendar.google.com")
+    assert ok("https://docs.acme.co.uk/x", "Acme Books", "https://www.acme.co.uk") and not ok("https://other.co.uk/x", "Acme Books", "https://www.acme.co.uk")
+
+
+def test_quote_is_cut_to_the_part_on_the_page():
+    page = "Private apps can be used in production and shared with selected users via a link."
+    assert check.exact_part(page, "Private app: Private apps can be used in production and shared with selected users") == "Private apps can be used in production and shared with selected users"
+    assert check.exact_part(page, "They never need any kind of approval from us") is None
+
+
+def test_no_oauth_needs_the_providers_own_page(go):
+    no = call("identify", **{**OK, "status": "no_oauth", "source_url": "https://blog.other.com/x"})
+    r, res, seen = go("noauth", [[no], [call("read_page", url="https://docs.example.com/a")], [no]])
+    assert r["status"] == "no_oauth" and res["source_url"] == "https://docs.example.com/a" and len(seen) == 3

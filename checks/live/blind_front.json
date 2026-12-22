@@ -1,0 +1,92 @@
+[
+ {
+  "id": "front-e1",
+  "claim": "You must be a Front company admin to create or manage apps in Front.",
+  "url": "https://dev.frontapp.com/docs/create-and-manage-apps"
+ },
+ {
+  "id": "front-e2",
+  "claim": "Apps are created inside Front under Settings > Company > Developers by clicking Create app, entering an app name and short description, and editing the icon.",
+  "url": "https://dev.frontapp.com/docs/create-and-manage-apps"
+ },
+ {
+  "id": "front-e3",
+  "claim": "Developers who are not already paying Front customers or who want to avoid testing on production data can sign up for a free development account.",
+  "url": "https://dev.frontapp.com/docs/partnering-with-front"
+ },
+ {
+  "id": "front-e4",
+  "claim": "End users authorizing both private and public OAuth apps must be admins, except for the MCP server connection which uses user-scoped tokens that any Front teammate can authorize.",
+  "url": "https://dev.frontapp.com/docs/create-and-manage-apps"
+ },
+ {
+  "id": "front-e5",
+  "claim": "To enable OAuth and obtain a Client ID and Client secret, open the app's Features tab, add OAuth, enable it, and add one or more redirect URLs.",
+  "url": "https://dev.frontapp.com/docs/create-and-manage-apps"
+ },
+ {
+  "id": "front-e6",
+  "claim": "Multiple redirect URLs are supported, and Front recommends deleting development redirect URLs once the app is live.",
+  "url": "https://dev.frontapp.com/docs/create-and-manage-apps"
+ },
+ {
+  "id": "front-e7",
+  "claim": "By default, apps are private to the Front instance where they are created and require no review or extra publishing steps to be used inside that instance.",
+  "url": "https://dev.frontapp.com/docs/create-and-manage-apps"
+ },
+ {
+  "id": "front-e8",
+  "claim": "Making an app available to all Front customers on the App Store triggers Front's publishing and review process.",
+  "url": "https://dev.frontapp.com/docs/create-and-manage-apps"
+ },
+ {
+  "id": "front-e9",
+  "claim": "Publishing an app to the App Store requires OAuth if the app receives or uses data through the Core API or webhooks.",
+  "url": "https://dev.frontapp.com/docs/create-and-manage-apps"
+ },
+ {
+  "id": "front-e10",
+  "claim": "Partner integrations using the Core API must connect via OAuth unless Front grants an exception for resources not accessible via OAuth.",
+  "url": "https://dev.frontapp.com/docs/partnering-with-front"
+ },
+ {
+  "id": "front-e11",
+  "claim": "To submit an integration for the App Store, fill out Front's partnership form with technical, image, and marketing details; Front tests the integration before technical approval and marketplace launch.",
+  "url": "https://dev.frontapp.com/docs/partnering-with-front"
+ },
+ {
+  "id": "front-e12",
+  "claim": "Front's integration reviews are paused until January 5th, 2027 due to the winter break.",
+  "url": "https://dev.frontapp.com/docs/partnering-with-front"
+ },
+ {
+  "id": "front-e13",
+  "claim": "Servers configured in a Front app are limited to 1,200 requests per minute.",
+  "url": "https://dev.frontapp.com/docs/create-and-manage-apps"
+ },
+ {
+  "id": "front-e14",
+  "claim": "Front charges no fees for publishing apps on the App Store, and partners set their own product pricing.",
+  "url": "https://dev.frontapp.com/docs/partnering-with-front"
+ },
+ {
+  "id": "front-e15",
+  "claim": "Front refuses to list browser extensions on the App Store and may also reject apps for security concerns, lack of company transparency, poor quality, not running on the Front platform, or negative revenue impact.",
+  "url": "https://dev.frontapp.com/docs/partnering-with-front"
+ },
+ {
+  "id": "front-e16",
+  "claim": "Smaller teams publishing apps on the App Store may be subject to an additional security or legal review.",
+  "url": "https://dev.frontapp.com/docs/partnering-with-front"
+ },
+ {
+  "id": "front-e17",
+  "claim": "Once an app is published to all customers, it cannot be edited directly; developers must create a new app to test changes and notify Front via the original publishing email thread.",
+  "url": "https://dev.frontapp.com/docs/partnering-with-front"
+ },
+ {
+  "id": "front-e18",
+  "claim": "Developers with questions about whether an integration is suitable for the Front platform can email partners@front.com before starting development.",
+  "url": "https://dev.frontapp.com/docs/partnering-with-front"
+ }
+]

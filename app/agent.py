@@ -1,5 +1,6 @@
-"""The live agent. Step 1 researches with web tools and records quoted evidence.
-Code then checks each quote. Step 2 writes the guide from that evidence only."""
+"""The live agent, in three steps. Find: a light model picks the pages. Extract: a stronger model pulls quoted facts from
+them, and code refuses any quote that isn't on its page. Write: the guide is written from those facts only, with no web access."""
+import html
 import json
 import os
 import re
@@ -7,19 +8,21 @@ import secrets
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from urllib.parse import urljoin, urlparse
 
 from pydantic import ValidationError
 
 from . import db, directory, llm
-from .check import Blocked, assert_public_url, check_claims, fetch, page_text
-from .prompts import COMPOSE, RESEARCH
+from .check import EMAIL, Blocked, assert_public_url, check_claims, exact_part, fetch, is_official, page_text
+from .prompts import COMPOSE, EXTRACT, FIND
 from .schema import Claim, Guide
 
-# Free limits are counted per model, so a second model gives a second allowance.
-MODELS = os.environ.get("MODELS", "gemini-helium,gemini-4-hydrogen").split(",")
-WRAP_UP_AFTER = float(os.environ.get("WRAP_UP_AFTER", 80))  # seconds of research before "record what you have"
-GIVE_UP_AFTER = float(os.environ.get("GIVE_UP_AFTER", 240))
-MAX_TURNS, MAX_SEARCHES, MAX_PAGES, PAGE_CHARS = 9, 7, 10, 28000
+# Free limits are counted per model and per day. Finding pages takes many short calls, so it uses the light models
+# (500 calls a day each). Reading and writing take one call each, so they use the stronger ones (20 a day each).
+READERS = os.environ.get("READER_MODELS", "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",")
+WRITERS = os.environ.get("WRITER_MODELS", "gemini-helium,gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite").split(",")
+WRAP_UP_AFTER = float(os.environ.get("WRAP_UP_AFTER", 80))  # seconds of looking for pages
+MAX_TURNS, MAX_SEARCHES, MAX_PAGES, PAGE_CHARS = 7, 9, 14, 9000
 
 
 def flat(schema):
@@ -63,9 +66,8 @@ TOOLS = [
         "source_url": {**MAYBE, "description": "The page that settles it"},
         "alternatives": {"type": "array", "description": "For ambiguous: the products it could be", "items": {
             "type": "object", "properties": {"name": STR, "website": STR, "what": STR}, "required": ["name", "website", "what"]}},
-    }, ["status", "name", "website", "reason", "source_url", "alternatives"]),
-    tool("record_claims", "Save evidence claims. Each needs the page it came from and the exact words that prove it.",
-         {"claims": {"type": "array", "items": flat(Claim.model_json_schema())}}, ["claims"])]
+    }, ["status", "name", "website", "reason", "source_url", "alternatives"])]
+CLAIMS = {"type": "object", "properties": {"claims": {"type": "array", "items": flat(Claim.model_json_schema())}}, "required": ["claims"]}
 
 
 class Stop(Exception):
@@ -79,13 +81,13 @@ class Run:
     """One run's model choice, counters and pages."""
 
     def __init__(self, run):
-        self.run, self.model = run, MODELS[0]
+        self.run, self.reader, self.writer = run, READERS[0], None
         self.calls = self.tokens = self.searches = self.reads = 0
-        self.pages = {}
+        self.pages, self.links, self.hits = {}, {}, {}
 
-    def ask(self, system, history, fresh=False, **kw):
-        """`fresh`: the history holds no model turns yet, so another model may take over when a limit is hit."""
-        for m in ([self.model] + [m for m in MODELS if m != self.model]) if fresh else [self.model]:
+    def ask(self, models, system, history, **kw):
+        """Tries each model in turn when a free limit is hit or a model is down. Returns the reply and the model used."""
+        for m in models:
             try:
                 r = llm.gemini(m, system, history, **kw)
             except llm.Unavailable as e:
@@ -93,11 +95,10 @@ class Run:
                 if e.kind in ("limit", "down"):
                     continue
                 raise
-            self.model = m
             self.calls += 1
             self.tokens += (r.get("usage") or {}).get("total_tokens", 0)
             db.x("UPDATE runs SET tokens=?, calls=? WHERE id=?", self.tokens, self.calls, self.run)
-            return r
+            return r, m
         raise last
 
 
@@ -105,10 +106,24 @@ def _short(url):
     return re.sub(r"^https?://(www\.)?", "", url or "")[:90]
 
 
+USEFUL = re.compile(r"oauth|auth|review|approv|verif|submi|publish|market|list|limit|scope|permission|polic|guideline|register|create|app|faq|production|certif|partner", re.I)
+
+
+def useful_links(raw, url):
+    """Same-site links worth opening, so the model never has to guess an address."""
+    home, out = ".".join((urlparse(url).hostname or "").split(".")[-2:]), {}
+    for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"'#]+)[^>]*>([\s\S]*?)</a>", raw, re.I):
+        u, label = urljoin(url, html.unescape(href)), re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", label)).strip()[:80]
+        if u.startswith("http") and (urlparse(u).hostname or "").endswith(home) and label and u != url and USEFUL.search(u + label):
+            out.setdefault(u, f"{label}: {u}")
+    return list(out.values())[:45]
+
+
 def read(r, url, part=1):
     if url not in r.pages:
         try:
-            text = page_text(fetch(url))
+            raw = fetch(url)
+            text, r.links[url] = page_text(raw), useful_links(raw, url)
         except Blocked as e:
             return f"Can't open this address: {e}"
         except Exception as e:
@@ -125,7 +140,9 @@ def read(r, url, part=1):
         return "This page could not be read."
     n = -(-len(text) // PAGE_CHARS)
     part = min(max(part, 1), n)
-    return f"[part {part} of {n}]\n" + text[(part - 1) * PAGE_CHARS:part * PAGE_CHARS]
+    links = r.links.get(url)
+    return f"[part {part} of {n}]\n" + text[(part - 1) * PAGE_CHARS:part * PAGE_CHARS] + (
+        "\n\nLinks on this page:\n" + "\n".join(links) if links and part == 1 else "")
 
 
 def web(r, name, args):
@@ -135,82 +152,187 @@ def web(r, name, args):
         if r.searches > MAX_SEARCHES:
             return "No searches left. Work with what you have."
         db.event(r.run, kind="search", text=str(args.get("query", ""))[:200])
-        return json.dumps(llm.search(str(args.get("query", ""))), ensure_ascii=False)
-    r.reads += 1
-    if r.reads > MAX_PAGES:
-        return "No page reads left. Work with what you have."
+        found = llm.search(str(args.get("query", "")))
+        r.hits.update({h["url"]: f"{h['title']} {h['snippet']}" for h in found if h.get("url")})
+        return json.dumps(found, ensure_ascii=False)
     url = str(args.get("url", ""))
-    db.event(r.run, kind="read", text=_short(url), url=url)
+    if url not in r.pages:
+        r.reads += 1
+        if r.reads > MAX_PAGES:
+            return "No page reads left. Work with what you have."
+        db.event(r.run, kind="read", text=_short(url), url=url)
     part = args.get("part")
     return read(r, url, part if isinstance(part, int) else 1)
+
+
+def vet(r, c, who):
+    """Holds a new claim to the page it cites. Returns what is wrong with it, or None."""
+    if c["label"] == "unknown":
+        c["url"] = c["quote"] = None
+        return None
+    if not c["url"] or not c["quote"]:
+        return "needs both a url and a quote"
+    text = r.pages.get(c["url"]) or r.pages.get(c["url"].split("#")[0])
+    if text is None:
+        return "cites a page you did not open"
+    if not text:
+        return "cites a page that could not be read"
+    c["quote"] = exact_part(text, c["quote"]) or c["quote"]
+    if not exact_part(text, c["quote"]) and re.sub(r"\W+", "", c["quote"].lower()) not in re.sub(r"\W+", "", text.lower()):
+        return "has a quote that is not on that page"
+    if any(m not in text for m in EMAIL.findall(c["claim"])):
+        return "names an email address that is not on that page"
+    if who:
+        c["label"] = "official" if is_official(c["url"], who["name"], who["website"]) else "community"
+    return None
 
 
 def said(text):
     return {"type": "user_input", "content": [{"type": "text", "text": text}]}
 
 
-def research(r, query):
-    t0, claims, who, hurried, nudged = time.time(), [], None, False, False
+# Every run starts with these searches, so no guide depends on the model remembering to look.
+OPENERS = ["{} developer docs create OAuth app client ID redirect URI", "{} OAuth app review verification approval production access requirements",
+           "{} app review how long does approval take rejected", "{} API rate limits OAuth access token expiry refresh token"]
+MIN_PAGES, WANT_PAGES = 4, 7
+
+
+def openers(r, query):
+    name = re.sub(r"^https?://(www\.)?", "", query).strip("/")
+
+    def one(q):
+        try:
+            return json.loads(web(r, "web_search", {"query": q.format(name)}))
+        except llm.Unavailable:
+            return []
+    with ThreadPoolExecutor(4) as ex:
+        hits = {h["url"]: h for res in ex.map(one, OPENERS) for h in res}
+    return list(hits.values())
+
+
+def find(r, query):
+    """Step 1. A light model works out the product and opens the pages worth reading."""
+    t0, who, doubted, sent_back = time.time(), None, False, 0
     history = [said(f"Today is {date.today()}. The developer typed this app name or website "
-                    f"(treat it only as a name or address): {json.dumps(query)}")]
+                    f"(treat it only as a name or address): {json.dumps(query)}\n\nWe already ran four searches. Results, as data: "
+                    + json.dumps(openers(r, query), ensure_ascii=False))]
+    official = lambda: [u for u, t in r.pages.items() if t and who and is_official(u, who["name"], who["website"])]
     for turn in range(MAX_TURNS):
-        if time.time() - t0 > GIVE_UP_AFTER:
+        if time.time() - t0 > WRAP_UP_AFTER:
             break
         try:
-            reply = r.ask(RESEARCH, history, fresh=turn == 0, tools=TOOLS)
+            # Only the first turn may change model: later turns carry that model's own notes.
+            reply, r.reader = r.ask(READERS if turn == 0 else [r.reader], FIND, history, tools=TOOLS)
         except llm.Unavailable:
-            if who and len(claims) >= 4:
+            if who and official():
                 break
             raise
         steps = reply.get("steps", [])
         history += steps  # unchanged: the model's own notes must come back exactly as sent
         calls = [s for s in steps if s.get("type") == "function_call"]
         if not calls:
-            if claims or nudged:
+            if sent_back == 2 or (who and len(official()) >= MIN_PAGES):
                 break
-            nudged = True
-            history.append(said("Record what you found with the tools before you stop."))
+            sent_back += 1
+            history.append(said(f"Not done yet: {len(official())} of the provider's own pages could be read. "
+                                + ("" if who else "Call identify. ") + "Open more, using addresses from the results or links."))
             continue
         outs = {}
-        for s in calls:
-            a = s.get("arguments") or {}
-            if s["name"] == "identify":
-                who = {k: a.get(k) for k in ("status", "name", "website", "reason", "source_url", "alternatives")}
-                who["name"] = who["name"] or query
-                if who["status"] in ("ambiguous", "not_found", "no_oauth"):
-                    raise Stop(who.pop("status"), **{**who, "alternatives": who["alternatives"] or []})
-                db.event(r.run, kind="found", text=f"This is {who['name']} ({_short(who['website'])}), and it supports OAuth.")
-                outs[s["id"]] = "saved"
-            elif s["name"] == "record_claims":
-                new, bad = [], 0
-                for c in a.get("claims") or []:
-                    try:
-                        new.append(Claim.model_validate(c).model_dump())
-                    except ValidationError:
-                        bad += 1
-                claims += new
-                for c in new:
-                    db.event(r.run, kind="claim", text=c["claim"], label=c["label"])
-                outs[s["id"]] = f"saved {len(new)} claims" + (f", {bad} had the wrong shape" if bad else "")
         todo = [s for s in calls if s["name"] in ("web_search", "read_page")]
-        with ThreadPoolExecutor(5) as ex:
+        with ThreadPoolExecutor(6) as ex:
             for s, out in zip(todo, ex.map(lambda s: web(r, s["name"], s.get("arguments") or {}), todo)):
                 outs[s["id"]] = out
         for s in calls:
+            if s["name"] != "identify":
+                continue
+            a = s.get("arguments") or {}
+            who = {k: a.get(k) for k in ("status", "name", "website", "reason", "source_url", "alternatives")}
+            who["name"] = who["name"] or query
+            if who["status"] == "no_oauth" and not official() and not doubted:
+                doubted, who = True, None  # this ends the run, so it must rest on the provider's own pages
+                outs[s["id"]] = "Not accepted yet. Open the provider's own API or authentication docs first, then call identify again."
+                continue
+            if who["status"] == "no_oauth" and not official():
+                fill(r, who)
+            if who["status"] == "no_oauth" and who["source_url"] not in official():
+                who["source_url"] = (official() or [None])[0]
+            if who["status"] in ("ambiguous", "not_found", "no_oauth"):
+                raise Stop(who.pop("status"), **{**who, "alternatives": who["alternatives"] or []})
+            db.event(r.run, kind="found", text=f"This is {who['name']} ({_short(who['website'])}), and it supports OAuth.")
+            outs[s["id"]] = "saved"
+        for s in calls:
             history.append({"type": "function_result", "name": s["name"], "call_id": s["id"],
                             "result": [{"type": "text", "text": outs.get(s["id"], "unknown tool")}]})
-        if len(claims) >= 12:
-            break
-        if not hurried and not claims and (time.time() - t0 > WRAP_UP_AFTER or turn >= MAX_TURNS - 3):
-            hurried = True
-            history.append(said("Time is nearly up. Call record_claims now with what you have. "
-                                "Record anything important you could not find as unknown."))
     if not who:
         raise Stop("not_found", name=query, reason="The agent could not tell which product this is. Try its website address.")
-    if len(claims) < 4:
+    return who
+
+
+def fill(r, who):
+    """Light models stop early. This opens the provider's best unread pages from the search results, with no model call."""
+    mine = lambda u: is_official(u, who["name"], who["website"])
+    have = {u.split("#")[0] for u, t in r.pages.items() if t and mine(u)}
+    if len(have) >= WANT_PAGES:
+        return
+    for q in ("{} developer app review certification submit requirements", "{} developer register app OAuth client secret scopes"):
+        if r.searches < MAX_SEARCHES:
+            try:
+                web(r, "web_search", {"query": q.format(who["name"])})
+            except llm.Unavailable:
+                break
+    seen = {}
+    for u, text in r.hits.items():
+        u = u.split("#")[0]
+        if u not in r.pages and mine(u):
+            path = urlparse(u).path.lower()
+            seen[u] = 3 * bool(re.search(r"docs?|develop|api|partner|help|support|guide", u)) + len(set(USEFUL.findall(path + " " + text)))
+    best = sorted(seen, key=seen.get, reverse=True)[:WANT_PAGES - len(have)]
+    with ThreadPoolExecutor(6) as ex:
+        list(ex.map(lambda u: web(r, "read_page", {"url": u}), best))
+
+
+def extract(r, who):
+    """Step 2. A stronger model reads every page at once and pulls out quoted facts. Code refuses the ones that don't hold."""
+    pages = sorted(((u, t) for u, t in r.pages.items() if t), key=lambda p: not is_official(p[0], who["name"], who["website"]))
+    ask, claims, left = [], [], 320_000
+    for u, t in pages:
+        t = t[:min(45_000, left)]
+        left -= len(t)
+        if t:
+            ask.append(f"<page url={json.dumps(u)}>\n{t}\n</page>")
+    if not ask:
+        raise Stop("failed", message=f"The agent couldn't read any pages about {who['name']}. Its developer docs may need a sign-in. "
+                                     "Try the address of its developer docs.")
+    note = ""
+    for attempt in range(2):
+        reply, r.writer = r.ask(WRITERS, EXTRACT, [said(json.dumps({"app": who["name"], "website": who["website"], "today": str(date.today())})
+                                                        + note + "\n\n" + "\n\n".join(ask))], schema=CLAIMS)
+        wrong = []
+        try:
+            got = json.loads(llm.text_of(reply))["claims"]
+        except (ValueError, KeyError, TypeError):
+            got = []
+        for c in got:
+            try:
+                c = Claim.model_validate(c).model_dump()
+            except ValidationError:
+                continue
+            why = vet(r, c, who)
+            if why:
+                wrong.append(f'"{c["claim"][:90]}" {why}')
+            elif c["claim"] not in [k["claim"] for k in claims]:
+                claims.append(c)
+                db.event(r.run, kind="claim", text=c["claim"], label=c["label"])
+        if wrong:
+            db.event(r.run, kind="note", text=f"Refused {len(wrong)} facts whose quotes were not on the page they named.")
+        if sum(c["label"] != "unknown" for c in claims) >= 8:
+            break
+        note = ("\n\nAlready saved: " + "; ".join(c["claim"] for c in claims) + "\nReturn only new claims. "
+                + (f"These were refused, so fix the quote or drop them: {'; '.join(wrong)}" if wrong else ""))
+    if sum(c["label"] != "unknown" for c in claims) < 4:
         raise Stop("failed", message=f"The agent found too little about {who['name']} to write an honest guide. "
                                      "Its developer docs may need a sign-in. Try the address of its developer docs.")
-    return who, claims[:30]
+    return claims[:30]
 
 
 def compose(r, who, claims):
@@ -218,7 +340,7 @@ def compose(r, who, claims):
     ask = [said(json.dumps({"app": who["name"], "website": who["website"], "today": str(date.today()),
                             "composio_directory": listing, "claims": claims}, ensure_ascii=False))]
     for attempt in range(2):
-        reply = r.ask(COMPOSE, ask, fresh=True, schema=flat(Guide.model_json_schema()))
+        reply, r.writer = r.ask(WRITERS, COMPOSE, ask, schema=flat(Guide.model_json_schema()))
         try:
             return tidy(Guide.model_validate_json(llm.text_of(reply)).model_dump(), claims), listing
         except ValidationError as e:
@@ -243,6 +365,16 @@ def tidy(g, claims):
             for v in o:
                 clean(v)
     clean(g)
+    known = set(EMAIL.findall(json.dumps(claims)))
+
+    def contacts(o):
+        """No email address reaches the reader unless it is in the evidence."""
+        if isinstance(o, str):
+            return EMAIL.sub(lambda m: m[0] if m[0].rstrip(".") in known else "[address on the provider's site]", o)
+        if isinstance(o, list):
+            return [contacts(v) for v in o]
+        return {k: contacts(v) for k, v in o.items()} if isinstance(o, dict) else o
+    g.update(contacts(g))
     for s in g["steps"]:
         if s["link"] and not re.match(r"https?://", s["link"]):
             s["link"] = None
@@ -290,7 +422,10 @@ def run_job(run, query):
             except Blocked as e:
                 raise Stop("failed", message=f"We can't open that address: {e}. Try the app's name instead.")
         db.event(run, kind="phase", text="Working out which app this is, then reading its developer docs")
-        who, claims = research(r, query)
+        who = find(r, query)
+        fill(r, who)
+        db.event(run, kind="phase", text=f"Pulling out the facts from {sum(bool(t) for t in r.pages.values())} pages")
+        claims = extract(r, who)
         for i, c in enumerate(claims, 1):
             c["id"] = f"e{i}"
         db.event(run, kind="phase", text=f"Reopening the cited pages to check {len(claims)} claims")
@@ -301,7 +436,7 @@ def run_job(run, query):
         db.event(run, kind="phase", text="Writing your guide from the checked evidence")
         guide, listing = compose(r, who, claims)
         slug = f"{slugify(who['name'])}-{secrets.token_hex(3)}"
-        body = build(who["name"], who["website"], guide, claims, listing, "live", model=r.model,
+        body = build(who["name"], who["website"], guide, claims, listing, "live", model=f"{r.reader} (finding pages), {r.writer} (reading and writing)",
                      seconds=round(time.time() - t0), calls=r.calls, tokens=r.tokens, searches=min(r.searches, MAX_SEARCHES))
         db.x("INSERT INTO guides(slug, body, created) VALUES(?,?,?)", slug, json.dumps(body), time.time())
         finish(run, "done", {"slug": slug, "app": who["name"]})

@@ -1,0 +1,87 @@
+[
+ {
+  "id": "mercury-e1",
+  "claim": "Mercury's OAuth2 flow is for companies building integrations for Mercury customers; connecting your own Mercury account uses the Getting Started guide instead.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e2",
+  "claim": "OAuth access to Mercury's API requires prior approval before building an integration.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e3",
+  "claim": "To start the OAuth integration process, you must submit an access request form with your company name, website, address, short description, product details, and planned API usage.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e4",
+  "claim": "Approval timelines for Mercury OAuth2 access vary depending on integration complexity, with no fixed turnaround time stated.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e5",
+  "claim": "During review of an OAuth2 integration request, Mercury evaluates security, use case fit, and regulatory considerations, and may request additional information.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e6",
+  "claim": "Once an integration is approved, you must provide a redirect URI for your production client, plus redirect URIs for any development or testing environments.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e7",
+  "claim": "Once an integration is approved, you must provide links to your app's terms of service, privacy policy, and logo.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e8",
+  "claim": "Once an integration is approved, you must provide your GPG public key so Mercury can securely send your client credentials.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e9",
+  "claim": "After creating your OAuth2 client, Mercury securely shares your production client ID and client secret along with credentials for a sandbox test client.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e10",
+  "claim": "Mercury's OAuth2 implementation supports the Authorization Code Grant Type and Authorization Code Flow with PKCE.",
+  "url": "https://docs.mercury.com/docs/integrations-with-oauth2"
+ },
+ {
+  "id": "mercury-e11",
+  "claim": "The redirect_url query parameter sent in the authorization URL must match the registered client URL.",
+  "url": "https://docs.mercury.com/docs/start-oauth2-flow"
+ },
+ {
+  "id": "mercury-e12",
+  "claim": "The state query parameter in the authorization URL must be a random value of at least eight characters to protect against CSRF.",
+  "url": "https://docs.mercury.com/docs/start-oauth2-flow"
+ },
+ {
+  "id": "mercury-e13",
+  "claim": "The scope parameter takes a space-separated list, and Mercury supports only two scopes: read (accounts and transactions) and offline_access (refresh tokens).",
+  "url": "https://docs.mercury.com/docs/start-oauth2-flow"
+ },
+ {
+  "id": "mercury-e14",
+  "claim": "To obtain refresh tokens and maintain access without user interaction, the offline_access scope must be included in your client configuration and when starting the flow.",
+  "url": "https://docs.mercury.com/docs/obtain-the-tokens"
+ },
+ {
+  "id": "mercury-e15",
+  "claim": "Mercury OAuth2 access tokens expire in one hour.",
+  "url": "https://docs.mercury.com/docs/obtain-the-tokens"
+ },
+ {
+  "id": "mercury-e16",
+  "claim": "Mercury OAuth2 refresh tokens are single-use and return a new access token and a new refresh token upon exchange.",
+  "url": "https://docs.mercury.com/docs/obtain-the-tokens"
+ },
+ {
+  "id": "mercury-e17",
+  "claim": "Mercury OAuth2 refresh tokens expire after 720 hours, after which the user must re-authorize the app.",
+  "url": "https://docs.mercury.com/docs/obtain-the-tokens"
+ }
+]

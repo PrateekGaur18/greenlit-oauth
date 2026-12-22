@@ -93,6 +93,7 @@ Real runs on apps outside the library, on free services. First progress showed i
 | Xero | Bring-your-own app with a cap on uncertified apps | Full guide, but thinner: no registration steps found | 91 s | 8 |
 | OpenWeather | No OAuth | Said so, and linked its FAQ | 11 s | 3 |
 | Zorblaxify | Made-up name | Said it could not find the app | 3 s | 1 |
+| Help Scout | On the public site while Google's stronger free models were overloaded | Guide written by a lighter model, and labelled so. It says it could not find whether a review applies | 107 s | 9 |
 
 The separate reviewer then checked 35 claims from the Front and Mercury guides: 32 confirmed, 3 said slightly too much, 0 wrong. It also found a rule that the Front guide had missed, on how AI agents may connect. The agent now looks for such rules on every app.
 
@@ -102,6 +103,8 @@ The separate reviewer then checked 35 claims from the Front and Mercury guides: 
 - It named a contact address that Pipedrive's page doesn't show. The page hides the real one, and the model had filled the gap. Code now restores hidden addresses and refuses any address that isn't on the page.
 - It labelled a blog as an official source. Code now decides that from the page's address.
 - It said OpenWeather has no OAuth on the strength of another company's blog. It must now open the provider's own pages first.
+- On the public site, Google's stronger free models were overloaded. One run failed and the next took 220 seconds. The agent now tries other models, stops waiting for slow ones, and labels a guide written by a lighter model.
+- That lighter model turned "we found no review rule" into "Easy, 0 minutes". Code now never rates a launch Easy unless the evidence says something about review.
 
 
 ## What we could not find out

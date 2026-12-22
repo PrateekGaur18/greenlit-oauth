@@ -66,6 +66,8 @@ The separate reviewer then checked {len(live)} claims from the Front and Mercury
 - It named a contact address that Pipedrive's page doesn't show. The page hides the real one, and the model had filled the gap. Code now restores hidden addresses and refuses any address that isn't on the page.
 - It labelled a blog as an official source. Code now decides that from the page's address.
 - It said OpenWeather has no OAuth on the strength of another company's blog. It must now open the provider's own pages first.
+- On the public site, Google's stronger free models were overloaded. One run failed and the next took 220 seconds. The agent now tries other models, stops waiting for slow ones, and labels a guide written by a lighter model.
+- That lighter model turned "we found no review rule" into "Easy, 0 minutes". Code now never rates a launch Easy unless the evidence says something about review.
 """)
 out.append("\n## What we could not find out\n\nEach guide lists these too. We left the gap instead of guessing.")
 for k, name in NAMES.items():

@@ -33,5 +33,12 @@
   "what": "Said it could not find the app",
   "seconds": 3,
   "calls": 1
+ },
+ {
+  "app": "Help Scout",
+  "why": "On the public site while Google's stronger free models were overloaded",
+  "what": "Guide written by a lighter model, and labelled so. It says it could not find whether a review applies",
+  "seconds": 107,
+  "calls": 9
  }
 ]

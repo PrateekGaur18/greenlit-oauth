@@ -23,7 +23,7 @@ FIN = dict(difficulty="Hard", rule="r", hands_on_min_minutes=30, hands_on_max_mi
 
 def test_wait_needs_a_matching_source():
     g = dict(test=copy.deepcopy(FIN), launch=copy.deepcopy(FIN), steps=[])
-    out = agent.tidy(g, [dict(id="e2", label="unconfirmed")])
+    out = agent.tidy(g, [dict(id="e2", label="unconfirmed", topic="review_wait")])
     assert out["launch"]["wait_source"] == "estimate" and out["launch"]["evidence"] == ["e2"]
     assert out["launch"]["hands_on_max_minutes"] == 30
 

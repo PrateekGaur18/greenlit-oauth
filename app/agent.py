@@ -69,7 +69,7 @@ TOOLS = [
     }, ["status", "name", "website", "reason", "source_url", "alternatives"])]
 CLAIMS = {"type": "object", "properties": {"claims": {"type": "array", "items": flat(Claim.model_json_schema())}}, "required": ["claims"]}
 CLAIMS["properties"]["claims"]["items"]["required"] = ["topic", "claim", "label", "url", "quote", "about"]
-RULES = 5  # raised when the code rules below change, so guides written under older rules are not offered as current
+RULES = 6  # raised when the code rules below change, so guides written under older rules are not offered as current
 
 
 class Stop(Exception):
@@ -519,6 +519,10 @@ def sourced_wait(f, claims):
         f.update(wait_min_days=None, wait_max_days=None)
 
 
+NO_REVIEW_READ = "We found no review in the sources we read. That is not proof there is none, so ask the provider before your users connect."
+GAP = "Whether the provider reviews an app before your users can connect."
+
+
 def no_review_facts(g):
     """We found nothing on review. That is a gap in our reading, not proof that there is no review."""
     f = g["launch"]
@@ -529,11 +533,10 @@ def no_review_facts(g):
                  hands_on_basis="Our estimate: asking the provider whether a review applies, and preparing what it asks for.")
     f.update(wait_min_days=None, wait_max_days=None, wait_text="Provider doesn't say", wait_source="not_stated",
              wait_note="See Approval below.")
-    g["approval_trigger"] = {"text": "We found no review in the sources we read. That is not proof there is none, so ask the provider before your users connect.", "evidence": []}
+    g["approval_trigger"] = {"text": NO_REVIEW_READ, "evidence": []}
     g["approval_submit"] = g["approval_rejections"] = []
-    gap = "Whether the provider reviews an app before your users can connect."
-    if gap not in g["unknowns"]:
-        g["unknowns"].insert(0, gap)
+    if GAP not in g["unknowns"]:
+        g["unknowns"].insert(0, GAP)
 
 
 THEIR_JOB = re.compile(r"token exchange|exchang\w* (the |this |that |an? |your )?(temporary |authori[sz]ation )?code|refresh\w* (the |an? |your )?(access )?tokens?\b"
@@ -603,6 +606,8 @@ def sourced_only(g, by):
     g["steps"] = [s for s in g.get("steps", []) if backed(s) or ours(s)]
     for k in ("prerequisites", "blockers", "approval_submit", "approval_rejections"):
         g[k] = [x for x in g.get(k, []) if backed(x)]
+    if "biggest_blocker" in g and not backed({"evidence": g.get("biggest_blocker_evidence", [])}):
+        g.update(biggest_blocker="We could not establish the biggest blocker.", biggest_blocker_evidence=[])
     # What to submit and why apps get rejected must rest on a fact about the review, not on a fact about something else.
     about_review = lambda item: any(by[i].get("topic") in REVIEW_TOPICS for i in item.get("evidence", []) if i in by)
     for k in ("approval_submit", "approval_rejections"):
@@ -712,6 +717,12 @@ def enforce(g, claims):
             L.update(difficulty="Medium", rule="Your users can connect without a review, so this is not Hard.")
         L.update(wait_min_days=None, wait_max_days=None, wait_text="No review needed", wait_source="no_review",
                  wait_note=gate["what"] or None)
+        # A quoted fact says users can connect without a review, so the page must not also call that an open question.
+        gate["evidence"] = [i for i in gate["evidence"] if real(by[i])]
+        g["unknowns"] = [u for u in g["unknowns"] if u != GAP]
+        if (g.get("approval_trigger") or {}).get("text") == NO_REVIEW_READ:
+            g["approval_trigger"] = {"text": "Nothing before your users connect." + (" A review applies only if you ask for a listing." if gate["listing_review"] else ""),
+                                     "evidence": gate["evidence"]}
     elif L["wait_source"] in ("official", "community") and (not wait_holds(L, by) or all(
             about_listing(by[i]) for i in L["evidence"] if i in by and by[i].get("topic") == "review_wait")):
         L.update(wait_min_days=None, wait_max_days=None, wait_text="Provider doesn't say", wait_source="not_stated",

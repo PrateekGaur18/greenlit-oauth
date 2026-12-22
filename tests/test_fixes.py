@@ -356,3 +356,25 @@ def test_an_old_guide_lists_each_open_question_once_in_todays_words():
     agent.enforce(g, [])
     assert sum("must pass before" in u for u in g["unknowns"]) == 1 and sum(u.startswith("Whether the provider reviews") for u in g["unknowns"]) <= 1
     assert not any("customers" in u for u in g["unknowns"])
+
+
+def test_no_review_needed_is_not_also_listed_as_an_open_question():
+    claims = [{"id": "e1", "label": "official", "topic": "limit", "claim": "You can create and use a public connection without listing it.",
+               "quote": "You can create and use a public connection without listing it.", "url": "https://developers.notion.com/x"},
+              {"id": "e2", "label": "unknown", "topic": "review_wait", "claim": "We did not find a review time.", "quote": None, "url": None}]
+    fin = dict(difficulty="Medium", rule="r", hands_on_min_minutes=15, hands_on_max_minutes=60, hands_on_basis="b", wait_min_days=None, wait_max_days=None,
+               wait_text="None", wait_note=None, wait_source="no_review", evidence=["e1"])
+    g = dict(test=dict(fin), launch=dict(fin), unknowns=[], steps=[], biggest_blocker="x", biggest_blocker_evidence=["e1"],
+             customer_gate=dict(review_before_customers="no", what="Users can connect to an unlisted public connection without a review.",
+                                unlisted_limits="", listing_review="", evidence=["e1", "e2"]))
+    agent.no_review_facts(g)
+    agent.enforce(g, claims)
+    assert g["customer_gate"]["review_before_customers"] == "no" and g["customer_gate"]["evidence"] == ["e1"]
+    assert agent.GAP not in g["unknowns"] and g["approval_trigger"]["text"].startswith("Nothing before your users connect")
+
+
+def test_a_biggest_blocker_with_no_source_is_not_shown_as_one():
+    g = {"steps": [], "unknowns": [], "prerequisites": [], "blockers": [], "approval_submit": [], "approval_rejections": [],
+         "biggest_blocker": "No review requirement is specified.", "biggest_blocker_evidence": []}
+    agent.sourced_only(g, {})
+    assert g["biggest_blocker"] == "We could not establish the biggest blocker."

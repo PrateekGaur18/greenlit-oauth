@@ -1,0 +1,335 @@
+{
+ "headline": "You can test in a free sandbox today. Connecting any real company, even your own, needs Intuit to approve an app assessment first.",
+ "biggest_blocker": "Production keys appear only after Intuit approves your app assessment questionnaire. This applies to private, unlisted apps too. If you are sent to manual review, Intuit publishes no wait time.",
+ "biggest_blocker_evidence": [
+  "quickbooks-04",
+  "quickbooks-06",
+  "quickbooks-08"
+ ],
+ "own_app_advice": "Start with Composio's managed QuickBooks app if you want to prove your agent works or connect a few early users. It already exists, so you do not register an app with Intuit yourself. Set up your own app when you want your own name on the consent screen, control over scopes and keys, or a direct relationship with Intuit for a product you will sell. Your own app brings the app assessment and Intuit's usage limits with it. Read Intuit's AI data rules whichever way you go.",
+ "test": {
+  "difficulty": "Easy",
+  "rule": "Easy, because a sandbox company comes with a self-serve developer account and we found no review for development keys; this covers sandbox data only, not your own real company.",
+  "hands_on_min_minutes": 20,
+  "hands_on_max_minutes": 45,
+  "hands_on_basis": "Our estimate: one sign-up form, one app, one scope choice, one redirect URL, two keys to copy and one test connection. We did not run the setup.",
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_text": "No wait for the sandbox",
+  "wait_source": "no_review",
+  "evidence": [
+   "quickbooks-02",
+   "quickbooks-03",
+   "quickbooks-04"
+  ],
+  "wait_note": null
+ },
+ "launch": {
+  "difficulty": "Hard",
+  "rule": "Hard, because every app that connects to a real QuickBooks company, even a private one, must have its app assessment approved before it gets production keys.",
+  "hands_on_min_minutes": 90,
+  "hands_on_max_minutes": 240,
+  "hands_on_basis": "Our estimate: Intuit says about 30 minutes for app details and about 40 minutes for the questionnaire once your data is ready. We added 20 to 170 minutes to gather answers and prepare the policy pages and URLs. Store listing is not included.",
+  "wait_min_days": 0,
+  "wait_max_days": null,
+  "wait_text": "Minutes, or unknown if reviewed by hand",
+  "wait_source": "official",
+  "evidence": [
+   "quickbooks-04",
+   "quickbooks-05",
+   "quickbooks-06",
+   "quickbooks-07",
+   "quickbooks-08",
+   "quickbooks-09"
+  ],
+  "wait_note": "A status typically appears within five minutes, but it may not be an approval. Intuit gives no time for manual review. One integration vendor suggests budgeting 1 to 3 weeks."
+ },
+ "prerequisites": [
+  {
+   "item": "An Intuit Developer account",
+   "why": "Only apps registered with Intuit can use its OAuth server. Sign-up asks for basic company information and a workspace name.",
+   "needed_for": "test",
+   "evidence": [
+    "quickbooks-01",
+    "quickbooks-02"
+   ]
+  },
+  {
+   "item": "A sandbox company in the right country",
+   "why": "One comes with your account, and you can create up to 10. Sandboxes are region-specific, and you cannot change the country later.",
+   "needed_for": "test",
+   "evidence": [
+    "quickbooks-02",
+    "quickbooks-03"
+   ]
+  },
+  {
+   "item": "Public End User License Agreement and Privacy Policy pages",
+   "why": "Intuit asks for both URLs before it gives you production credentials.",
+   "needed_for": "launch",
+   "evidence": [
+    "quickbooks-05"
+   ]
+  },
+  {
+   "item": "A host domain with launch, disconnect and connect/reconnect URLs",
+   "why": "These are part of the app details for production, along with categories, regulated industries and hosting regions.",
+   "needed_for": "launch",
+   "evidence": [
+    "quickbooks-05"
+   ]
+  },
+  {
+   "item": "An https redirect URL on a domain name",
+   "why": "Production redirect URLs must use https and cannot be IP addresses.",
+   "needed_for": "launch",
+   "evidence": [
+    "quickbooks-10"
+   ]
+  },
+  {
+   "item": "A written summary of how your AI handles QuickBooks data",
+   "why": "You must disclose external AI providers, data kept in agent memory or logs, and whether the agent can change records without the user approving each action.",
+   "needed_for": "launch",
+   "evidence": [
+    "quickbooks-24"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Create your Intuit Developer account",
+   "detail": "Sign up on the Intuit Developer site. Enter your basic company information and a workspace name. A sandbox company is included.",
+   "stage": "test",
+   "who": "you",
+   "link": "https://developer.intuit.com/app/developer/qbo/docs/get-started/start-developing-your-app",
+   "evidence": [
+    "quickbooks-02"
+   ]
+  },
+  {
+   "title": "Create the app and pick scopes",
+   "detail": "Open the App dashboard and create an app. For accounting data, choose com.intuit.quickbooks.accounting. Add com.intuit.quickbooks.payment only if your agent needs payments. Scopes can be added later but not removed, and a change means users must authorize again.",
+   "stage": "test",
+   "who": "you",
+   "link": "https://developer.intuit.com/app/developer/qbo/docs/learn/scopes",
+   "evidence": [
+    "quickbooks-02",
+    "quickbooks-11"
+   ]
+  },
+  {
+   "title": "Add the redirect URL for development",
+   "detail": "Copy the redirect URL shown in the Composio dashboard and add it to your app's redirect URIs for development. Copy it exactly, with no query parameters added. If you also run your own local callback, Intuit allows localhost without https for sandbox.",
+   "stage": "test",
+   "who": "you",
+   "link": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/set-redirect-uri",
+   "evidence": [
+    "quickbooks-10"
+   ]
+  },
+  {
+   "title": "Connect the sandbox company",
+   "detail": "Copy the development client ID and client secret from your Intuit app into your QuickBooks auth settings in Composio. Set the API base URL to https://sandbox-quickbooks.api.intuit.com/v3. Connect, choose the sandbox company, and read one record. Development keys do not work with real companies.",
+   "stage": "test",
+   "who": "you",
+   "link": "https://developer.intuit.com/app/developer/qbo/docs/get-started/get-client-id-and-client-secret",
+   "evidence": [
+    "quickbooks-03",
+    "quickbooks-04"
+   ]
+  },
+  {
+   "title": "Write your policy pages and AI disclosure",
+   "detail": "Draft the End User License Agreement and Privacy Policy, and publish them at public URLs. List each external AI provider, what QuickBooks data stays in agent memory or logs and for how long, and which records the agent can create, modify or delete without approval. Confirm that no Intuit data is used to train or fine-tune models.",
+   "stage": "launch",
+   "who": "prepare",
+   "link": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/platform-requirements",
+   "evidence": [
+    "quickbooks-05",
+    "quickbooks-23",
+    "quickbooks-24"
+   ]
+  },
+  {
+   "title": "Fill in the production app details",
+   "detail": "Bring your developer account profile up to date. Then enter the End User License Agreement and Privacy Policy URLs, host domain, launch, disconnect and connect/reconnect URLs, categories, regulated industries and hosting regions. Intuit says this takes about 30 minutes.",
+   "stage": "launch",
+   "who": "you",
+   "link": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+   "evidence": [
+    "quickbooks-05"
+   ]
+  },
+  {
+   "title": "Submit the app assessment questionnaire",
+   "detail": "Collect your answers first, then complete the questionnaire. Intuit says it takes about 40 minutes with the data ready. Check every answer before you submit, because you cannot edit it afterwards unless Intuit asks for changes.",
+   "stage": "launch",
+   "who": "prepare",
+   "link": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ",
+   "evidence": [
+    "quickbooks-06"
+   ]
+  },
+  {
+   "title": "Check the assessment status",
+   "detail": "Look at your app dashboard. A status typically appears within five minutes, but that is not a promise of approval. If the assessment is rejected, Intuit reviews your answers manually. The app cannot add new connections during that review.",
+   "stage": "launch",
+   "who": "you",
+   "link": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ",
+   "evidence": [
+    "quickbooks-07",
+    "quickbooks-08"
+   ]
+  },
+  {
+   "title": "Switch to production keys and connect a real company",
+   "detail": "After approval, copy the production client ID and secret into your auth settings in Composio. Add the redirect URL from the Composio dashboard to the production redirect URIs; it must use https. Remove the sandbox base URL. Connect your own real company first, then invite users.",
+   "stage": "launch",
+   "who": "you",
+   "link": "https://developer.intuit.com/app/developer/qbo/docs/get-started/get-client-id-and-client-secret",
+   "evidence": [
+    "quickbooks-03",
+    "quickbooks-04",
+    "quickbooks-10"
+   ]
+  },
+  {
+   "title": "Plan for token and API limits",
+   "detail": "Access tokens last one hour. Refresh tokens expire after 100 days without use and last five years at most. If you store tokens yourself, save the newest refresh token each time, because its value changes every 24 hours. Keep each company under 500 requests a minute and 10 at once.",
+   "stage": "launch",
+   "who": "agent",
+   "link": "https://help.developer.intuit.com/s/article/API-call-limits-and-throttling",
+   "evidence": [
+    "quickbooks-12",
+    "quickbooks-22"
+   ]
+  },
+  {
+   "title": "Optional: apply for a store listing",
+   "detail": "Skip this if you market the app privately. A listing adds technical, security and marketing reviews. Intuit's estimates, none guaranteed: an email within 2 business days; a technical response 10 business days after you confirm readiness; a security review of up to 30 business days from the start of the scan; and marketing review 5 business days after security approval. One developer, quoted second-hand, was still in technical review after about 1 month and 10 days. Ask Intuit which paid tier you need, because its FAQ says Silver in one place and Gold or Platinum in another.",
+   "stage": "launch",
+   "who": "you",
+   "link": "https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review",
+   "evidence": [
+    "quickbooks-13",
+    "quickbooks-14",
+    "quickbooks-15",
+    "quickbooks-16",
+    "quickbooks-19"
+   ]
+  }
+ ],
+ "approval_trigger": {
+  "text": "Any connection to a real QuickBooks Online company triggers the app assessment, even for a private app. Store listing is optional and has its own separate reviews.",
+  "evidence": [
+   "quickbooks-06",
+   "quickbooks-13"
+  ]
+ },
+ "approval_submit": [
+  {
+   "text": "The completed app assessment questionnaire.",
+   "evidence": [
+    "quickbooks-06"
+   ]
+  },
+  {
+   "text": "App details: End User License Agreement and Privacy Policy URLs, host domain, launch, disconnect and connect/reconnect URLs, categories, regulated industries and hosting regions.",
+   "evidence": [
+    "quickbooks-05"
+   ]
+  },
+  {
+   "text": "For generative AI apps: your external AI providers, the data kept in agent memory or logs, and whether the agent can create, modify or delete records without the user approving each action.",
+   "evidence": [
+    "quickbooks-24"
+   ]
+  }
+ ],
+ "approval_rejections": [
+  {
+   "text": "We found no published list of common rejection reasons. The items below are Intuit's rules, not reported rejections.",
+   "evidence": []
+  },
+  {
+   "text": "Using Intuit content or user data to train or fine-tune AI models is forbidden, whether you do it or a third party does.",
+   "evidence": [
+    "quickbooks-23"
+   ]
+  },
+  {
+   "text": "Generative AI apps must make the required AI disclosures, so do not leave them incomplete.",
+   "evidence": [
+    "quickbooks-24"
+   ]
+  },
+  {
+   "text": "Store listing only: all critical, high and medium security issues must be fixed before the app can be published.",
+   "evidence": [
+    "quickbooks-17"
+   ]
+  }
+ ],
+ "blockers": [
+  {
+   "see": "Your keys work with the sandbox but not with a real company, even your own.",
+   "do": "You are using development keys. Complete the app details and the assessment, then switch to the production client ID and secret.",
+   "contact": null,
+   "evidence": [
+    "quickbooks-04",
+    "quickbooks-06"
+   ]
+  },
+  {
+   "see": "Your assessment is rejected or goes to manual review.",
+   "do": "Do not promise users a launch date, because Intuit publishes no wait and the app cannot add new connections meanwhile. Open a support ticket and answer any follow-up questions. If you cannot open one, use the community forums: Intuit's program guide says tickets start at the paid Silver tier, which conflicts with its assessment FAQ.",
+   "contact": "Intuit Developer support ticket: product 'App assessment questionnaire', category 'Get help with questionnaire'",
+   "evidence": [
+    "quickbooks-08",
+    "quickbooks-26"
+   ]
+  },
+  {
+   "see": "Your AI provider, or your own team, may train on user data.",
+   "do": "Turn that off for all QuickBooks data before you submit. Intuit's terms forbid training or fine-tuning AI models on it.",
+   "contact": null,
+   "evidence": [
+    "quickbooks-23"
+   ]
+  },
+  {
+   "see": "You plan to build on the beta QuickBooks MCP server.",
+   "do": "Do not use it for a commercial app yet, because Intuit does not allow that. Use the Accounting API instead.",
+   "contact": null,
+   "evidence": [
+    "quickbooks-25"
+   ]
+  },
+  {
+   "see": "Read calls start failing late in a busy month.",
+   "do": "Check your CorePlus usage. The free Builder tier blocks these mostly-read calls above 500,000 a month. Cut repeated reads, or move to Silver at US$300 a month with 1 million included.",
+   "contact": null,
+   "evidence": [
+    "quickbooks-20",
+    "quickbooks-21"
+   ]
+  }
+ ],
+ "message": {
+  "send_to": "Intuit Developer support ticket. Product: 'App assessment questionnaire'. Category: 'Get help with questionnaire'.",
+  "subject": "App assessment questions for [app name], a private AI app",
+  "body": "Hello Intuit Developer team,\n\nI am preparing the app assessment for [app name] (app ID: [app ID]). It is a private, unlisted app from [company name], based in [country]. It is an AI agent that helps users [main task] with their QuickBooks Online data.\n\nThe app uses the scope [scope name]. Users connect through Composio, an integration platform that [stores] the OAuth tokens for us. Our external AI provider is [provider name]. We [do not] use QuickBooks data to train or fine-tune AI models.\n\nCould you please help with three questions?\n\n1. If our assessment goes to manual review, how long does it usually take?\n2. Do we need any extra approval or documents because Composio stores the tokens for our app?\n3. Can a developer based in [country] get production keys, and do any extra terms apply?\n\nWe hope to launch on [target date]. I am happy to send more detail.\n\nThank you,\n[your name]\n[your role, company name]\n[your email]"
+ },
+ "next_action": "Create an Intuit Developer account and connect your agent to the included sandbox company.",
+ "unknowns": [
+  "How long manual review takes after a rejected assessment or follow-up questions. Intuit publishes no figure.",
+  "Common reasons for rejection. Intuit publishes requirements only.",
+  "Which paid tier allows a store listing. Intuit's FAQ says Silver avoids a delisting, but also says listing is for Gold and Platinum partners.",
+  "Whether unlisted production apps have a cap on connections. We found none stated. One Intuit page says apps with over 500 connections are reviewed every year; another says all apps are.",
+  "Whether developers outside the US, UK, Australia and Canada can get production keys or a listing, and on what terms.",
+  "Whether a platform such as Composio may hold tokens for your own app without extra approval. Intuit's terms require processor agreements and disclosure, but we found no specific approval process.",
+  "When the first refresh tokens expire under the five-year limit. We could not open Intuit's blog post on this.",
+  "How the setup goes in practice. We did not create an account or an app."
+ ]
+}

@@ -78,7 +78,7 @@
     },
     {
       "title": "Copy the redirect URL from Composio",
-      "detail": "In the Composio dashboard, start a GitHub auth config that uses your own credentials. Copy the redirect URL shown there. Do not take it from a guide or screenshot, since the published ones differ.",
+      "detail": "Open the GitHub setup in the Composio dashboard and copy the redirect URL shown there. Do not take it from a guide or screenshot, since the published ones differ.",
       "stage": "test",
       "who": "you",
       "link": null,
@@ -94,7 +94,7 @@
     },
     {
       "title": "Put the client ID and secret into Composio",
-      "detail": "Open your new app in GitHub, copy the client ID, and get a client secret. The web sign-in flow needs the secret to exchange the code for a token. Paste both into the Composio auth config from step 3. Save the secret in a password manager or secret store straight away, and never in your code. Choose only the scopes your agent needs.",
+      "detail": "Open your new app in GitHub, copy the client ID, and get a client secret. The web sign-in flow needs the secret to exchange the code for a token. Enter both in the Composio dashboard, where you copied the redirect URL. Save the secret in a password manager or secret store straight away, and never in your code. Choose only the scopes your agent needs.",
       "stage": "test",
       "who": "you",
       "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
@@ -118,7 +118,7 @@
     },
     {
       "title": "Handle GitHub's limits",
-      "detail": "Have your coding agent slow down and retry when GitHub reports a rate limit. API calls count against each user's own 5,000 requests an hour, shared with their other apps and personal tokens. Your app can make 2,000 access token requests an hour. Reuse stored tokens: beyond ten for the same user, app and scopes, creating another revokes an existing one.",
+      "detail": "Have your coding agent slow down and retry when GitHub reports a rate limit. API calls count against each user's own 5,000 requests an hour, shared with their other apps and personal tokens. That rises to 15,000 for members of a GitHub Enterprise Cloud organisation that owns or approved your app. Your app can make 2,000 access token requests an hour. Reuse stored tokens: beyond ten for the same user, app and scopes, creating another revokes an existing one.",
       "stage": "launch",
       "who": "agent",
       "link": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",

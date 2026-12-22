@@ -29,6 +29,7 @@ class Finish(M):
     wait_min_days: Optional[float]
     wait_max_days: Optional[float]
     wait_text: str
+    wait_note: Optional[str] = None
     wait_source: Literal["official", "community", "estimate", "not_stated", "no_review"]
     evidence: list[str]
 

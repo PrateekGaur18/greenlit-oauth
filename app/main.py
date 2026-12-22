@@ -66,8 +66,10 @@ def mins(a, b):
         return f(a)
     if b < 90:
         return f"{a}–{b} min"
-    if a < 90:
+    if a < 90 and a % 60:
         return f"{f(a)} to {f(b)}"
+    if a < 90:
+        return f"{a // 60}–{f(b)}"
     return f(a).replace(" hours", "") + "–" + f(b)
 
 
@@ -107,7 +109,7 @@ def md(g):
          "## Verdict", "", "| | Difficulty | Your work | Provider's wait |", "|---|---|---|---|"]
     for k, n in (("test", "Test with your own account"), ("launch", "Launch to real users")):
         f = G[k]
-        o.append(f"| {n} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {f['wait_text']} ({WAIT[f['wait_source']]}) |")
+        o.append(f"| {n} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {f['wait_text']} ({WAIT[f['wait_source']]}){' ' + f['wait_note'] if f.get('wait_note') else ''} |")
     o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{ev(G['biggest_blocker_evidence'])}", "",
           "## Do you need your own app?", "", G["own_app_advice"], "", "## Before you start", ""]
     o += [f"- {p['item']}: {p['why']} (needed to {p['needed_for']}){ev(p['evidence'])}" for p in G["prerequisites"]]

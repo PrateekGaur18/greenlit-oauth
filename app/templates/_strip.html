@@ -4,8 +4,8 @@
 {% for n, p in TICKS %}<span class="tick" style="left:{{ p }}%"></span>{% endfor %}
 <span class="work" style="width:{{ t.work }}%"></span>
 {% if t.wait_max %}<span class="wait" style="left:{{ t.work }}%;width:{{ t.wait_min - t.work }}%"></span><span class="wait maybe" style="left:{{ t.wait_min }}%;width:{{ t.wait_max - t.wait_min }}%"></span>
-{% elif f.wait_source == 'not_stated' %}<span class="wait unknown" style="left:{{ t.work }}%;right:0"><b>Wait not published</b></span>{% endif %}</div>
+{% elif f.wait_source != 'no_review' %}<span class="wait unknown" style="left:{{ t.work }}%;right:0"><b>{{ 'Wait not published' if f.wait_source == 'not_stated' else 'No upper limit published' }}</b></span>{% endif %}</div>
 <div class="ticks" aria-hidden="true">{% for n, p in TICKS %}<span style="left:{{ p }}%">{{ n }}</span>{% endfor %}</div>
 <dl><div><dt><i class="k work"></i>Your work</dt><dd><b>{{ mins(f.hands_on_min_minutes, f.hands_on_max_minutes) }}</b><small>{{ f.hands_on_basis }}</small></dd></div>
-<div><dt><i class="k wait"></i>Provider's wait</dt><dd><b>{{ f.wait_text }}</b><small>{{ WAIT[f.wait_source] }}</small></dd></div></dl>
+<div><dt><i class="k wait"></i>Provider's wait</dt><dd><b>{{ f.wait_text }}</b><small>{{ WAIT[f.wait_source] }}{% if f.wait_note %}. {{ f.wait_note }}{% endif %}</small></dd></div></dl>
 <p class="rule">{{ f.rule }}</p></div>{% endmacro %}

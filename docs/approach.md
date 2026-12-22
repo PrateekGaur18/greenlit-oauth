@@ -1,0 +1,51 @@
+# Approach
+
+## The problem
+
+A developer building an agent wants users to connect their Gmail or Slack. Someone has to register an OAuth app with that provider. The app is what the user sees on the "Allow access?" screen, and the provider can limit it, review it or refuse it.
+
+Composio already runs shared OAuth apps for many tools, which it calls managed auth. So the first question isn't "how do I register an app?" but "do I need my own?" If so, the next surprise is that **working in a test and being allowed to launch are different things**, often weeks apart.
+
+## What we found
+
+- **Most toolkits need your own app.** On 22 December 2026, Composio's directory listed 1,089 toolkits, and 159 had a managed app.
+- **None of the four Composio guides we read gives a setup time or a review wait.** They were GitHub, Gmail, LinkedIn and Slack. They explain the setup, and Gmail's also covers verification, but a developer still can't tell a product manager when they will launch.
+- **Each provider's hard part is different:**
+
+| App | What decides your launch date |
+|---|---|
+| GitHub | Each customer's organisation owner, not GitHub |
+| Slack | Marketplace review, and a reading limit you can't see in your own workspace |
+| Gmail | Whether your agent reads mail or only sends it |
+| LinkedIn | Which product you need, and a ban on automated posting |
+| QuickBooks | An assessment for every app that touches a real company, even a private one |
+
+## Decisions
+
+**Five guides, chosen for different obstacles.** Five similar apps would only prove we can fill in a template. These five test whether one format can handle owner approval, marketplace review, a security assessment, a terms conflict and a production gate.
+
+**Two finish lines on every guide.** "Test with your own account" and "launch to real users" each get their own difficulty, your work and the provider's wait. One combined number would hide the thing that delays launches.
+
+**"Provider doesn't say" is an answer.** When there is no published wait, the guide says so. An estimate is always labelled as ours.
+
+**Every step says who does it.** The agent can do it, the agent prepares it and you submit, or only you can do it. People keep sign-ins, legal terms and submissions.
+
+**Code checks the evidence, not the model.** The agent must copy a short quote for each claim. Our code reopens the page and looks for those words. The guide is then written from that saved evidence, without web access.
+
+**Free services.** The live agent uses Google Gemini's free tier and Tavily's free search, so anyone can run this repo at no cost. The price is daily limits and a smaller model. On Gemini's free tier Google may use what is sent, so the form asks for an app name only.
+
+**The library was written differently from live guides.** Claude Opus 5.6 researched and wrote the five library guides in Claude Code, with more time per app. Live guides use the same format, prompts and quote check, but a faster model and a few minutes. They are labelled "agent-generated, not reviewed by a person". Expect them to be thinner.
+
+**Left out:** accounts, an admin panel, and creating apps on the developer's behalf.
+
+## Getting to 100 guides
+
+1. **Order.** Start with the managed directory, sorted by how often developers bring their own app or fail to connect. Composio has that data and we don't. Within that, do apps with a review first, since a missing guide costs weeks there and minutes elsewhere.
+2. **Draft.** The agent writes the draft. The code checks every quote.
+3. **Review.** A separate reviewer checks at least three key claims per guide, always including every wait time, seeing only the claim and link. In our sample, 9 of 35 claims needed rewording, so this step can't be skipped. A guide joins the library when nothing is left wrong.
+4. **Refresh.** Recheck quotes weekly, which needs no model. If a quote disappears, mark that claim out of date and rerun the research. Recheck every wait time monthly.
+5. **Learn.** Ask developers how long approval really took. Real waits from users would be better than any provider estimate, and nobody publishes them.
+
+**What to measure:** how many developers who open a guide get a working connection, and the days from first visit to approval.
+
+**Cost per guide.** Free-tier runs cost nothing in fees. The real cost is review time, which we have not measured.

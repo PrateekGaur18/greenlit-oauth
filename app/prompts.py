@@ -42,7 +42,7 @@ saying which definition applied and why.
 - `wait_source`: "official" only if an official claim states that wait; "community" if only a community claim does; \
 "no_review" if evidence shows no review step; otherwise "not_stated", with both wait numbers null and wait_text \
 "Provider doesn't say". Convert business days to calendar days for the numbers and keep the provider's wording in \
-wait_text.
+wait_text, in at most 9 words, e.g. "Up to 10 business days". Conditions and exceptions go in `wait_note`, one or two sentences.
 
 Steps: 6 to 12, in the order a person does them, test stage first. `detail` must be enough to act on: name the menu, \
 the field, the value. `who` is "agent" when a coding agent can do it unaided through an API, CLI or by writing \

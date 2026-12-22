@@ -307,6 +307,24 @@
       "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
       "quote": "correspondence regarding an upcoming security review will come from",
       "note": "Review feedback otherwise arrives in the app's submission flow and by email."
+    },
+    {
+      "id": "slack-35",
+      "topic": "need_own_app",
+      "claim": "Composio says Slack has approved its Standard managed app, which gets higher rate limits; its Legacy managed app is not approved.",
+      "label": "official",
+      "url": "https://docs.composio.dev/toolkits/slack",
+      "quote": "Slack has approved Standard and gives it higher rate limits",
+      "note": "Composio's own statement about its app; not confirmed with Slack."
+    },
+    {
+      "id": "slack-36",
+      "topic": "need_own_app",
+      "claim": "Composio's Standard managed Slack app does not receive four new-message triggers; its Legacy app or your own app does.",
+      "label": "official",
+      "url": "https://docs.composio.dev/toolkits/slack",
+      "quote": "The Standard managed app does not receive the four message triggers",
+      "note": "SLACK_CHANNEL_MESSAGE_RECEIVED, SLACK_DIRECT_MESSAGE_RECEIVED, SLACK_RECEIVE_BOT_MESSAGE, SLACK_RECEIVE_MESSAGE"
     }
   ],
   "composio_guide": {

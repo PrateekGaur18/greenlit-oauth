@@ -82,6 +82,28 @@ Guides like these go wrong quietly, so we checked them in three ways. This page 
 | Listing needs a paid partner tier: a listed Builder (free) app is subject to removal unless the developer subscribes to Silver. | [developer.intuit.com](https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq) | **Corrected** | The removal warning is for apps already listed at Builder tier, and the same page says listing is available to Gold and Platinum partners, so it does not show that Silver is enough for a new listing. | An app already listed while on the free Builder tier stays temporarily but is subject to removal unless the developer subscribes to Silver; the same FAQ also says listing is available to Gold and Platinum partners. |
 | Intuit's terms forbid using, or letting third parties use, Intuit content or user data to train or fine-tune AI models. | [developer.intuit.com](https://developer.intuit.com/app/developer/qbo/docs/legal-agreements/intuit-terms-of-service-for-intuit-developer-services) | **Confirmed** | The developer terms (updated 12 November 2026, enforceable for existing developers from 12 December 2026) forbid this, including derived or aggregated data. | Nothing |
 
+## Live agent runs
+
+Real runs on apps outside the library, on free services. First progress showed in under a second each time.
+
+| App typed | Why we chose it | What happened | Time | Model calls |
+|---|---|---|---|---|
+| Front | No page on composio.dev/auth | Full guide. Found that Front has paused app reviews until 5 January 2027 | 35 s | 9 |
+| Mercury | No page on composio.dev/auth, and an ambiguous name | Took it to be the bank and wrote a full guide. Approval comes before any credentials | 55 s | 9 |
+| Xero | Bring-your-own app with a cap on uncertified apps | Full guide, but thinner: no registration steps found | 91 s | 8 |
+| OpenWeather | No OAuth | Said so, and linked its FAQ | 11 s | 3 |
+| Zorblaxify | Made-up name | Said it could not find the app | 3 s | 1 |
+
+The separate reviewer then checked 35 claims from the Front and Mercury guides: 32 confirmed, 3 said slightly too much, 0 wrong. It also found a rule that the Front guide had missed, on how AI agents may connect. The agent now looks for such rules on every app.
+
+**What early runs got wrong, and what we changed**
+
+- The first version read one page and stopped at five facts. We split the work into three steps.
+- It named a contact address that Pipedrive's page doesn't show. The page hides the real one, and the model had filled the gap. Code now restores hidden addresses and refuses any address that isn't on the page.
+- It labelled a blog as an official source. Code now decides that from the page's address.
+- It said OpenWeather has no OAuth on the strength of another company's blog. It must now open the provider's own pages first.
+
+
 ## What we could not find out
 
 Each guide lists these too. We left the gap instead of guessing.

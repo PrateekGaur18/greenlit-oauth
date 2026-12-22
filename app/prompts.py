@@ -9,7 +9,7 @@ cannot find such a product. Use "no_oauth" when its own docs show only API keys 
 Do not guess. If the developer docs need a sign-in, still use "ok".
 2. Open the pages that answer these: how to register the app; accounts, plans, roles, domains or policies needed; what \
 triggers a review; what to submit; how long review takes; why apps are rejected; user, connection, rate and token limits; \
-costs; who to contact.
+costs; rules for AI agents; who to contact.
 
 The first message holds search results. Open the best 5 to 7 of the provider's own pages in one turn. Then use the links \
 listed under those pages, or one more search, to fill gaps. Only open addresses you have seen in results or links; never \
@@ -23,11 +23,12 @@ test it, and launch it to real users outside their company. Return 14 to 24 clai
 
 Cover, wherever the pages say it: where and how to register the app; accounts, plans, roles, domains and policies needed; \
 redirect URL rules; scopes; what triggers a review and what does not; what to submit; how long review takes; reasons for \
-rejection; limits on users or connections before approval; rate and token limits; costs; contacts; what can be automated. \
+rejection; limits on users or connections before approval; any rule about AI agents, automation, MCP or \
+training on data (the reader is building an AI agent, so never leave one out); rate and token limits; costs; contacts; what can be automated. \
 Choose the facts that change what the developer does. Skip general OAuth theory and end-user help.
 
 Rules:
-- One fact per claim, with its conditions and exceptions. If a limit or review applies only to some apps, say which.
+- One fact per claim, with its conditions and exceptions. Keep the page's strength: "should" is not "must". If a limit or review applies only to some apps, say which.
 - `url` is the address of the page, as given. `quote` is one unbroken run of 7 to 14 words copied exactly from that page, \
 the words that prove the claim. Never join two pieces. Code checks every quote and drops the ones it cannot find.
 - Most providers let anyone connect at some stage and review the app only for some uses. Say exactly which use triggers a \

@@ -1,0 +1,177 @@
+[
+ {
+  "id": "front-e1",
+  "result": "confirmed",
+  "why": "Page callout says you must be a company admin to create or manage apps."
+ },
+ {
+  "id": "front-e2",
+  "result": "confirmed",
+  "why": "Steps match: Settings, Company, Developers, Create app, name, short description, icon, Save."
+ },
+ {
+  "id": "front-e3",
+  "result": "confirmed",
+  "why": "Page offers a free development account and recommends it for non-paying users or to avoid testing on production data."
+ },
+ {
+  "id": "front-e4",
+  "result": "confirmed",
+  "why": "Page states the admin requirement for private and public OAuth apps with the MCP server exception."
+ },
+ {
+  "id": "front-e5",
+  "result": "confirmed",
+  "why": "Features tab, Add feature, OAuth, Enable OAuth, Client ID and secret, Add Redirect URL all match."
+ },
+ {
+  "id": "front-e6",
+  "result": "confirmed",
+  "why": "Page allows multiple redirect URLs and recommends deleting development ones once live."
+ },
+ {
+  "id": "front-e7",
+  "result": "confirmed",
+  "why": "Page says apps are private by default and need no additional steps beyond telling users."
+ },
+ {
+  "id": "front-e8",
+  "result": "partly",
+  "why": "The cited page only says publishing means notifying Front's team; the review process is described on the partnering page, not here."
+ },
+ {
+  "id": "front-e9",
+  "result": "confirmed",
+  "why": "Page says OAuth is required for published apps to receive and use data through the Core API or webhooks."
+ },
+ {
+  "id": "front-e10",
+  "result": "confirmed",
+  "why": "Page states the OAuth requirement and the single exception type."
+ },
+ {
+  "id": "front-e11",
+  "result": "confirmed",
+  "why": "Page describes the form, testing, technical approval and marketplace launch."
+ },
+ {
+  "id": "front-e12",
+  "result": "confirmed",
+  "why": "Page says integration reviews are paused until January 5th, 2027 for the winter break."
+ },
+ {
+  "id": "front-e13",
+  "result": "confirmed",
+  "why": "Page says servers are limited to 1200 requests per minute."
+ },
+ {
+  "id": "front-e14",
+  "result": "confirmed",
+  "why": "Page says there are no publishing fees and pricing is up to the partner."
+ },
+ {
+  "id": "front-e15",
+  "result": "confirmed",
+  "why": "All listed refusal reasons appear on the page."
+ },
+ {
+  "id": "front-e16",
+  "result": "confirmed",
+  "why": "Page says smaller teams may be subject to a security or legal review."
+ },
+ {
+  "id": "front-e17",
+  "result": "confirmed",
+  "why": "Page says published apps cannot be edited directly and gives the same new-app and email-thread route."
+ },
+ {
+  "id": "front-e18",
+  "result": "confirmed",
+  "why": "Page asks developers with suitability concerns to email partners@front.com before starting."
+ },
+ {
+  "id": "mercury-e1",
+  "result": "confirmed",
+  "why": "Page note says exactly this."
+ },
+ {
+  "id": "mercury-e2",
+  "result": "confirmed",
+  "why": "Page says OAuth access requires prior approval."
+ },
+ {
+  "id": "mercury-e3",
+  "result": "confirmed",
+  "why": "The listed form fields match."
+ },
+ {
+  "id": "mercury-e4",
+  "result": "confirmed",
+  "why": "Page says timelines vary by integration complexity and gives no turnaround time."
+ },
+ {
+  "id": "mercury-e5",
+  "result": "confirmed",
+  "why": "Page names security, use case fit and regulatory factors and possible requests for more information."
+ },
+ {
+  "id": "mercury-e6",
+  "result": "confirmed",
+  "why": "Page lists the production redirect URI and any development or testing ones."
+ },
+ {
+  "id": "mercury-e7",
+  "result": "confirmed",
+  "why": "Page lists terms of service, privacy policy and logo links."
+ },
+ {
+  "id": "mercury-e8",
+  "result": "confirmed",
+  "why": "Page lists a GPG public key for sending client credentials."
+ },
+ {
+  "id": "mercury-e9",
+  "result": "confirmed",
+  "why": "Page says client ID, secret and sandbox test client credentials are shared securely."
+ },
+ {
+  "id": "mercury-e10",
+  "result": "confirmed",
+  "why": "Page names both grant types."
+ },
+ {
+  "id": "mercury-e11",
+  "result": "partly",
+  "why": "Page says redirect_url \"should match\" the registered URL; the claim hardens this to \"must\"."
+ },
+ {
+  "id": "mercury-e12",
+  "result": "partly",
+  "why": "Page says state \"should be\" at least eight characters; the claim hardens this to \"must\"."
+ },
+ {
+  "id": "mercury-e13",
+  "result": "confirmed",
+  "why": "Page says the list is space-separated and Mercury supports the two scopes read and offline_access."
+ },
+ {
+  "id": "mercury-e14",
+  "result": "confirmed",
+  "why": "Page says to include offline_access in client configuration and when starting the flow."
+ },
+ {
+  "id": "mercury-e15",
+  "result": "confirmed",
+  "why": "Page says the access token expires in one hour."
+ },
+ {
+  "id": "mercury-e16",
+  "result": "confirmed",
+  "why": "Page says refresh tokens are used once and return new access and refresh tokens."
+ },
+ {
+  "id": "mercury-e17",
+  "result": "confirmed",
+  "why": "Page says 720 hours, after which user interaction is needed again."
+ }
+]

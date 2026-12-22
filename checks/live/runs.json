@@ -1,0 +1,37 @@
+[
+ {
+  "app": "Front",
+  "why": "No page on composio.dev/auth",
+  "what": "Full guide. Found that Front has paused app reviews until 5 January 2027",
+  "seconds": 35,
+  "calls": 9
+ },
+ {
+  "app": "Mercury",
+  "why": "No page on composio.dev/auth, and an ambiguous name",
+  "what": "Took it to be the bank and wrote a full guide. Approval comes before any credentials",
+  "seconds": 55,
+  "calls": 9
+ },
+ {
+  "app": "Xero",
+  "why": "Bring-your-own app with a cap on uncertified apps",
+  "what": "Full guide, but thinner: no registration steps found",
+  "seconds": 91,
+  "calls": 8
+ },
+ {
+  "app": "OpenWeather",
+  "why": "No OAuth",
+  "what": "Said so, and linked its FAQ",
+  "seconds": 11,
+  "calls": 3
+ },
+ {
+  "app": "Zorblaxify",
+  "why": "Made-up name",
+  "what": "Said it could not find the app",
+  "seconds": 3,
+  "calls": 1
+ }
+]

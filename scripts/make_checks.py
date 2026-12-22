@@ -46,6 +46,27 @@ for k, name in NAMES.items():
         if r["id"].startswith(k + "-"):
             host = r["url"].split("/")[2].removeprefix("www.")
             out.append(f"| {cell(r['claim'])} | [{host}]({r['url']}) | **{RESULT[r['result']]}** | {cell(r['why'])} | {cell(r['now']) or 'Nothing'} |")
+live = json.loads((ROOT / "checks/live/result.json").read_text())
+n = Counter(r["result"] for r in live)
+runs = json.loads((ROOT / "checks/live/runs.json").read_text())
+out.append(f"""
+## Live agent runs
+
+Real runs on apps outside the library, on free services. First progress showed in under a second each time.
+
+| App typed | Why we chose it | What happened | Time | Model calls |
+|---|---|---|---|---|
+""" + "\n".join(f"| {r['app']} | {r['why']} | {r['what']} | {r['seconds']} s | {r['calls']} |" for r in runs) + f"""
+
+The separate reviewer then checked {len(live)} claims from the Front and Mercury guides: {n['confirmed']} confirmed, {n['partly']} said slightly too much, {n['wrong']} wrong. It also found a rule that the Front guide had missed, on how AI agents may connect. The agent now looks for such rules on every app.
+
+**What early runs got wrong, and what we changed**
+
+- The first version read one page and stopped at five facts. We split the work into three steps.
+- It named a contact address that Pipedrive's page doesn't show. The page hides the real one, and the model had filled the gap. Code now restores hidden addresses and refuses any address that isn't on the page.
+- It labelled a blog as an official source. Code now decides that from the page's address.
+- It said OpenWeather has no OAuth on the strength of another company's blog. It must now open the provider's own pages first.
+""")
 out.append("\n## What we could not find out\n\nEach guide lists these too. We left the gap instead of guessing.")
 for k, name in NAMES.items():
     out.append(f"\n### {name}\n\n" + "\n".join(f"- {cell(u)}" for u in guides[k]["guide"]["unknowns"]))

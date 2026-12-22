@@ -214,7 +214,7 @@ def md(g):
     for k, (n, who) in STAGE.items():
         f = G[k]
         o.append(f"| **{n}.** {who} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {wait_words(f, g['app'])}. {wait_why(f, g['app'])} |")
-    o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{ev(G['biggest_blocker_evidence'])}", "",
+    o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{'' if G['biggest_blocker'].startswith('We could not') else ev(G['biggest_blocker_evidence'])}", "",
           "## Do you need your own app?", "", own_app(g) + f" {g['directory']['url']} (directory copied {g['directory']['fetched']})", ""]
     o += [G["own_app_advice"], ""] if G["own_app_advice"] else []
     says = composio_says(g)

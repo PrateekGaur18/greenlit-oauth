@@ -6,7 +6,7 @@
 <h1>{{ g.app }}</h1><p class="headline">{{ G.headline }}</p>
 <p class="tools"><button data-copy="link">Copy link</button><a href="/g/{{ g.slug }}.md">Markdown for agents</a><span>Checked {{ g.checked }}</span></p></div>
 <section class="verdict"><h2>What it takes, in two stages</h2><p class="who-for">Setting up your own {{ g.app }} app, so your agent can act in people's {{ g.app }} accounts, happens in two stages.</p>{{ stage(g, "test") }}{{ stage(g, "launch") }}
-<p class="big"><b>Biggest likely blocker</b> {{ G.biggest_blocker }} {{ ev(G.biggest_blocker_evidence) }}</p>
+<p class="big"><b>Biggest likely blocker</b> {{ G.biggest_blocker }}{% if not G.biggest_blocker.startswith('We could not') %} {{ ev(G.biggest_blocker_evidence) }}{% endif %}</p>
 <p class="big next"><b>Do this next</b> {{ G.next_action }}</p></section>
 <section><h2>Do you need your own app?</h2>
 <p><b>{{ own_app(g) }}</b> <a href="{{ g.directory.url }}">{{ "Composio's page for " ~ g.directory.name if g.directory.name else "Open Composio's directory" }}</a>. <small>Directory copied {{ g.directory.fetched }}.</small></p>{% if G.own_app_advice %}<p>{{ G.own_app_advice }}</p>{% endif %}

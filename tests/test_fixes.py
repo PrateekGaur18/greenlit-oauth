@@ -290,3 +290,13 @@ def test_a_route_only_composio_gives_is_flagged_at_the_top():
     g = gated("not_found", []); g["steps"] = [step(["e9", "e1"])]; g["next_action"] = "Create a developer account."
     agent.enforce(g, claims)
     assert g["next_action"] == "Create a developer account." and agent.OLD_ROUTE not in g["unknowns"]   # the provider's own page backs it
+
+
+def test_an_unknown_blocker_is_not_tagged_as_our_estimate():
+    b = json.loads((FIX / "calendly.json").read_text())
+    b["guide"].update(biggest_blocker="Required Proof Key for Code Exchange (PKCE) implementation.", biggest_blocker_evidence=[])
+    db.x("INSERT OR REPLACE INTO guides(slug, body, created) VALUES('cal-ff0001', ?, 0)", json.dumps(dict(b, rules=0)))
+    with TestClient(main.app) as c:
+        md, web = c.get("/g/cal-ff0001.md").text, c.get("/g/cal-ff0001").text
+    assert "We could not establish the biggest blocker.\n" in md and "biggest blocker. (our estimate)" not in md
+    assert "We could not establish the biggest blocker.</p>" in web

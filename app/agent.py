@@ -69,7 +69,7 @@ TOOLS = [
     }, ["status", "name", "website", "reason", "source_url", "alternatives"])]
 CLAIMS = {"type": "object", "properties": {"claims": {"type": "array", "items": flat(Claim.model_json_schema())}}, "required": ["claims"]}
 CLAIMS["properties"]["claims"]["items"]["required"] = ["topic", "claim", "label", "url", "quote", "about"]
-RULES = 2  # raised when the code rules below change, so guides written under older rules are not offered as current
+RULES = 3  # raised when the code rules below change, so guides written under older rules are not offered as current
 
 
 class Stop(Exception):

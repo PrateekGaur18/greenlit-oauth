@@ -185,8 +185,8 @@ def test_pages_show_the_fixes(monkeypatch):
         assert "No extra steps found for this stage" in web.text and '<ol class="todo"></ol>' not in web.text       # I-14
         assert "written before our current checks" in web.text and "using a smaller model" in web.text       # I-05, and old guides say so
         assert "Not necessarily. Composio already provides an OAuth app for Calendly" in md                          # I-21
-        assert "Your time (our estimate)" in md and main.REDIRECTS[0] in md and main.REDIRECTS[1] in web.text       # I-16
-        assert "error code 7800" in web.text and "This app is blocked" in md                                        # I-11
+        assert "Your time and effort (our estimate)" in md and main.REDIRECTS[0] in md and main.REDIRECTS[1] in web.text       # I-16
+        assert "error code 7800" in web.text and "may not be approved for the managed app" in md                                       # I-11
         assert "Before your users can connect" in web.text and "We could not establish" in web.text                  # I-01
         assert "Recently written by the agent" not in home                                                          # I-04
         for h in ("content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy"):        # I-18
@@ -378,3 +378,37 @@ def test_a_biggest_blocker_with_no_source_is_not_shown_as_one():
          "biggest_blocker": "No review requirement is specified.", "biggest_blocker_evidence": []}
     agent.sourced_only(g, {})
     assert g["biggest_blocker"] == "We could not establish the biggest blocker."
+
+
+# Second fit-check review, 23 December
+def test_the_top_says_who_does_what_and_shows_the_limit_before_approval():
+    with TestClient(main.app) as c:
+        gmail, github, slack, home = c.get("/g/gmail").text, c.get("/g/github").text, c.get("/g/slack").text, c.get("/").text
+        md = c.get("/g/gmail.md").text
+    top = gmail.split("Requirements before you start")[0]
+    assert "What an agent can do for you, and where you take over" in top and "Only you:" in top and "capped at 100 new users" in top
+    assert "SAML single sign-on" in github.split("Requirements before you start")[0]
+    assert "This app is blocked" in gmail and "This app is blocked" not in github and "This app is blocked" not in slack
+    assert "Your time and effort" in gmail and "Where to start" in gmail and "Still uncertain" in gmail and "No source to check" not in github
+    assert "What an agent can do for you, and where you take over" in md and "Before approval:" in md
+    assert "for your own OAuth app" in home and "Your hands-on work" in home and "/approach" in home
+
+
+def test_a_stated_limit_is_shown_in_the_sources_words_even_when_the_gate_is_open():
+    claims = [{"id": "e1", "label": "official", "topic": "limit", "url": "https://developers.zoom.us/docs/x",
+               "claim": "We allow beta app access only to members of the developer's Zoom account.",
+               "quote": "we allow beta app access only to members of the developer's Zoom account"}]
+    fin = dict(difficulty="Medium", rule="r", hands_on_min_minutes=15, hands_on_max_minutes=30, hands_on_basis="b", wait_min_days=None, wait_max_days=None,
+               wait_text="None", wait_note=None, wait_source="not_stated", evidence=[])
+    g = dict(test=dict(fin), launch=dict(fin), unknowns=[], steps=[], biggest_blocker="x", biggest_blocker_evidence=["e1"],
+             customer_gate=dict(review_before_customers="not_found", what="", unlisted_limits="", listing_review="", evidence=[]))
+    agent.enforce(g, claims)
+    assert g["customer_gate"]["review_before_customers"] == "not_found"
+    assert g["customer_gate"]["unlisted_limits"].startswith('The source says: "we allow beta app access only')
+
+
+def test_a_fact_that_repeats_its_quote_is_shown_once_and_a_stage_with_no_steps_gets_no_time():
+    assert main.same_words("Go to the Zoom App Marketplace and create a General app.", "Go to the Zoom App Marketplace and create a General app")
+    assert not main.same_words("GitHub shows the secret once.", "Make sure to copy it now")
+    g = {"kind": "live", "guide": {"steps": [{"who": "you", "stage": "test"}, {"who": "you", "stage": "test"}]}}
+    assert main.who_does(g)["all_yours"] and main.who_does(g)["rows"] == [("Only you", [1, 2])]

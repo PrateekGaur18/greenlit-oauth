@@ -69,7 +69,7 @@ TOOLS = [
     }, ["status", "name", "website", "reason", "source_url", "alternatives"])]
 CLAIMS = {"type": "object", "properties": {"claims": {"type": "array", "items": flat(Claim.model_json_schema())}}, "required": ["claims"]}
 CLAIMS["properties"]["claims"]["items"]["required"] = ["topic", "claim", "label", "url", "quote", "about"]
-RULES = 6  # raised when the code rules below change, so guides written under older rules are not offered as current
+RULES = 7  # raised when the code rules below change, so guides written under older rules are not offered as current
 
 
 class Stop(Exception):
@@ -564,7 +564,7 @@ def live_rules(g):
 
 LISTING = re.compile(r"marketplace|app ?store|app directory|app center|app gallery|integrations? directory|\b(un)?list(ed|ing|ings)\b"
                      r"|\blist (your|the|an|this) (app|integration)|certif|appexchange|agentexchange", re.I)
-UNREVIEWED = re.compile(r"unlisted|unverified|unreviewed|unapproved|private(ly)?\b|not (yet )?(listed|verified|approved|reviewed|published)|testing|test users?"
+UNREVIEWED = re.compile(r"unlisted|unverified|unreviewed|unapproved|\bbeta apps?\b|private(ly)?\b|not (yet )?(listed|verified|approved|reviewed|published)|testing|test users?"
                         r"|before (review|approval|verification|listing|publishing)|until (it is |you are )?(approved|verified|listed|reviewed)|development (tier|mode)", re.I)
 # Words that say something is blocked until a review is passed. A review that is merely described does not gate anyone.
 GATES = re.compile(r"\bbefore\b|\buntil\b|only (after|once|when)|cannot|can't|can not|not (be )?(able|allowed|permitted|available)|\bunless\b|\bwithout\b"
@@ -663,6 +663,14 @@ def cited(g, claims):
     return [c for c in claims if c["id"] in used or c["label"] == "composio"]
 
 
+LIMITS_USE = re.compile(r"\bonly\b|limited to|restricted to|capped at|\bcap of\b|maximum of \d|up to \d+ (users|accounts|installs|workspaces|portals)", re.I)
+
+
+def in_their_words(c):
+    """A line this code fills in from a fact is shown as the provider's own words, so its "we" is not read as ours."""
+    return f'The source says: "{c["quote"].strip()}"' if c.get("quote") else c["claim"]
+
+
 OLD_WORDS = {"Whether the provider reviews an app before customers can use it.": "Whether the provider reviews an app before your users can connect.",
              "What a developer must pass before customers can connect.": "What you must pass before your users can connect.",
              "We could not find whether a review applies. Ask the provider before you launch to customers.":
@@ -702,7 +710,12 @@ def enforce(g, claims):
         T.update(wait_min_days=None, wait_max_days=None, wait_text="No review found for this stage", wait_source="no_review")
     listing_wait = L["wait_text"] if L["wait_source"] in ("official", "community") and listed and DURATION.search(L["wait_text"]) else ""
     if answer != "yes" and listed and not gate["listing_review"]:
-        gate["listing_review"] = listed[0]["claim"] + (f" Wait: {listing_wait}." if listing_wait else "")
+        gate["listing_review"] = in_their_words(listed[0]) + (f" Wait: {listing_wait}." if listing_wait else "")
+    if answer != "no" and not gate["unlisted_limits"]:
+        # A quoted limit on apps that are not yet approved is worth showing even when the gate itself stays open.
+        limit = next((c for c in claims if real(c) and c.get("quote") and UNREVIEWED.search(said_by(c)) and LIMITS_USE.search(said_by(c))), None)
+        if limit:
+            gate["unlisted_limits"] = in_their_words(limit)
     if T["wait_source"] in ("no_review", "not_stated"):  # trying it yourself: with no sourced wait, none was found
         T.update(wait_min_days=None, wait_max_days=None, wait_text="No review found for this stage", wait_source="no_review", wait_note=None)
     if answer == "not_found":

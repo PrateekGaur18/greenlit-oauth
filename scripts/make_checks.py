@@ -91,21 +91,18 @@ The same day, an agent followed our Gmail guide in a real, personal Google accou
 - **A fresh reader found gaps that we had missed.** Two AI readers got one guide each and nothing else. Both could say where to start, the times, the blocker and the next action. They also showed us that the guides never said the times were only for your own app, and gave no steps for the managed one. Fixing that led us to a step we had missed: your own app is ignored until your code passes its auth config ID.
 - **Two Composio pages show different callback URLs.** Every guide says to copy the one in your dashboard instead of printing one.
 - **Google says external AI agents must use its MCP servers or gwscli from 1 February 2027.** We could not establish how this applies to calls made through Composio.
-
-## Claim by claim
-
-The 35 key claims and the claims reworded in the full review, with what the reviewer saw and what changed.
 """]
+by_claim = ["\n## Claim by claim\n\nThe 35 key claims and the claims reworded in the full review, with what the reviewer saw and what changed."]
 for k, name in NAMES.items():
-    out.append(f"\n### {name}\n\n| Claim we first wrote | Source | Result | What the reviewer saw | What changed |\n|---|---|---|---|---|")
+    by_claim.append(f"\n### {name}\n\n| Claim we first wrote | Source | Result | What the reviewer saw | What changed |\n|---|---|---|---|---|")
     for r in rows:
         if r["id"].startswith(k + "-"):
             host = r["url"].split("/")[2].removeprefix("www.")
-            out.append(f"| {cell(r['claim'])} | [{host}]({r['url']}) | **{RESULT[r['result']]}** | {cell(r['why'])} | {cell(r['now']) or 'Nothing'} |")
-out.append("\n### Reworded in the full review\n\n| Before | Why | Now |\n|---|---|---|")
+            by_claim.append(f"| {cell(r['claim'])} | [{host}]({r['url']}) | **{RESULT[r['result']]}** | {cell(r['why'])} | {cell(r['now']) or 'Nothing'} |")
+by_claim.append("\n### Reworded in the full review\n\n| Before | Why | Now |\n|---|---|---|")
 for r in full:
     if r["result"] == "reword":
-        out.append(f"| {cell(r['before'])} | {cell(r['why'])} | {cell(r['now'])} |")
+        by_claim.append(f"| {cell(r['before'])} | {cell(r['why'])} | {cell(r['now'])} |")
 live = json.loads((ROOT / "checks/live/result.json").read_text())
 n = Counter(r["result"] for r in live)
 runs = json.loads((ROOT / "checks/live/runs.json").read_text())
@@ -174,6 +171,7 @@ After the page was reordered, the live agent ran four times on the public site: 
 - **That guide was written under one version of the rules and is served under the next.** One more rule was added after the run, so it carries the "written before our current checks" note.
 - **The Linear guides were not judged by a checker.** Neither shows a listing review as the gate, a step that is Composio's job, or a wait with no source. Both say "We could not establish" on the review question. One step (turning on client credentials tokens) looks unneeded for a user sign-in.
 """)
+out += by_claim  # long reference tables come after the live agent's results, and fold on the page
 out.append("\n## What we could not find out\n\nEach guide lists these too. We left the gap instead of guessing.")
 for k, name in NAMES.items():
     out.append(f"\n### {name}\n\n" + "\n".join(f"- {cell(u)}" for u in guides[k]["guide"]["unknowns"]))

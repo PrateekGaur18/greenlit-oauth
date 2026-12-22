@@ -128,6 +128,25 @@ STAGE = {"test": ("Stage 1: Try it yourself", "Only you use it. You connect a te
          "launch": ("Stage 2: Let your users connect", "People outside your team connect their own accounts through your app.")}
 
 
+def managed_cases(g):
+    """The four cases, with Google's own error message only on a Google app's guide."""
+    google = "google" in (g.get("website") or "").lower() or g.get("slug") == "gmail"
+    return [(a, b.replace("{GOOGLE}", ' (Google shows "This app is blocked")' if google else ""), u) for a, b, u in MANAGED]
+
+
+def who_does(g):
+    """Which steps an AI agent can do for the developer, and which only the developer can. Step numbers as shown on the page."""
+    steps = g["guide"]["steps"]
+    rows = [(WHO[k], [n for n, s in enumerate(steps, 1) if s["who"] == k]) for k in ("agent", "prepare", "you")]
+    return {"rows": [(a, b) for a, b in rows if b], "all_yours": g["kind"] != "library" and bool(steps) and all(s["who"] == "you" for s in steps)}
+
+
+def same_words(a, b):
+    """A fact that only repeats its quote is shown once."""
+    flat = lambda s: re.sub(r"\W+", " ", s or "").strip().lower()
+    return flat(a) == flat(b)
+
+
 def wait_words(f, app):
     return "No published time" if f["wait_source"] == "not_stated" else f["wait_text"]
 
@@ -140,7 +159,7 @@ def wait_why(f, app):
     return f"{WAIT[f['wait_source']]}." + (f" {note}" if note else "")
 
 
-T.env.globals.update(LIMITS=LIMITS, SCOPES=SCOPES, BRAND=BRAND, VS=VS, V=VERSION, LABELS=LABELS, WHO=WHO, STAGE=STAGE, mins=mins, wait_words=wait_words, wait_why=wait_why)
+T.env.globals.update(managed_cases=managed_cases, who_does=who_does, same_words=same_words, LIMITS=LIMITS, SCOPES=SCOPES, BRAND=BRAND, VS=VS, V=VERSION, LABELS=LABELS, WHO=WHO, STAGE=STAGE, mins=mins, wait_words=wait_words, wait_why=wait_why)
 T.env.filters["host"] = lambda u: re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0]
 T.env.filters["web"] = lambda u: u if u and re.match(r"https?://", u) else None
 
@@ -185,8 +204,8 @@ MANAGED = [
     ("Move early if you expect volume.", "Composio recommends your own app for higher volume, and setting it up early: users reconnect once when you move, "
      "so an earlier move means fewer people to reconnect.", VS),
     ("Scopes and approval belong to Composio's app.", "You do no review of your own, because the provider's approval sits with Composio's app, not with you. "
-     "So you can adjust scopes only within what Composio's app is set up to request. If the provider blocks the sign-in after you add one (Google, for example, shows "
-     "\"This app is blocked\"), that scope may not be approved for the managed app. Composio's advice then: ask its support, or use your own app and complete the provider's verification for it.", SCOPES),
+     "So you can adjust scopes only within what Composio's app is set up to request. If the provider blocks the sign-in after you add one{GOOGLE}, "
+     "that scope may not be approved for the managed app. Composio's advice then: ask its support, or use your own app and complete the provider's verification for it.", SCOPES),
     ("White-labeling Composio's page does not need your own app.", "You can put your logo and name on Composio's Connect Link page while using a managed app. The provider's consent screen "
      "still shows Composio's app. Changing that takes your own app.", BRAND),
 ]
@@ -220,15 +239,22 @@ def md(g):
         o += [f"Read Composio's page for {g['directory']['name']} before you start. It has Composio's own setup notes and any warning about its managed app, and this guide did not pick them up.", ""]
     if g["directory"]["status"] == "managed":
         o += ["Fastest route, with Composio's managed app: run the quickstart (" + QUICKSTART + "), ask your agent for one real task in this app, open the Connect Link it gives you and approve with a test account. Then check the access it asked for (its scopes, or the provider's own word for them) covers what you need. Our estimate: 15 to 30 minutes. No app for you to register and no provider review for you to pass. In general, Composio says managed apps work in production. " + VS, "", "When the managed app stops being enough:", ""]
-        o += [f"- {a} {b} {u}" for a, b, u in MANAGED] + [""]
+        o += [f"- {a} {b} {u}" for a, b, u in managed_cases(g)] + [""]
     o += ["How the pieces fit: the provider's OAuth app gives you a client ID and a client secret. You put them into a Composio auth config (Composio calls one with your own app a custom auth config). Each of your users who connects through it becomes one connected account.", "",
           f"## Your own {g['app']} app: what it takes, in two stages", "", G["headline"], "", "Everything from here down is for setting up your own app.", "",
-          "| | Difficulty | Your time (our estimate) | Time you wait for approval |", "|---|---|---|---|"]
+          "| | Difficulty | Your time and effort (our estimate) | Time you wait for approval |", "|---|---|---|---|"]
     for k, (n, who) in STAGE.items():
         f = G[k]
-        o.append(f"| **{n}.** {who} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {wait_words(f, g['app'])}. {wait_why(f, g['app'])} |")
-    o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{'' if G['biggest_blocker'].startswith('We could not') else ev(G['biggest_blocker_evidence'])}", "",
-          "## Before you start", ""]
+        effort = mins(f["hands_on_min_minutes"], f["hands_on_max_minutes"]) if g["kind"] == "library" or any(s["stage"] == k for s in G["steps"]) else "Not established: we found no steps for this stage"
+        o.append(f"| **{n}.** {who} | {f['difficulty']} | {effort} | {wait_words(f, g['app'])}. {wait_why(f, g['app'])} |")
+    split = who_does(g)
+    o += ["", "What an agent can do for you, and where you take over:", ""]
+    o += (["Every step in this guide is marked \"Only you\". The agent that wrote it read the docs and did not try the steps, so it could not judge what you could hand to an AI agent."] if split["all_yours"]
+          else [f"- {label}: " + ", ".join(f"step {n}" for n in nums) for label, nums in split["rows"]] or ["We found no steps to split."])
+    o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{'' if G['biggest_blocker'].startswith('We could not') else ev(G['biggest_blocker_evidence'])}", ""]
+    if (G.get("customer_gate") or {}).get("unlisted_limits"):
+        o += [f"Before approval: {G['customer_gate']['unlisted_limits']}", ""]
+    o += [f"Where to start: {G['next_action']}", "", "## Requirements before you start", ""]
     o += [f"- {p['item']}: {p['why']} (for stage {1 if p['needed_for'] == 'test' else 2}){ev(p['evidence'])}" for p in G["prerequisites"]]
     if g.get("attempt"):
         o += ["", "## What an agent tested in a real account", "", g["attempt"]]
@@ -255,9 +281,9 @@ def md(g):
     o += ["", "## If you get stuck", ""]
     o += [f"- If you see: {b['see']} Do: {b['do']}{' Contact: ' + b['contact'] if b['contact'] else ''}{ev(b['evidence'])}" for b in G["blockers"]]
     o += ["", f"Message to send ({G['message']['send_to']}). Subject: {G['message']['subject']}", "", "```", G["message"]["body"], "```", "",
-          "## Do this next", "", G["next_action"], "", "## What we could not establish", ""]
+          "## Still uncertain: what we could not establish", ""]
     o += [f"- {u}" for u in G["unknowns"]] + ["", "## Evidence", ""]
-    o += [f"- [{i}] {LABELS[c['label']]}: {c['claim']}" + (f' "{c["quote"]}"' if c.get("quote") else "") + (f" {c['url']}" if c.get("url") else "") + (f" ({c['note']})" if c["label"] == "tested" and c.get("note") else "") for i, c in ids.items()]
+    o += [f"- [{i}] {LABELS[c['label']]}: " + (f'"{c["quote"]}"' if c.get("quote") and same_words(c["claim"], c["quote"]) else c["claim"] + (f' "{c["quote"]}"' if c.get("quote") else "")) + (f" {c['url']}" if c.get("url") else "") + (f" ({c['note']})" if c["label"] == "tested" and c.get("note") else "") for i, c in ids.items()]
     return "\n".join(o) + "\n"
 
 

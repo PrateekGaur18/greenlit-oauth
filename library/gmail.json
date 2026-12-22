@@ -3,13 +3,14 @@
  "website": "https://mail.google.com",
  "guide": {
   "headline": "Trying it on your own Gmail is quick. Letting your users connect an agent that reads mail is hard. Google estimates six weeks of review, and it can take longer. If your app can access mail data from or through a third-party server, there is usually a yearly security assessment too.",
-  "biggest_blocker": "Reading mail uses a restricted scope. Before launch, Google must verify the app. If mail data can be accessed from or through a third-party server, the app must also pass an independent security assessment, repeated at least every 12 months. Google makes exceptions, for example for personal, testing or internal use. An agent that only sends mail avoids the assessment.",
+  "biggest_blocker": "Reading mail uses a restricted scope. Before launch, Google must verify the app. If mail data can be accessed from or through a third-party server, the app must also pass an independent security assessment (developers know it as CASA), repeated at least every 12 months. Google makes exceptions, for example for personal, testing or internal use. An agent that only sends mail avoids the assessment.",
   "biggest_blocker_evidence": [
    "gmail-10",
    "gmail-11",
    "gmail-14",
    "gmail-17",
-   "gmail-20"
+   "gmail-20",
+   "gmail-15"
   ],
   "own_app_advice": "Start with Composio's managed app. Composio lists Gmail as having one, so you can build and try your agent without registering anything with Google. Make your own app when you want your own name on Google's consent screen, need scopes the managed app does not offer, or want your own limits and control over the Google relationship. For an agent that reads mail, that means taking on the review yourself, and a yearly security assessment too if the mail data can be reached from or through a third-party server, so plan it before you have many users: Composio suggests setting up your own app early if you expect high volume, because users reconnect once when you move. We did not check the managed app's scopes, user limits or review status: confirm them in Composio before you launch on it.",
   "test": {
@@ -21,7 +22,7 @@
    "wait_min_days": 0.0,
    "wait_max_days": 0.0,
    "wait_text": "No review while in Testing",
-   "wait_note": null,
+   "wait_note": "We set one up on 22 December 2026 with no review.",
    "wait_source": "no_review",
    "evidence": [
     "gmail-04",
@@ -54,8 +55,8 @@
   },
   "customer_gate": {
    "review_before_customers": "yes",
-   "what": "To go past 100 users, Google must verify an app that asks for sensitive or restricted Gmail scopes. Until then an unverified app is capped at 100 new users. Reading mail is restricted and can also need a security assessment.",
-   "unlisted_limits": "The cap of 100 new users lasts for the life of the project and cannot be reset. In Testing, only 100 listed test users can connect and their sign-in expires after seven days.",
+   "what": "To go past 100 users, Google must verify an app that asks for sensitive or restricted Gmail scopes. Reading mail is restricted and can also need a security assessment.",
+   "unlisted_limits": "An unverified app is capped at 100 new users for the life of the project, and the cap cannot be reset. In Testing, only 100 listed test users can connect and their sign-in expires after seven days.",
    "listing_review": "",
    "evidence": [
     "gmail-04",

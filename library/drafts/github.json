@@ -5,7 +5,7 @@
   "github-12",
   "github-13"
  ],
- "own_app_advice": "Start with Composio's managed GitHub app: it is a shared OAuth app that already exists, so you can test your agent without registering anything. Register your own when you launch to customers and want your own name on the consent screen, control over the scopes you ask for, or organisation owners to approve your app and not a shared one. Your own app does not remove the owner approval step. Moving later means users must connect again, so decide before you invite many of them.",
+ "own_app_advice": "Start with Composio's managed GitHub app: it is a shared OAuth app that already exists, so you can test your agent without registering anything. Register your own when you open it to your users and want your own name on the consent screen, control over the scopes you ask for, or organisation owners to approve your app and not a shared one. Your own app does not remove the owner approval step. Moving later means users must connect again, so decide before you invite many of them.",
  "test": {
   "difficulty": "Easy",
   "rule": "Easy, because you register the app yourself in GitHub's settings.",

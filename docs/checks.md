@@ -69,10 +69,80 @@ The same day, an agent followed our Gmail guide in a real, personal Google accou
 - **Two Composio pages show different callback URLs.** Every guide says to copy the one in your dashboard instead of printing one.
 - **Google says external AI agents must use its MCP servers or gwscli from 1 February 2027.** We could not establish how this applies to calls made through Composio.
 
+
+## Live agent runs
+
+Real runs on apps outside the library, on free services. First progress showed in under a second each time.
+
+| App typed | Why we chose it | What happened | Time | Model calls |
+|---|---|---|---|---|
+| Front | No page on composio.dev/auth | Full guide. Found that Front has paused app reviews until 5 January 2027 | 35 s | 9 |
+| Mercury | No page on composio.dev/auth, and an ambiguous name | Took it to be the bank and wrote a full guide. Approval comes before any credentials | 55 s | 9 |
+| Xero | Bring-your-own app with a cap on uncertified apps | Full guide, but thinner: no registration steps found | 91 s | 8 |
+| OpenWeather | No OAuth | Said so, and linked its FAQ | 11 s | 3 |
+| Zorblaxify | Made-up name | Said it could not find the app | 3 s | 1 |
+| Help Scout | On the public site while Google's stronger free models were overloaded | Guide written by a lighter model, and labelled so. It says it could not find whether a review applies | 107 s | 9 |
+
+The separate reviewer then checked 35 claims from the Front and Mercury guides: 32 confirmed, 3 said slightly too much, 0 wrong. It also found a rule that the Front guide had missed, on how AI agents may connect. The agent now looks for such rules on every app.
+
+**What early runs got wrong, and what we changed**
+
+- The first version read one page and stopped at five facts. We split the work into three steps.
+- It named a contact address that Pipedrive's page doesn't show. The page hides the real one, and the model had filled the gap. Code now restores hidden addresses and refuses any address that isn't on the page.
+- It labelled a blog as an official source. Code now decides that from the page's address.
+- It said OpenWeather has no OAuth on the strength of another company's blog. It must now open the provider's own pages first.
+- On the public site, Google's stronger free models were overloaded. One run failed and the next took 220 seconds. The agent now tries other models, stops waiting for slow ones, and labels a guide written by a lighter model.
+- That lighter model turned "we found no review rule" into "Easy, 0 minutes". Code now never rates a launch Easy unless the evidence says something about review.
+
+
+## Audit of the live agent, 22 December 2026
+
+After the build, the live agent was audited. It wrote guides for seven app names: six apps outside the library, and "Intuit QuickBooks", a library app typed under another name. For each one, an independent AI checker first wrote down the facts from the provider's own docs, and only then opened the guide.
+
+**Before the fixes: the own-app part of all 7 guides was unsafe to follow**, although most of their facts were real (68 of 103 held fully, 2 were incorrect). What went wrong:
+
+- A review for a marketplace listing was shown as the review before users can connect, in four of the seven (HubSpot, Notion, Intuit QuickBooks, Salesforce).
+- "Intuit QuickBooks" got a second, worse guide beside the library's QuickBooks guide.
+- A wait was shown that the source does not give as an approval wait. One was the model's own sum of two figures.
+- Steps and requirements gave the developer work that Composio does: the token exchange, PKCE and Base64 headers.
+- 13 of the 103 facts were about the provider's other products.
+
+**What changed.** These decisions moved from the prompt into code: whether a review gates users, whether a wait is backed by a quote, which facts count, and which steps are the developer's. When the evidence is missing, the guide now says "We could not establish" and rates the stage Medium for now.
+
+**After the fixes: 4 of 6 pass.** Six apps were rerun on a local copy of the site. Checkers that had not seen the fixes judged them: Granola in a first round, the other five in a final round.
+
+| App | Result | What the checker found |
+|---|---|---|
+| Notion | Pass | The steps match Notion's current pages. The guide stops before choosing capabilities and copying the client ID and secret |
+| Workday | Pass | Nothing is false. It never says that each customer's admin must register their own client |
+| Salesforce | Pass | It says to set Distribution State to Local, and never says that a Local app cannot be used by a customer's org |
+| Granola | Pass | It correctly says there is no OAuth app to register, and names API keys and MCP sign-in instead |
+| HubSpot | Fail | The numbered steps describe a way of creating a HubSpot app that HubSpot no longer offers |
+| Calendly | Fail | Its top blocker is PKCE, which is not the developer's task here. The checker called this a judgment call |
+
+What this does and does not show:
+
+- No rerun shows a listing review as the gate, and none has a numbered step that is Composio's job.
+- Most guides pass the gate question by saying "could not establish", though the answer was on the provider's pages. They are honest, and still thin.
+- HubSpot failed because the agent followed the route on Composio's own toolkit page, and HubSpot has since changed it. A guide that rests only on Composio's page now says at the top that the route is not confirmed.
+- Calendly failed because PKCE was shown as something the developer must have and as the top blocker. Such lines are now left out, and the guide says it could not confirm how the sign-in exchange is handled.
+- **The versions served now were not judged again.** Two more rules were added after the last check, and the page was reordered and reworded on 23 December. Those rules also changed the Workday and Salesforce guides after they had passed.
+- A smaller free model wrote every rerun. Guides by the larger models were not tested.
+- A separate reader asked six "managed app or my own?" questions of the Gmail library guide. It answered 6 of 6 in full, up from 2 of 6 before the fixes. That was measured before the page was reordered.
+
+## Runs on the public site, 23 December 2026
+
+After the page was reordered, the live agent ran four times on the public site: Notion twice and Linear twice. All four finished, in 38 to 108 seconds. A smaller free model wrote all four, because the larger models' daily allowance was used up.
+
+- **The first pair showed three faults, now fixed in code.** A rule that named "https://" was cut as if it were a planted link. A blocker told the developer to build token storage, which Composio does. A rejection reason cited a fact that was not about review.
+- **The second Notion guide passed an independent check** against the facts saved from Notion's docs: all five criteria, with scores of 4 for accuracy, 3 for completeness and 3 for "usable alone", each out of 5. It says correctly that no review is needed before users connect, and that the Marketplace review is separate. The checker's main complaint: the steps use the labels on Composio's page ("New integration", "Public"), where Notion's form now says "New connection" and "Any workspace".
+- **That guide was written under one version of the rules and is served under the next.** One more rule was added after the run, so it carries the "written before our current checks" note.
+- **The Linear guides were not judged by a checker.** Neither shows a listing review as the gate, a step that is Composio's job, or a wait with no source. Both say "We could not establish" on the review question. One step (turning on client credentials tokens) looks unneeded for a user sign-in.
+
+
 ## Claim by claim
 
 The 35 key claims and the claims reworded in the full review, with what the reviewer saw and what changed.
-
 
 ### GitHub
 
@@ -157,76 +227,6 @@ The 35 key claims and the claims reworded in the full review, with what the revi
 | Using Slack data to train LLMs is prohibited for distributed apps. | Cited section lists apps unsuitable for the Marketplace; the ban on all third-party distribution is in the API Terms. | Slack lists apps that use its data to train large language models as unsuitable for the Marketplace. |
 | Requests for history, search or file scopes trigger an enhanced Marketplace review. | Only files:read is listed, not all file scopes. | Requests for message history, search, files:read, canvases:read, admin permissions or some user write permissions trigger an enhanced Marketplace review. |
 | Workspace owners can require app approval, so members must request the app instead of installing it. | Requesting is a separate owner setting, and restricted apps can be neither installed nor requested. | Workspace owners can require app approval. Members then can't install an unapproved app, and can request it only if the owner allows requests. |
-
-## Live agent runs
-
-Real runs on apps outside the library, on free services. First progress showed in under a second each time.
-
-| App typed | Why we chose it | What happened | Time | Model calls |
-|---|---|---|---|---|
-| Front | No page on composio.dev/auth | Full guide. Found that Front has paused app reviews until 5 January 2027 | 35 s | 9 |
-| Mercury | No page on composio.dev/auth, and an ambiguous name | Took it to be the bank and wrote a full guide. Approval comes before any credentials | 55 s | 9 |
-| Xero | Bring-your-own app with a cap on uncertified apps | Full guide, but thinner: no registration steps found | 91 s | 8 |
-| OpenWeather | No OAuth | Said so, and linked its FAQ | 11 s | 3 |
-| Zorblaxify | Made-up name | Said it could not find the app | 3 s | 1 |
-| Help Scout | On the public site while Google's stronger free models were overloaded | Guide written by a lighter model, and labelled so. It says it could not find whether a review applies | 107 s | 9 |
-
-The separate reviewer then checked 35 claims from the Front and Mercury guides: 32 confirmed, 3 said slightly too much, 0 wrong. It also found a rule that the Front guide had missed, on how AI agents may connect. The agent now looks for such rules on every app.
-
-**What early runs got wrong, and what we changed**
-
-- The first version read one page and stopped at five facts. We split the work into three steps.
-- It named a contact address that Pipedrive's page doesn't show. The page hides the real one, and the model had filled the gap. Code now restores hidden addresses and refuses any address that isn't on the page.
-- It labelled a blog as an official source. Code now decides that from the page's address.
-- It said OpenWeather has no OAuth on the strength of another company's blog. It must now open the provider's own pages first.
-- On the public site, Google's stronger free models were overloaded. One run failed and the next took 220 seconds. The agent now tries other models, stops waiting for slow ones, and labels a guide written by a lighter model.
-- That lighter model turned "we found no review rule" into "Easy, 0 minutes". Code now never rates a launch Easy unless the evidence says something about review.
-
-
-## Audit of the live agent, 22 December 2026
-
-After the build, the live agent was audited. It wrote guides for seven app names: six apps outside the library, and "Intuit QuickBooks", a library app typed under another name. For each one, an independent AI checker first wrote down the facts from the provider's own docs, and only then opened the guide.
-
-**Before the fixes: the own-app part of all 7 guides was unsafe to follow**, although most of their facts were real (68 of 103 held fully, 2 were incorrect). What went wrong:
-
-- A review for a marketplace listing was shown as the review before users can connect, in four of the seven (HubSpot, Notion, Intuit QuickBooks, Salesforce).
-- "Intuit QuickBooks" got a second, worse guide beside the library's QuickBooks guide.
-- A wait was shown that the source does not give as an approval wait. One was the model's own sum of two figures.
-- Steps and requirements gave the developer work that Composio does: the token exchange, PKCE and Base64 headers.
-- 13 of the 103 facts were about the provider's other products.
-
-**What changed.** These decisions moved from the prompt into code: whether a review gates users, whether a wait is backed by a quote, which facts count, and which steps are the developer's. When the evidence is missing, the guide now says "We could not establish" and rates the stage Medium for now.
-
-**After the fixes: 4 of 6 pass.** Six apps were rerun on a local copy of the site. Checkers that had not seen the fixes judged them: Granola in a first round, the other five in a final round.
-
-| App | Result | What the checker found |
-|---|---|---|
-| Notion | Pass | The steps match Notion's current pages. The guide stops before choosing capabilities and copying the client ID and secret |
-| Workday | Pass | Nothing is false. It never says that each customer's admin must register their own client |
-| Salesforce | Pass | It says to set Distribution State to Local, and never says that a Local app cannot be used by a customer's org |
-| Granola | Pass | It correctly says there is no OAuth app to register, and names API keys and MCP sign-in instead |
-| HubSpot | Fail | The numbered steps describe a way of creating a HubSpot app that HubSpot no longer offers |
-| Calendly | Fail | Its top blocker is PKCE, which is not the developer's task here. The checker called this a judgment call |
-
-What this does and does not show:
-
-- No rerun shows a listing review as the gate, and none has a numbered step that is Composio's job.
-- Most guides pass the gate question by saying "could not establish", though the answer was on the provider's pages. They are honest, and still thin.
-- HubSpot failed because the agent followed the route on Composio's own toolkit page, and HubSpot has since changed it. A guide that rests only on Composio's page now says at the top that the route is not confirmed.
-- Calendly failed because PKCE was shown as something the developer must have and as the top blocker. Such lines are now left out, and the guide says it could not confirm how the sign-in exchange is handled.
-- **The versions served now were not judged again.** Two more rules were added after the last check, and the page was reordered and reworded on 23 December. Those rules also changed the Workday and Salesforce guides after they had passed.
-- A smaller free model wrote every rerun. Guides by the larger models were not tested.
-- A separate reader asked six "managed app or my own?" questions of the Gmail library guide. It answered 6 of 6 in full, up from 2 of 6 before the fixes. That was measured before the page was reordered.
-
-## Runs on the public site, 23 December 2026
-
-After the page was reordered, the live agent ran four times on the public site: Notion twice and Linear twice. All four finished, in 38 to 108 seconds. A smaller free model wrote all four, because the larger models' daily allowance was used up.
-
-- **The first pair showed three faults, now fixed in code.** A rule that named "https://" was cut as if it were a planted link. A blocker told the developer to build token storage, which Composio does. A rejection reason cited a fact that was not about review.
-- **The second Notion guide passed an independent check** against the facts saved from Notion's docs: all five criteria, with scores of 4 for accuracy, 3 for completeness and 3 for "usable alone", each out of 5. It says correctly that no review is needed before users connect, and that the Marketplace review is separate. The checker's main complaint: the steps use the labels on Composio's page ("New integration", "Public"), where Notion's form now says "New connection" and "Any workspace".
-- **That guide was written under one version of the rules and is served under the next.** One more rule was added after the run, so it carries the "written before our current checks" note.
-- **The Linear guides were not judged by a checker.** Neither shows a listing review as the gate, a step that is Composio's job, or a wait with no source. Both say "We could not establish" on the review question. One step (turning on client credentials tokens) looks unneeded for a user sign-in.
-
 
 ## What we could not find out
 

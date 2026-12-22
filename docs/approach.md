@@ -21,6 +21,16 @@ Composio already runs shared OAuth apps for many tools, which it calls managed a
 | LinkedIn | Which product you need, and a ban on automated posting |
 | QuickBooks | An assessment for every app that touches a real company, even a private one |
 
+## What two real setups taught us
+
+We followed our own GitHub and Gmail guides in real accounts, as far as the sign-in screen.
+
+- **Docs research missed things that a real form shows.** Google's client form has a box for AI agents. Its Workspace MCP servers reject clients without it, and our guide hadn't mentioned it.
+- **An agent can do more than we first said.** It filled in both providers' forms in a signed-in browser. People still had to sign in, accept terms and decide to go ahead.
+- **Exact error messages are worth collecting.** Both attempts ended with one, and both guides now quote it with the fix.
+
+So a guide should not count as finished until someone has tried it.
+
 ## Decisions
 
 **Five guides, chosen for different obstacles.** Five similar apps would only prove we can fill in a template. These five test whether one format can handle owner approval, marketplace review, a security assessment, a terms conflict and a production gate.
@@ -50,7 +60,7 @@ Composio already runs shared OAuth apps for many tools, which it calls managed a
 
 1. **Order.** Start with the managed directory, sorted by how often developers bring their own app or fail to connect. Composio has that data and we don't. Within that, do apps with a review first, since a missing guide costs weeks there and minutes elsewhere.
 2. **Draft.** The agent writes the draft. The code checks every quote.
-3. **Review.** A separate reviewer checks at least three key claims per guide, always including every wait time, seeing only the claim and link. In our sample, 9 of 35 claims needed rewording, so this step can't be skipped. A guide joins the library when nothing is left wrong.
+3. **Review.** A separate reviewer checks at least three key claims per guide, always including every wait time, seeing only the claim and link. In our sample, 9 of 35 claims needed rewording, so this step can't be skipped. A guide joins the library when nothing is left wrong. For the most-used apps, also do one real setup as far as the sign-in screen.
 4. **Refresh.** Recheck quotes weekly, which needs no model. If a quote disappears, mark that claim out of date and rerun the research. Recheck every wait time monthly.
 5. **Learn.** Ask developers how long approval really took. Real waits from users would be better than any provider estimate, and nobody publishes them.
 

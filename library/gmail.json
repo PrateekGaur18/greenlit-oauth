@@ -3,7 +3,7 @@
  "website": "https://mail.google.com",
  "guide": {
   "headline": "Testing on your own Gmail is quick. Launching an agent that reads mail is hard: Google review, about six weeks, plus a yearly security assessment.",
-  "biggest_blocker": "Reading mail uses a restricted permission. Before launch, Google must verify the app. If mail data can be accessed from or through a third-party server, the app must also pass an independent security assessment, repeated at least every 12 months. An agent that only sends mail avoids the assessment.",
+  "biggest_blocker": "Reading mail uses a restricted permission. Before launch, Google must verify the app. If mail data can be accessed from or through a third-party server, the app must also pass an independent security assessment, repeated at least every 12 months. Google makes exceptions, for example for personal, testing or internal use. An agent that only sends mail avoids the assessment.",
   "biggest_blocker_evidence": [
    "gmail-10",
    "gmail-11",
@@ -39,7 +39,7 @@
    "wait_min_days": 42.0,
    "wait_max_days": 42.0,
    "wait_text": "About 6 weeks to read mail",
-   "wait_note": "Google's estimate, not a guarantee. Google doesn't say if it includes the security assessment. For sending only, the estimate is 10 business days.",
+   "wait_note": "Google's estimate, not a guarantee. Another Google page warns it might take several months. Google doesn't say if it includes the security assessment. For sending only, the estimate is 10 business days.",
    "wait_source": "official",
    "evidence": [
     "gmail-06",
@@ -47,7 +47,8 @@
     "gmail-11",
     "gmail-13",
     "gmail-14",
-    "gmail-17"
+    "gmail-17",
+    "gmail-41"
    ]
   },
   "prerequisites": [
@@ -169,7 +170,7 @@
    },
    {
     "title": "Connect your own Gmail through Composio",
-    "detail": "Paste the client ID and secret into the Composio Gmail setup. Check that its permission list matches step 1 and remove any extras. Connect your test Gmail account and run one real action, such as sending yourself an email. Expect to reconnect every seven days while the app is in Testing.",
+    "detail": "Paste the client ID and secret into the Composio Gmail setup. Check that its permission list matches step 1 and remove any extras. Connect your test Gmail account and run one real action, one your permissions allow: read a message if you chose reading, or send yourself an email if you chose sending. Expect to reconnect every seven days while the app is in Testing.",
     "stage": "test",
     "who": "you",
     "link": null,
@@ -203,7 +204,7 @@
    },
    {
     "title": "Move the redirect URL to your own domain",
-    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect address, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Our suggestion, not from Google's docs: host a small page on your domain that forwards the full request, unchanged, to the redirect URL from the Composio dashboard. Add your page's URL to the Google client, and ask Composio how to set your own redirect URL on its side. Test a connection again before you submit.",
+    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect address, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Our suggestion, not from Google's docs: host a small page on your domain that forwards the full request, unchanged, to the redirect URL from the Composio dashboard. Ask Composio how to set your own redirect URL on its side. Then put your page's URL in the Google client, test a connection, and only after that works, remove the Composio URL and take composio.dev off the domain list. We have not tried this route.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
@@ -234,7 +235,8 @@
      "gmail-12",
      "gmail-13",
      "gmail-14",
-     "gmail-39"
+     "gmail-39",
+     "gmail-41"
     ]
    },
    {
@@ -795,6 +797,16 @@
    "quote": null,
    "note": "Personal mode has its own setup page, which we did not use.",
    "check": "not_applicable"
+  },
+  {
+   "id": "gmail-41",
+   "topic": "review_wait",
+   "claim": "Google warns that verification might take several months, depending on how sensitive the data is.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/7454865",
+   "quote": "verification might require several months for the app to complete",
+   "note": null,
+   "check": "found"
   }
  ],
  "directory": {

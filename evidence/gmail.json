@@ -361,6 +361,15 @@
    "url": null,
    "quote": null,
    "note": "Personal mode has its own setup page, which we did not use."
+  },
+  {
+   "id": "gmail-41",
+   "topic": "review_wait",
+   "claim": "Google warns that verification might take several months, depending on how sensitive the data is.",
+   "label": "official",
+   "url": "https://support.google.com/cloud/answer/7454865",
+   "quote": "verification might require several months for the app to complete",
+   "note": null
   }
  ],
  "composio_guide": {

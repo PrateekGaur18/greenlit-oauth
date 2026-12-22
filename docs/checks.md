@@ -4,7 +4,7 @@ Guides like these go wrong quietly, so we checked them in three ways. This page 
 
 | Check | How | Result |
 |---|---|---|
-| Every quote | Our code reopened each cited page and searched for the exact words | 144 of 144 quotes found, 24 of them only after opening the page in a real browser |
+| Every quote | Our code reopened each cited page and searched for the exact words | 145 of 145 quotes found, 24 of them only after opening the page in a real browser |
 | 35 key claims | A separate AI reviewer saw only the claim and its link, not our guide | 26 confirmed, 9 corrected, 0 wrong |
 | Real setup attempts | We follow the guide ourselves | GitHub and Gmail: we created a real OAuth app for each and went as far as the sign-in screen. Most of what we checked held. We corrected several steps and found a Google setting for AI agents that we had missed |
 

@@ -118,6 +118,8 @@ def md(g):
         o += ["Fastest route, with Composio's managed app: create a Composio session, connect your test account, run one real action, then check the permissions cover what you need. No app to register and no review of your own. Composio says managed apps work in production, but provider rate limits are shared with its other customers, and users reconnect once if you move to your own app later. " + VS, ""]
     o += ["**The times and steps on this page are for setting up your own app.**", "", "## Before you start", ""]
     o += [f"- {p['item']}: {p['why']} (needed to {p['needed_for']}){ev(p['evidence'])}" for p in G["prerequisites"]]
+    if g.get("attempt"):
+        o += ["", "## What we tried ourselves", "", g["attempt"]]
     o += ["", "## Steps", ""]
     o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; {s['stage']}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}" for n, s in enumerate(G["steps"], 1)]
     o += ["", f"Easy to miss: after saving your app in Composio, copy the auth config ID and pass it when you create a session. Without it, Composio keeps using its managed app where one exists. {VS}"]
@@ -130,7 +132,7 @@ def md(g):
     o += ["", f"Message to send ({G['message']['send_to']}). Subject: {G['message']['subject']}", "", "```", G["message"]["body"], "```", "",
           "## Do this next", "", G["next_action"], "", "## What we could not establish", ""]
     o += [f"- {u}" for u in G["unknowns"]] + ["", "## Evidence", ""]
-    o += [f"- [{i}] {LABELS[c['label']]}: {c['claim']}" + (f' "{c["quote"]}"' if c.get("quote") else "") + (f" {c['url']}" if c.get("url") else "") for i, c in ids.items()]
+    o += [f"- [{i}] {LABELS[c['label']]}: {c['claim']}" + (f' "{c["quote"]}"' if c.get("quote") else "") + (f" {c['url']}" if c.get("url") else "") + (f" ({c['note']})" if c["label"] == "tested" and c.get("note") else "") for i, c in ids.items()]
     return "\n".join(o) + "\n"
 
 

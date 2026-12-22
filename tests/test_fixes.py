@@ -404,7 +404,7 @@ def test_a_stated_limit_is_shown_in_the_sources_words_even_when_the_gate_is_open
              customer_gate=dict(review_before_customers="not_found", what="", unlisted_limits="", listing_review="", evidence=[]))
     agent.enforce(g, claims)
     assert g["customer_gate"]["review_before_customers"] == "not_found"
-    assert g["customer_gate"]["unlisted_limits"].startswith('The source says: "we allow beta app access only')
+    assert g["customer_gate"]["unlisted_limits"] == "The source says: We allow beta app access only to members of the developer's Zoom account."
 
 
 def test_a_fact_that_repeats_its_quote_is_shown_once_and_a_stage_with_no_steps_gets_no_time():

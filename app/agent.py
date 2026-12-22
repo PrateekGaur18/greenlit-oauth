@@ -668,7 +668,7 @@ LIMITS_USE = re.compile(r"\bonly\b|limited to|restricted to|capped at|\bcap of\b
 
 def in_their_words(c):
     """A line this code fills in from a fact is shown as the provider's own words, so its "we" is not read as ours."""
-    return f'The source says: "{c["quote"].strip()}"' if c.get("quote") else c["claim"]
+    return "The source says: " + c["claim"].strip()
 
 
 OLD_WORDS = {"Whether the provider reviews an app before customers can use it.": "Whether the provider reviews an app before your users can connect.",
@@ -711,11 +711,16 @@ def enforce(g, claims):
     listing_wait = L["wait_text"] if L["wait_source"] in ("official", "community") and listed and DURATION.search(L["wait_text"]) else ""
     if answer != "yes" and listed and not gate["listing_review"]:
         gate["listing_review"] = in_their_words(listed[0]) + (f" Wait: {listing_wait}." if listing_wait else "")
+    copied = next((c for c in claims if gate["listing_review"].strip() == c["claim"].strip()), None)  # filled in under older rules
+    if copied:
+        gate["listing_review"] = in_their_words(copied)
     if answer != "no" and not gate["unlisted_limits"]:
         # A quoted limit on apps that are not yet approved is worth showing even when the gate itself stays open.
         limit = next((c for c in claims if real(c) and c.get("quote") and UNREVIEWED.search(said_by(c)) and LIMITS_USE.search(said_by(c))), None)
         if limit:
             gate["unlisted_limits"] = in_their_words(limit)
+            if gate["listing_review"].startswith(gate["unlisted_limits"]):  # one fact, said once, where it matters most
+                gate["listing_review"] = ""
     if T["wait_source"] in ("no_review", "not_stated"):  # trying it yourself: with no sourced wait, none was found
         T.update(wait_min_days=None, wait_max_days=None, wait_text="No review found for this stage", wait_source="no_review", wait_note=None)
     if answer == "not_found":

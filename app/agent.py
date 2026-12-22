@@ -659,7 +659,9 @@ def cited(g, claims):
 
 
 OLD_WORDS = {"Whether the provider reviews an app before customers can use it.": "Whether the provider reviews an app before your users can connect.",
-             "What a developer must pass before customers can connect.": "What you must pass before your users can connect."}
+             "What a developer must pass before customers can connect.": "What you must pass before your users can connect.",
+             "We could not find whether a review applies. Ask the provider before you launch to customers.":
+                 "We found no review in the sources we read. That is not proof there is none, so ask the provider before your users connect."}
 
 
 def enforce(g, claims):
@@ -668,6 +670,8 @@ def enforce(g, claims):
     by = {c["id"]: c for c in claims}
     # A guide saved under older wording keeps one copy of each open question, in today's words.
     g["unknowns"] = list(dict.fromkeys(OLD_WORDS.get(u, u) for u in g.get("unknowns", [])))
+    if g.get("approval_trigger"):
+        g["approval_trigger"]["text"] = OLD_WORDS.get(g["approval_trigger"]["text"], g["approval_trigger"]["text"])
     sourced_only(g, by)
     fail_safe(g, by)
     real = lambda c: c["label"] in ("official", "tested", "community")

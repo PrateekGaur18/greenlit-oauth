@@ -31,9 +31,16 @@ Composio already runs shared OAuth apps for many tools, which it calls managed a
 
 **Every step says who does it.** The agent can do it, the agent prepares it and you submit, or only you can do it. People keep sign-ins, legal terms and submissions.
 
-**Code checks the evidence, not the model.** The agent must copy a short quote for each claim. Our code reopens the page and looks for those words. The guide is then written from that saved evidence, without web access.
+**Three small jobs, not one big agent.** A light model finds the pages. A stronger one reads them all at once and pulls out facts with quotes. Then it writes the guide from those facts only, with no web access. Our first version was one agent doing everything, and it stopped after one page and five facts.
 
-**Free services.** The live agent uses Google Gemini's free tier and Tavily's free search, so anyone can run this repo at no cost. The price is daily limits and a smaller model. On Gemini's free tier Google may use what is sent, so the form asks for an app name only.
+**Code checks the evidence, not the model.** Real runs showed what a model gets wrong, so code now enforces it:
+
+- A quote that isn't on its page is refused.
+- "Official source" is decided by the page's address. The model had given that label to a blog.
+- An email address must appear on the page. The model once invented one for Pipedrive, where the page hides the real address.
+- "This app has no OAuth" is not accepted until the agent has opened the provider's own docs.
+
+**Free services.** The live agent uses Google Gemini's free tier and Tavily's free search, so anyone can run this repo at no cost. The price is daily limits: the strong models allow 20 requests a day each, and the light ones 500. That is why finding pages goes to the light models. On Gemini's free tier Google may use what is sent, so the form asks for an app name only.
 
 **The library was written differently from live guides.** Claude Opus 5.6 researched and wrote the five library guides in Claude Code, with more time per app. Live guides use the same format, prompts and quote check, but a faster model and a few minutes. They are labelled "agent-generated, not reviewed by a person". Expect them to be thinner.
 

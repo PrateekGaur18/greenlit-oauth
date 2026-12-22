@@ -32,7 +32,7 @@ To host it, use the Dockerfile, set the same variables and point `DATA_DIR` at a
 ## Key decisions
 
 - **Test and launch are separate.** Each has its own difficulty, work time and wait.
-- **Two steps, not one long chat.** The agent researches with tools and saves claims. Code checks each quote against its page. The guide is then written from that evidence, with no web access.
+- **Find, extract, write.** A light model finds the pages, a stronger one pulls out quoted facts, and code refuses any fact whose quote isn't on its page. The guide is then written from those facts only.
 - **Web pages are data, not instructions.** Private network addresses are blocked, and runs are limited per person and per day.
 - **Free services,** so anyone can run it.
 

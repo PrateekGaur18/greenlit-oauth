@@ -267,7 +267,7 @@
    "id": "gmail-30",
    "topic": "contact",
    "label": "official",
-   "claim": "For help finding which unapproved permissions your app requests, Google says to reply to the verification team's last email.",
+   "claim": "For help finding which unapproved scopes your app requests, Google says to reply to the verification team's last email.",
    "url": "https://support.google.com/cloud/answer/13463817",
    "quote": "directly responding to the last email that the verification team sent you",
    "note": ""
@@ -320,7 +320,7 @@
   {
    "id": "gmail-36",
    "topic": "step",
-   "claim": "The permission picker lists only APIs that are turned on. You can also paste a permission's full address.",
+   "claim": "The scope picker lists only APIs that are turned on. You can also paste a scope's full URL.",
    "label": "tested",
    "url": null,
    "quote": null,
@@ -375,7 +375,7 @@
    "id": "gmail-42",
    "topic": "limit",
    "label": "official",
-   "claim": "Composio's default Gmail setup asks for the full mailbox permission, https://mail.google.com/, plus profile and contacts permissions.",
+   "claim": "Composio's default Gmail setup asks for the full mailbox scope, https://mail.google.com/, plus profile and contacts scopes.",
    "quote": "The default Gmail auth config requests https://mail.google.com/",
    "url": "https://docs.composio.dev/toolkits/gmail",
    "note": ""
@@ -456,7 +456,7 @@
    "id": "gmail-51",
    "topic": "step",
    "label": "official",
-   "claim": "In Data Access, after choosing permissions under Add or remove scopes, click Update.",
+   "claim": "In Data Access, after choosing scopes under Add or remove scopes, click Update.",
    "quote": "button after selecting all scopes you want to add to your app",
    "url": "https://support.google.com/cloud/answer/15549135",
    "note": ""
@@ -465,7 +465,7 @@
    "id": "gmail-52",
    "topic": "step",
    "label": "official",
-   "claim": "After choosing the permissions your app needs, click Save.",
+   "claim": "After choosing the scopes your app needs, click Save.",
    "quote": "After selecting the scopes required by your app, click Save",
    "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
    "note": ""
@@ -591,7 +591,7 @@
    "id": "gmail-66",
    "topic": "review_submission",
    "label": "official",
-   "claim": "Your branding must be published before you can ask Google to verify permissions.",
+   "claim": "Your branding must be published before you can ask Google to verify scopes.",
    "quote": "must have a published branding status before you can request verification for data access",
    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
    "note": ""
@@ -600,7 +600,7 @@
    "id": "gmail-67",
    "topic": "review_submission",
    "label": "official",
-   "claim": "The Verification Center shows the status of your permission request, and is where you give extra information such as a demo video.",
+   "claim": "The Verification Center shows the status of your scope request, and is where you give extra information such as a demo video.",
    "quote": "navigate to the OAuth Verification Center to track your Data access status",
    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
    "note": ""
@@ -636,7 +636,7 @@
    "id": "gmail-71",
    "topic": "blocker",
    "label": "official",
-   "claim": "'Error 400: invalid_scope' means a requested permission is not valid or is written wrongly.",
+   "claim": "'Error 400: invalid_scope' means a requested scope is not valid or is written wrongly.",
    "quote": "The requested scopes are invalid or incorrectly formatted in the authorization URL",
    "url": "https://docs.composio.dev/toolkits/gmail",
    "note": ""
@@ -699,5 +699,5 @@
   "Whether the Feb 2027 MCP requirement applies to tokens brokered by a platform such as Composio",
   "Names of CASA authorized labs as page text (assessor page shows logos only)"
  ],
- "attempt": "On 22 December 2026 an AI agent followed this guide in a real, personal Google account, with the owner's permission and agreement to Google's terms. It created a project, the consent screen, four Gmail permissions and an OAuth client, then opened the sign-in screen and was blocked, because the account was not a listed test user. It stopped there. We have not tested a mailbox connection, Composio, the command-line route or Google's review."
+ "attempt": "On 22 December 2026 an AI agent followed this guide in a real, personal Google account, with the owner's permission and agreement to Google's terms. It created a project, the consent screen, four Gmail scopes and an OAuth client, then opened the sign-in screen and was blocked, because the account was not a listed test user. It stopped there. We have not tested a mailbox connection, Composio, the command-line route or Google's review."
 }

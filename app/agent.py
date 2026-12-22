@@ -69,7 +69,7 @@ TOOLS = [
     }, ["status", "name", "website", "reason", "source_url", "alternatives"])]
 CLAIMS = {"type": "object", "properties": {"claims": {"type": "array", "items": flat(Claim.model_json_schema())}}, "required": ["claims"]}
 CLAIMS["properties"]["claims"]["items"]["required"] = ["topic", "claim", "label", "url", "quote", "about"]
-RULES = 3  # raised when the code rules below change, so guides written under older rules are not offered as current
+RULES = 4  # raised when the code rules below change, so guides written under older rules are not offered as current
 
 
 class Stop(Exception):
@@ -525,10 +525,10 @@ def no_review_facts(g):
         f.update(hands_on_min_minutes=15, hands_on_max_minutes=60,
                  hands_on_basis="Our estimate: asking the provider whether a review applies, and preparing what it asks for.")
     f.update(wait_min_days=None, wait_max_days=None, wait_text="Provider doesn't say", wait_source="not_stated",
-             wait_note="We could not find whether a review applies.")
-    g["approval_trigger"] = {"text": "We could not find whether a review applies. Ask the provider before you launch to customers.", "evidence": []}
+             wait_note="See Approval below.")
+    g["approval_trigger"] = {"text": "We found no review in the sources we read. That is not proof there is none, so ask the provider before your users connect.", "evidence": []}
     g["approval_submit"] = g["approval_rejections"] = []
-    gap = "Whether the provider reviews an app before customers can use it."
+    gap = "Whether the provider reviews an app before your users can connect."
     if gap not in g["unknowns"]:
         g["unknowns"].insert(0, gap)
 
@@ -569,7 +569,7 @@ OPEN = re.compile(r"without|not (need|require)|no (review|approval|verification)
 REVIEWS = re.compile(r"review|approv|verif|assess|audit|respon[sd]|submi", re.I)
 COUNT = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
          "eleven": 11, "twelve": 12}
-NO_GATE = "We could not establish what a developer must pass before customers can connect. Ask the provider before you promise a date."
+NO_GATE = "We could not establish what you must pass before your users can connect. Ask the provider before you promise a date."
 
 
 def numbers(s):
@@ -684,14 +684,14 @@ def enforce(g, claims):
         T.update(wait_min_days=None, wait_max_days=None, wait_text="No review found for this stage", wait_source="no_review", wait_note=None)
     if answer == "not_found":
         gate.update(what=NO_GATE, evidence=[])
-        L.update(difficulty="Medium", rule="Rated Medium for now: we could not establish what a developer must pass before customers can connect.")
+        L.update(difficulty="Medium", rule="Rated Medium for now, because the review question is still open. See Approval below.")
         L.update(wait_min_days=None, wait_max_days=None, wait_text="Provider doesn't say", wait_source="not_stated",
-                 wait_note="We could not establish what gates customer use." + (" A listing review is described, but we could not confirm that customers can't connect without it." if listed else ""))
-        if not any("before customers can" in u for u in g["unknowns"]):
-            g["unknowns"].insert(0, "What a developer must pass before customers can connect.")
+                 wait_note="See Approval below." + (" A listing review is described, but nothing we read says your users can't connect without it." if listed else ""))
+        if not any("before customers can" in u or "before your users can" in u for u in g["unknowns"]):
+            g["unknowns"].insert(0, "What you must pass before your users can connect.")
     elif answer == "no":
         if L["difficulty"] == "Hard":
-            L.update(difficulty="Medium", rule="Customers can connect without a review, so this is not Hard.")
+            L.update(difficulty="Medium", rule="Your users can connect without a review, so this is not Hard.")
         L.update(wait_min_days=None, wait_max_days=None, wait_text="No review needed", wait_source="no_review",
                  wait_note=gate["what"] or None)
     elif L["wait_source"] in ("official", "community") and (not wait_holds(L, by) or all(

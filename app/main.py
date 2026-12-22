@@ -77,7 +77,7 @@ async def not_there(request: Request, e: NotThere):
 
 LABELS = {"tested": "Tested", "official": "Official source", "community": "Community report", "composio": "Composio's own page",
           "estimate": "Our estimate", "unknown": "Unknown", "unconfirmed": "Unconfirmed"}
-WHO = {"agent": "Agent can do", "prepare": "Agent prepares, you check and submit", "you": "Only you"}
+WHO = {"agent": "An AI agent can do it", "prepare": "An AI agent prepares, you check and submit", "you": "Only you"}
 WAIT = {"official": "Official source", "community": "Community report", "estimate": "Our estimate",
         "not_stated": "Unknown", "no_review": "No review step in the sources we read"}
 VS = "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app"  # these four read 2026-12-22
@@ -125,7 +125,7 @@ def mins(a, b):
 
 
 STAGE = {"test": ("Stage 1: Try it yourself", "Only you use it. You connect a test account, or your own account where the provider allows it, to check that your agent works."),
-         "launch": ("Stage 2: Let your customers use it", "People outside your team connect their own accounts through your app.")}
+         "launch": ("Stage 2: Let your users connect", "People outside your team connect their own accounts through your app.")}
 
 
 def wait_words(f, app):
@@ -173,19 +173,21 @@ def theirs(g, s):
 
 def composio_says(g):
     """What Composio's own page for this app says. It can differ from Composio's general advice, so the page shows both."""
-    return [c for c in g["claims"] if (c.get("url") or "").startswith("https://docs.composio.dev/toolkits/") and c["label"] not in ("unknown", "unconfirmed")]
+    says = [c for c in g["claims"] if (c.get("url") or "").startswith("https://docs.composio.dev/toolkits/") and c["label"] not in ("unknown", "unconfirmed")]
+    # A library guide cites Composio's setup notes in its steps, so the top of the page keeps only what bears on this question.
+    return [c for c in says if c.get("topic") in ("need_own_app", "limit")] if g["kind"] == "library" else says
 
 
 # When Composio's managed app stops being enough. Each line is from the Composio page linked beside it, read 2026-12-22.
 MANAGED = [
-    ("It is shared, and Composio may cap it.", "Composio limits calls to its managed apps for each organisation. A refused call returns HTTP 429 with error code 7800. "
+    ("It is shared, and Composio rate-limits it.", "Composio limits calls to its managed apps for each organisation (its docs call these managed app rate limits). A refused call returns HTTP 429 with error code 7800. "
      "Limits are set per toolkit, some toolkits have none, and they are higher on higher plans. Your own app is not subject to them, though the provider's own limits still apply.", LIMITS),
     ("Move early if you expect volume.", "Composio recommends your own app for higher volume, and setting it up early: users reconnect once when you move, "
      "so an earlier move means fewer people to reconnect.", VS),
-    ("Permissions and approval belong to Composio's app.", "You do no review of your own, because the provider's approval sits with Composio's app, not with you. "
-     "So you can adjust scopes only within what Composio's app is set up to request. If the provider blocks the sign-in after you add one (Google shows "
+    ("Scopes and approval belong to Composio's app.", "You do no review of your own, because the provider's approval sits with Composio's app, not with you. "
+     "So you can adjust scopes only within what Composio's app is set up to request. If the provider blocks the sign-in after you add one (Google, for example, shows "
      "\"This app is blocked\"), that scope may not be approved for the managed app. Composio's advice then: ask its support, or use your own app and complete the provider's verification for it.", SCOPES),
-    ("Your logo on Composio's page does not need your own app.", "You can put your logo and name on Composio's Connect Link page while using a managed app. The provider's consent screen "
+    ("White-labeling Composio's page does not need your own app.", "You can put your logo and name on Composio's Connect Link page while using a managed app. The provider's consent screen "
      "still shows Composio's app. Changing that takes your own app.", BRAND),
 ]
 GATE = {"yes": "A review is required.", "no": "No review by the provider is required.", "not_found": ""}
@@ -208,13 +210,8 @@ def md(g):
 
     def ev(l):
         return " " + "".join(f"[{i}]" for i in l) if l else " (our estimate)"
-    o = [f"# {g['app']}: setting up your own OAuth app", "", G["headline"], "",
-         f"Checked {g['checked']}. " + ("Library guide." if g["kind"] == "library" else "Agent-generated, not reviewed by a person." + (" Written by a lighter model because the stronger ones were busy." if g.get("light") else "")), "",
-         "## What it takes, in two stages", "", "| | Difficulty | Your time (our estimate) | Time you wait for approval |", "|---|---|---|---|"]
-    for k, (n, who) in STAGE.items():
-        f = G[k]
-        o.append(f"| **{n}.** {who} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {wait_words(f, g['app'])}. {wait_why(f, g['app'])} |")
-    o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{'' if G['biggest_blocker'].startswith('We could not') else ev(G['biggest_blocker_evidence'])}", "",
+    o = [f"# {g['app']}: OAuth app setup and approval", "",
+         f"Checked {g['checked']}. " + ("Library guide." if g["kind"] == "library" else "Written by an agent" + (", using a smaller model because the larger free models had used up their daily allowance," if g.get("light") else "") + " and not reviewed by a person. Each claim below carries its quote and source."), "",
           "## Do you need your own app?", "", own_app(g) + f" {g['directory']['url']} (directory copied {g['directory']['fetched']})", ""]
     o += [G["own_app_advice"], ""] if G["own_app_advice"] else []
     says = composio_says(g)
@@ -222,24 +219,31 @@ def md(g):
     if not says and g["directory"].get("name") and g["kind"] == "live":
         o += [f"Read Composio's page for {g['directory']['name']} before you start. It has Composio's own setup notes and any warning about its managed app, and this guide did not pick them up.", ""]
     if g["directory"]["status"] == "managed":
-        o += ["Fastest route, with Composio's managed app: run the quickstart (" + QUICKSTART + "), ask your agent for one real task in this app, open the Connect Link it gives you and approve with a test account. Then check the permissions cover what you need. Our estimate: 15 to 30 minutes. No app to register and no review of your own. In general, Composio says managed apps work in production. " + VS, "", "When the managed app stops being enough:", ""]
+        o += ["Fastest route, with Composio's managed app: run the quickstart (" + QUICKSTART + "), ask your agent for one real task in this app, open the Connect Link it gives you and approve with a test account. Then check the scopes cover what you need. Our estimate: 15 to 30 minutes. No app for you to register and no provider review for you to pass. In general, Composio says managed apps work in production. " + VS, "", "When the managed app stops being enough:", ""]
         o += [f"- {a} {b} {u}" for a, b, u in MANAGED] + [""]
-    o += ["**The times and steps on this page are for setting up your own app.**", "", "## Before you start", ""]
+    o += ["How the pieces fit: the provider's OAuth app gives you a client ID and a client secret. You put them into a Composio auth config (Composio calls one with your own app a custom auth config). Each of your users who connects through it becomes one connected account.", "",
+          f"## Your own {g['app']} app: what it takes, in two stages", "", G["headline"], "", "Everything from here down is for setting up your own app.", "",
+          "| | Difficulty | Your time (our estimate) | Time you wait for approval |", "|---|---|---|---|"]
+    for k, (n, who) in STAGE.items():
+        f = G[k]
+        o.append(f"| **{n}.** {who} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {wait_words(f, g['app'])}. {wait_why(f, g['app'])} |")
+    o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{'' if G['biggest_blocker'].startswith('We could not') else ev(G['biggest_blocker_evidence'])}", "",
+          "## Before you start", ""]
     o += [f"- {p['item']}: {p['why']} (for stage {1 if p['needed_for'] == 'test' else 2}){ev(p['evidence'])}" for p in G["prerequisites"]]
     if g.get("attempt"):
-        o += ["", "## What we tried ourselves", "", g["attempt"]]
+        o += ["", "## What an agent tested in a real account", "", g["attempt"]]
     o += ["", "## Steps", ""]
     if g["directory"]["status"] != "not_listed":
         o += ["**The Composio side, for your own app** (our estimate: 10 minutes, within the times above)", "",
-              f"- In the Composio dashboard ({DASHBOARD}), open Auth Configs, click Create Auth Config, choose {g['directory']['name']} and use your own credentials.",
-              f"- Copy the redirect URL it shows into your provider app. Composio's docs show two, and both work: {REDIRECTS[0]} on its toolkit pages, {REDIRECTS[1]} on its newer pages. The provider and Composio must hold the same one. Paste the provider's client ID and secret back into Composio, then create the auth config.",
-              "- Composio exchanges the sign-in code for tokens, stores them and refreshes them. You do not build that.",
+              f"- In the Composio dashboard ({DASHBOARD}), open Auth Configs, click Create Auth Config, choose {g['directory']['name']} and choose to use your own credentials. That makes a custom auth config.",
+              f"- Copy the redirect URL it shows into your provider app. Composio's docs show two, and both work: {REDIRECTS[0]} on its toolkit pages, {REDIRECTS[1]} on its newer pages. The provider and Composio must hold the same one. Paste the provider's client ID and client secret back into Composio, then create the auth config.",
+              "- Composio exchanges the authorization code for tokens, then stores and refreshes them. You do not build that.",
               f"- Copy the auth config ID (like ac_1234abcd) and pass it whenever you create a session: `auth_configs={{\"{toolkit(g)}\": \"ac_...\"}}`. **Without the ID, you are testing Composio's app, not yours,** where it has one. {VS} To be sure, check that the sign-in screen shows your app's name.", ""]
     o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; stage {1 if s['stage'] == 'test' else 2}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}{theirs(g, s)}" for n, s in enumerate(G["steps"], 1)]
     o += ["", "## Approval", ""]
     gate = G.get("customer_gate")
     if gate:
-        o += [f"Before customers can connect: {GATE[gate['review_before_customers']]} {gate['what']}".replace("  ", " ") + (ev(gate["evidence"]) if gate["evidence"] else ""), ""]
+        o += [f"Before your users can connect: {GATE[gate['review_before_customers']]} {gate['what']}".replace("  ", " ") + (ev(gate["evidence"]) if gate["evidence"] else ""), ""]
         o += [f"Limits until then: {gate['unlisted_limits']}", ""] if gate["unlisted_limits"] else []
         o += [f"Separate, for a marketplace or store listing: {gate['listing_review']}", ""] if gate["listing_review"] else []
     o += [G["approval_trigger"]["text"] + ev(G["approval_trigger"]["evidence"]), "", "What to submit:", ""]
@@ -356,15 +360,31 @@ def guide(request: Request, slug: str):
     return page(request, "guide.html", g=g, G=g["guide"], C={c["id"]: c for c in g["claims"]}, order=order)
 
 
+FOLDED = {"Claim by claim": "Show every checked claim, guide by guide", "What we could not find out": "Show the open questions, guide by guide",
+          "The rules code enforces": "Show the rules"}
+
+
+def fold(body):
+    """Long reference sections of a doc page sit behind a click, so the page reads as a summary first."""
+    parts = re.split(r"(?=<h2>)", body)
+    for i, part in enumerate(parts):
+        m = re.match(r"<h2>(.*?)</h2>", part)
+        if m and m.group(1) in FOLDED:
+            head, rest = part[:m.end()], part[m.end():]
+            intro, sep, more = rest.partition("</p>") if rest.lstrip().startswith("<p>") else ("", "", rest)  # the first paragraph stays in view
+            parts[i] = f'{head}{intro}{sep}<details class="fold"><summary>{FOLDED[m.group(1)]}</summary>{more}</details>'
+    return "".join(parts)
+
+
 def doc_page(request, name, title):
     p = ROOT.parent / "docs" / name
-    body = MarkdownIt("commonmark", {"html": False}).enable("table").render(p.read_text()) if p.exists() else ""
+    body = fold(MarkdownIt("commonmark", {"html": False}).enable("table").render(p.read_text())) if p.exists() else ""
     return page(request, "doc.html", title=title, body=body)
 
 
 @app.get("/checks", response_class=HTMLResponse)
 def checks(request: Request):
-    return doc_page(request, "checks.md", "What we checked")
+    return doc_page(request, "checks.md", "What was checked")
 
 
 @app.get("/approach", response_class=HTMLResponse)

@@ -266,7 +266,7 @@
   {
    "id": "slack-30",
    "topic": "rejection",
-   "claim": "Requests for message history, search, files:read, canvases:read, admin permissions or some user write permissions trigger an enhanced Marketplace review.",
+   "claim": "Requests for message history, search, files:read, canvases:read, admin scopes or some user write scopes trigger an enhanced Marketplace review.",
    "label": "official",
    "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements#ai-components",
    "quote": "your submission will be subject to an enhanced review",
@@ -384,7 +384,7 @@
    "id": "slack-43",
    "topic": "limit",
    "label": "official",
-   "claim": "Desktop redirects can't ask for bot permissions.",
+   "claim": "Desktop redirects can't ask for bot scopes.",
    "quote": "Desktop redirects are not allowed to request bot scopes.",
    "url": "https://docs.slack.dev/authentication/using-pkce",
    "note": ""

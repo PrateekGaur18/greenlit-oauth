@@ -1,13 +1,14 @@
-# What we checked
+# What was checked
 
-Guides like these go wrong quietly, so we checked them in four ways. This page shows what held up, what we had to fix and what we still don't know.
+Guides like these go wrong quietly, so they were checked in five ways. This page shows what held up, what had to be fixed and what is still not known. "We" on this page means me and the AI agents I used.
 
 | Check | How | Result |
 |---|---|---|
 | Every quote | Our code reopened each cited page and searched for the exact words | 206 of 206 quotes found, 26 of them only after opening the page in a real browser |
-| 35 key claims | A separate AI reviewer saw only the claim and its link, not our guide | 26 confirmed, 9 corrected, 0 wrong |
-| All 164 claims, and every step | Before finishing, five more AI reviewers each took one guide and reopened its sources | 132 confirmed, 19 reworded, 0 wrong (the reviewers flagged two about GitHub's form and error message; we reopened the form and kept both, one with a second source added). 13 can't be checked from outside: most are our own setup attempts. The steps had real errors, listed below |
-| Real setup attempts | We follow the guide ourselves | GitHub and Gmail: we created a real OAuth app for each and went as far as the sign-in screen. Most of what we checked held. We corrected several steps and found a Google setting for AI agents that we had missed |
+| 35 key claims | A separate AI reviewer saw only the claim and its link, not our guide | 26 confirmed, 9 said too much and were fixed |
+| All 164 claims, and every step | Before finishing, five more AI reviewers each took one guide and reopened its sources | 132 confirmed, 19 reworded (the reviewers flagged two about GitHub's form and error message; we reopened the form and kept both, one with a second source added). 13 can't be checked from outside: most are our own setup attempts. The steps had real errors, listed below |
+| Real setup attempts | An AI agent followed the guide in a real account. The account owner signed in and accepted the terms | GitHub and Gmail: we created a real OAuth app for each and went as far as the sign-in screen. Most of what we checked held. We corrected several steps and found a Google setting for AI agents that we had missed |
+| The live agent, audited | Its guides for apps outside the library were judged against rules checked by hand, by checkers that had not seen the fixes | Before the fixes, none of 7 guides was safe to follow. After them, 4 of 6 pass. Details below |
 
 **The main lesson: a matching quote is not enough.** All 35 reviewed claims have a quote that is on the cited page. The reviewer still found 9 that said too much, usually because we had dropped an exception. So a found quote shows where a claim came from, and it takes a second reader to show that the claim is right.
 
@@ -27,7 +28,7 @@ We had checked claims closely and steps too little. No claim turned out to be fa
 | LinkedIn | Step 1 used a form that asks for a client ID, before the step that creates the app | Moved to after you have the ID |
 | GitHub | The restricted-organisation test needs a second account and the "repo" scope | Both are in the step |
 
-These fixes added 61 new sourced claims. A separate reviewer checked 22 of them: 18 confirmed, 4 reworded, 0 wrong. The live agent changed too: one refused search could end a whole run, and a web page could plant a link or an email address in a guide. Both are fixed and tested.
+These fixes added 61 new sourced claims. A separate reviewer checked 22 of them: 18 confirmed, 4 reworded. The live agent changed too: one refused search could end a whole run, and a web page could plant a link or an email address in a guide. Both are fixed and tested.
 
 ## Our real setup attempt: GitHub
 
@@ -51,7 +52,7 @@ The same day, an agent followed our Gmail guide in a real, personal Google accou
 | What the guide said | What happened | Result | What changed |
 |---|---|---|---|
 | Nothing about a setting for AI agents | Google's form has a box, "Use this client for an AI-powered agent". Its docs say agents need their own client, and its Workspace MCP servers reject clients without the setting | **We had missed this** | Now part of the client step, with a matching fix under "If you get stuck". Whether a ticked client works with Composio is still untested |
-| Sending mail is sensitive. Reading mail, even only headers, is restricted | Google's console sorted all four permissions we tried the same way | **Confirmed** | Now marked Tested |
+| Sending mail is sensitive. Reading mail, even only headers, is restricted | Google's console sorted all four scopes we tried the same way | **Confirmed** | Now marked Tested |
 | Google checks the domains in your redirect addresses | A Composio address put composio.dev on our app's own domain list | **Confirmed** | The step says so. Whether Google accepts it in review is still unknown |
 | Add yourself as a test user | Without that, even the app's creator is blocked | **Improved** | The guide says why, and quotes the exact error |
 | Don't choose "Personal" as the audience | The form offers only Internal and External. Personal mode is a separate setup | **Corrected** | The step explains the difference |
@@ -63,12 +64,14 @@ The same day, an agent followed our Gmail guide in a real, personal Google accou
 
 - **Slack's biggest limit doesn't show up in your own test.** Your own workspace reads messages at normal speed. Other workspaces get 1 request a minute until the app is Marketplace-approved. The guide names it as the biggest blocker.
 - **Composio has two managed Slack apps.** Its docs say Slack approved the Standard one, but that one doesn't receive new-message triggers. Our first draft missed this; the guide now makes it the first decision.
-- **LinkedIn's posting permission is self-serve, but its API terms forbid automating posts.** We could not settle where an agent stands, so the guide says to ask LinkedIn first and includes the message.
+- **LinkedIn's posting scope is self-serve, but its API terms forbid automating posts.** We could not settle where an agent stands, so the guide says to ask LinkedIn first and includes the message.
 - **A fresh reader found gaps that we had missed.** Two AI readers got one guide each and nothing else. Both could say where to start, the times, the blocker and the next action. They also showed us that the guides never said the times were only for your own app, and gave no steps for the managed one. Fixing that led us to a step we had missed: your own app is ignored until your code passes its auth config ID.
 - **Two Composio pages show different callback URLs.** Every guide says to copy the one in your dashboard instead of printing one.
 - **Google says external AI agents must use its MCP servers or gwscli from 1 February 2027.** We could not establish how this applies to calls made through Composio.
 
 ## Claim by claim
+
+The 35 key claims and the claims reworded in the full review, with what the reviewer saw and what changed.
 
 
 ### GitHub
@@ -180,6 +183,40 @@ The separate reviewer then checked 35 claims from the Front and Mercury guides: 
 - That lighter model turned "we found no review rule" into "Easy, 0 minutes". Code now never rates a launch Easy unless the evidence says something about review.
 
 
+## Audit of the live agent, 22 December 2026
+
+After the build, the live agent was audited. Seven apps were run on the public site and each guide was compared with rules checked by hand on the provider's own pages.
+
+**Before the fixes: none of the 7 guides was safe to follow**, although every quote in them was real. What went wrong:
+
+- An optional marketplace-listing review was shown as the wait before users can connect (Notion, HubSpot).
+- "Intuit QuickBooks" got a second, worse guide beside the library's QuickBooks guide.
+- A wait was shown that no source states. One was two figures added together.
+- Steps told the developer to exchange codes and refresh tokens, which Composio does.
+- Facts about the provider's other products were counted as evidence.
+
+**What changed.** These decisions moved from the prompt into code: whether a review gates users, whether a wait is backed by a quote, which facts count, and which steps are the developer's. When the evidence is missing, the guide now says "We could not establish" and rates the stage Medium for now.
+
+**After the fixes: 4 of 6 pass.** Six apps were rerun and judged by a checker that had not seen the fixes.
+
+| App | Result | The checker's words |
+|---|---|---|
+| Notion | Pass | "Every step matches Notion's current pages, but the guide stops before choosing capabilities and copying the client ID and secret." |
+| Workday | Pass | "Nothing is false, but it never says each customer's admin must register their own client." |
+| Salesforce | Pass | "It tells the developer to set Distribution State to Local and never says a Local app cannot be used by any customer's org." |
+| Granola | Pass | "It correctly declines and names API keys and self-registering MCP sign-in." |
+| HubSpot | Fail | "The four numbered steps describe a way of creating a HubSpot app that HubSpot no longer offers." |
+| Calendly | Fail | "The guide's top blocker is a task the developer cannot perform." |
+
+What this does and does not show:
+
+- No rerun shows a listing review as the gate, and none has a step that is Composio's job.
+- Most guides pass the gate question by saying "could not establish", though the answer was on the provider's pages. They are honest, and still thin.
+- HubSpot and Calendly failed because the agent followed the route on Composio's own toolkit page, and the provider has since changed it. Such guides now say at the top that the route is not confirmed.
+- All reruns were written by the smaller free model, on a local copy of the site. Guides by the larger models were not tested.
+- A separate reader asked six "managed app or my own?" questions of the Gmail library guide. It answered 6 of 6 in full, up from 2 of 6 before the fixes. That was measured before the page was reordered on 23 December.
+
+
 ## What we could not find out
 
 Each guide lists these too. We left the gap instead of guessing.
@@ -195,7 +232,7 @@ Each guide lists these too. We left the gap instead of guessing.
 
 ### Gmail
 
-- The managed Composio app's permissions, user limits and review status with Google. We did not check them.
+- The managed Composio app's scopes, user limits and review status with Google. We did not check them.
 - How the 1 February 2027 rule for external AI agents applies to calls made through Composio.
 - Whether an OAuth client marked for AI agents works with Composio's Gmail tools. We ticked the box but did not connect a mailbox.
 - Whether Google's 6-week estimate for reading mail includes the security assessment.

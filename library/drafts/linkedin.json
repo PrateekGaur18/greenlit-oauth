@@ -1,6 +1,6 @@
 {
  "headline": "Sign-in and member posting are self-serve (stage 2: Medium). Company Page management and ads need approval. Settle LinkedIn's ban on automated posting before building.",
- "biggest_blocker": "LinkedIn's API terms forbid using its APIs to automate posting. You can get the posting permission without approval, but that does not make an agent that posts by itself allowed. Get a written answer from LinkedIn or your lawyer before you build posting.",
+ "biggest_blocker": "LinkedIn's API terms forbid using its APIs to automate posting. You can get the posting scope without approval, but that does not make an agent that posts by itself allowed. Get a written answer from LinkedIn or your lawyer before you build posting.",
  "biggest_blocker_evidence": [
   "linkedin-27",
   "linkedin-06"
@@ -11,7 +11,7 @@
   "rule": "Easy, because sign-in and member posting are added self-service, with no review.",
   "hands_on_min_minutes": 30,
   "hands_on_max_minutes": 60,
-  "hands_on_basis": "Our estimate: one app form, one Page verification link, two products to add, one redirect URL, two keys to copy and one test connection. Assumes you already have the Page, privacy policy and logo.",
+  "hands_on_basis": "Our estimate: one app form, one Page verification link, two products to add, one redirect URL, a client ID and secret to copy and one test connection. Assumes you already have the Page, privacy policy and logo.",
   "wait_min_days": 0,
   "wait_max_days": 0,
   "wait_text": "No LinkedIn review",
@@ -70,7 +70,7 @@
   },
   {
    "item": "A clear answer on automated posting, if your agent will post",
-   "why": "The API terms forbid using the APIs to automate posting, even though the posting permission is self-serve.",
+   "why": "The API terms forbid using the APIs to automate posting, even though the posting scope is self-serve.",
    "needed_for": "launch",
    "evidence": [
     "linkedin-27",
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "title": "Add the redirect URL and copy the keys",
+   "title": "Add the redirect URL and copy the client ID and secret",
    "detail": "Copy the redirect URL shown in the Composio dashboard for LinkedIn, since Composio's own pages show more than one. Paste it unchanged into the redirect URL setting of your LinkedIn app and save. Then copy the app's client ID and client secret. Keep the secret out of your code and chat.",
    "stage": "test",
    "who": "you",
@@ -167,7 +167,7 @@
   },
   {
    "title": "Connect your own account",
-   "detail": "Start a LinkedIn connection from Composio with your auth config ID, sign in and approve the permissions. Check that your name and email come back. If LinkedIn or your lawyer has cleared posting (step 6), write one test post, approve it yourself, publish it, then delete it on LinkedIn.",
+   "detail": "Start a LinkedIn connection from Composio with your auth config ID, sign in and approve the scopes. Check that your name and email come back. If LinkedIn or your lawyer has cleared posting (step 6), write one test post, approve it yourself, publish it, then delete it on LinkedIn.",
    "stage": "test",
    "who": "you",
    "link": null,
@@ -315,7 +315,7 @@
   },
   {
    "see": "Your agent needs to read a member's connections or past posts, or send messages.",
-   "do": "Drop these from your first version. Connections and messages are only for developers or partners LinkedIn has approved. The permission to read a member's posts, r_member_social, is closed to new requests.",
+   "do": "Drop these from your first version. Connections and messages are only for developers or partners LinkedIn has approved. The scope to read a member's posts, r_member_social, is closed to new requests.",
    "contact": null,
    "evidence": [
     "linkedin-24",

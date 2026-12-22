@@ -15,7 +15,7 @@
    "rule": "Easy, because a free developer account comes with a practice company (a sandbox). This stage uses sample data only, not a real company, not even your own.",
    "hands_on_min_minutes": 20,
    "hands_on_max_minutes": 45,
-   "hands_on_basis": "Our estimate: one sign-up form, one app, one scope choice, one redirect URL, two keys to copy and one test connection. We did not run the setup.",
+   "hands_on_basis": "Our estimate: one sign-up form, one app, one scope choice, one redirect URL, a client ID and secret to copy and one test connection. We did not run the setup.",
    "wait_min_days": 0.0,
    "wait_max_days": 0.0,
    "wait_text": "No wait for the sandbox",

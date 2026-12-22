@@ -2,8 +2,8 @@
  "app": "Gmail",
  "website": "https://mail.google.com",
  "guide": {
-  "headline": "Trying it on your own Gmail is quick. Letting customers use an agent that reads mail is hard. Google estimates six weeks of review, and it can take longer. If your app can access mail data from or through a third-party server, there is usually a yearly security assessment too.",
-  "biggest_blocker": "Reading mail uses a restricted permission. Before launch, Google must verify the app. If mail data can be accessed from or through a third-party server, the app must also pass an independent security assessment, repeated at least every 12 months. Google makes exceptions, for example for personal, testing or internal use. An agent that only sends mail avoids the assessment.",
+  "headline": "Trying it on your own Gmail is quick. Letting your users connect an agent that reads mail is hard. Google estimates six weeks of review, and it can take longer. If your app can access mail data from or through a third-party server, there is usually a yearly security assessment too.",
+  "biggest_blocker": "Reading mail uses a restricted scope. Before launch, Google must verify the app. If mail data can be accessed from or through a third-party server, the app must also pass an independent security assessment, repeated at least every 12 months. Google makes exceptions, for example for personal, testing or internal use. An agent that only sends mail avoids the assessment.",
   "biggest_blocker_evidence": [
    "gmail-10",
    "gmail-11",
@@ -11,7 +11,7 @@
    "gmail-17",
    "gmail-20"
   ],
-  "own_app_advice": "Start with Composio's managed app. Composio lists Gmail as having one, so you can build and try your agent without registering anything with Google. Make your own app when you want your own name on Google's consent screen, need permissions the managed app does not offer, or want your own limits and control over the Google relationship. For an agent that reads mail, that means taking on the review yourself, and a yearly security assessment too if the mail data can be reached from or through a third-party server, so plan it before you have many users: Composio suggests setting up your own app early if you expect high volume, because users reconnect once when you move. We did not check the managed app's permissions, user limits or review status: confirm them in Composio before you launch on it.",
+  "own_app_advice": "Start with Composio's managed app. Composio lists Gmail as having one, so you can build and try your agent without registering anything with Google. Make your own app when you want your own name on Google's consent screen, need scopes the managed app does not offer, or want your own limits and control over the Google relationship. For an agent that reads mail, that means taking on the review yourself, and a yearly security assessment too if the mail data can be reached from or through a third-party server, so plan it before you have many users: Composio suggests setting up your own app early if you expect high volume, because users reconnect once when you move. We did not check the managed app's scopes, user limits or review status: confirm them in Composio before you launch on it.",
   "test": {
    "difficulty": "Easy",
    "rule": "Easy, because you set it up yourself and Google doesn't review apps while they are in Testing. The catch: test connections expire after seven days.",
@@ -54,8 +54,8 @@
   },
   "customer_gate": {
    "review_before_customers": "yes",
-   "what": "That is past the first 100 users. Google must verify an app that asks for sensitive or restricted Gmail permissions. Reading mail is restricted and can also need a security assessment.",
-   "unlisted_limits": "An unverified app is capped at 100 new users for the life of the project. In Testing, only 100 listed test users can connect and their sign-in expires after seven days.",
+   "what": "To go past 100 users, Google must verify an app that asks for sensitive or restricted Gmail scopes. Until then an unverified app is capped at 100 new users. Reading mail is restricted and can also need a security assessment.",
+   "unlisted_limits": "The cap of 100 new users lasts for the life of the project and cannot be reset. In Testing, only 100 listed test users can connect and their sign-in expires after seven days.",
    "listing_review": "",
    "evidence": [
     "gmail-04",
@@ -86,7 +86,7 @@
    },
    {
     "item": "A use case Google allows",
-    "why": "Gmail permissions are only for approved kinds of app, such as email clients, backup, productivity and reporting. Google's productivity examples include generative AI summaries.",
+    "why": "Gmail scopes are only for approved kinds of app, such as email clients, backup, productivity and reporting. Google's productivity examples include generative AI summaries.",
     "needed_for": "launch",
     "evidence": [
      "gmail-24"
@@ -121,7 +121,7 @@
   ],
   "steps": [
    {
-    "title": "Pick the smallest permission",
+    "title": "Pick the smallest scope",
     "detail": "List every Gmail action your agent takes, then match it. Only sends mail: gmail.send, which is sensitive and gets the shorter review. Reads mail: gmail.readonly, which is restricted and gets the long review plus, usually, the assessment. Writing drafts (gmail.compose), changing mail (gmail.modify) and even headers only (gmail.metadata) are restricted too. Only manages labels: gmail.labels, which is non-sensitive. If reading is a nice-to-have, launch with sending first and add reading later.",
     "stage": "test",
     "who": "prepare",
@@ -136,7 +136,7 @@
    },
    {
     "title": "Create a project and turn on the Gmail API",
-    "detail": "Install the gcloud command line and sign in once. Then run: gcloud projects create [PROJECT_ID], and gcloud services enable gmail.googleapis.com --project [PROJECT_ID]. A coding agent can run both after you sign in. In a new account, open the Google Cloud console once first and accept its terms yourself. If you don't want the command line, create a project in the console, then open APIs & Services, Library, click Gmail API and click Enable. Turn the API on before you pick permissions, because the picker lists only APIs that are on.",
+    "detail": "Install the gcloud command line and sign in once. Then run: gcloud projects create [PROJECT_ID], and gcloud services enable gmail.googleapis.com --project [PROJECT_ID]. A coding agent can run both after you sign in. In a new account, open the Google Cloud console once first and accept its terms yourself. If you don't want the command line, create a project in the console, then open APIs & Services, Library, click Gmail API and click Enable. Turn the API on before you pick scopes, because the picker lists only APIs that are on.",
     "stage": "test",
     "who": "agent",
     "link": "https://developers.google.com/workspace/guides/enable-apis",
@@ -150,7 +150,7 @@
    },
    {
     "title": "Fill in the consent screen",
-    "detail": "In the Google Cloud console, open Google Auth platform for your project. Enter the app name, support email and contact email. For audience, choose External if you use a personal Gmail account, or if people outside your company will connect. Internal works only for a project in a Google Cloud organization. An agent in your signed-in browser can fill this in, but read Google's User Data Policy and decide to agree yourself. Then open Data Access, click Add or remove scopes, and add only the permissions you picked in step 1. If one is not listed, paste its full address. Click Update, then Save. Google also has a separate quick setup called Personal mode. Avoid it if you plan to launch: only you can use that app, and it cannot be changed to External later.",
+    "detail": "In the Google Cloud console, open Google Auth platform for your project. Enter the app name, support email and contact email. For audience, choose External if you use a personal Gmail account, or if people outside your company will connect. Internal works only for a project in a Google Cloud organization. An agent in your signed-in browser can fill this in, but read Google's User Data Policy and decide to agree yourself. Then open Data Access, click Add or remove scopes, and add only the scopes you picked in step 1. If one is not listed, paste its full scope URL. Click Update, then Save. Google also has a separate quick setup called Personal mode. Avoid it if you plan to launch: only you can use that app, and it cannot be changed to External later.",
     "stage": "test",
     "who": "prepare",
     "link": "https://developers.google.com/workspace/guides/configure-oauth-consent",
@@ -194,7 +194,7 @@
    },
    {
     "title": "Connect your own Gmail through Composio",
-    "detail": "Paste the client ID and secret into the Composio Gmail setup. Then fix its permission list before you go on: Composio starts with full mailbox access and contacts, which would push a send-only app into Google's long review. Keep only what you picked in step 1. Create the auth config and copy its ID. Click Connect Account, sign in as your test user and approve. Under Accounts, check that the connection shows Active. Then run one real action, one your permissions allow: read a message if you chose reading, or send yourself an email if you chose sending. Expect to reconnect every seven days while the app is in Testing.",
+    "detail": "Paste the client ID and secret into the Composio Gmail setup. Then fix its scope list before you go on: Composio starts with full mailbox access and contacts, which would push a send-only app into Google's long review. Keep only what you picked in step 1. Create the auth config and copy its ID. Click Connect Account, sign in as your test user and approve. Under Accounts, check that the connection shows Active. Then run one real action, one your scopes allow: read a message if you chose reading, or send yourself an email if you chose sending. Expect to reconnect every seven days while the app is in Testing.",
     "stage": "test",
     "who": "you",
     "link": null,
@@ -220,7 +220,7 @@
    },
    {
     "title": "Set up a production project, homepage and privacy policy",
-    "detail": "Google wants production in its own Cloud project, so repeat steps 2 to 5 in a new one, including the test user. Then repeat the Composio part of step 6 with the new client ID and secret and only the permissions you need. That gives you a new auth config ID. Put a homepage on your own domain that says what the app does and links to your terms of service and privacy policy. In the policy, say what Gmail data you read, why, where it is stored and that you do not use it to train general AI models. Add the sentence saying you follow Google's Limited Use rules. Enter the homepage, privacy policy and terms links on the Branding page. Then prove you own the domain in Google Search Console. An agent can draft the pages; you approve them and verify the domain.",
+    "detail": "Google wants production in its own Cloud project, so repeat steps 2 to 5 in a new one, including the test user. Then repeat the Composio part of step 6 with the new client ID and secret and only the scopes you need. That gives you a new auth config ID. Put a homepage on your own domain that says what the app does and links to your terms of service and privacy policy. In the policy, say what Gmail data you read, why, where it is stored and that you do not use it to train general AI models. Add the sentence saying you follow Google's Limited Use rules. Enter the homepage, privacy policy and terms links on the Branding page. Then prove you own the domain in Google Search Console. An agent can draft the pages; you approve them and verify the domain.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://support.google.com/cloud/answer/13464321",
@@ -236,7 +236,7 @@
    },
    {
     "title": "Move the redirect URL to your own domain",
-    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect address, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Composio documents a way round this: set up an address on your domain that redirects Google's reply (a 302), unchanged, to Composio's callback. Users still pass through backend.composio.dev. Never log that request, because it carries the sign-in code. Put your address in the production Google client and in the redirect field of your production auth config in Composio, then test a connection. Only after that works, remove the Composio URL and take composio.dev off the domain list. We have not tried this route.",
+    "detail": "Google's brand check covers the domains in your redirect URLs, and you must own them in Search Console. When we added a Composio redirect URL, Google put composio.dev on our app's domain list. You probably cannot prove you own it; that is our reading, not Google's wording. Google's policy does allow redirect domains you are licensed to use, but that is separate from this ownership check. Composio documents a way round this: set up a URL on your domain that redirects Google's reply (a 302), unchanged, to Composio's callback. Users still pass through backend.composio.dev. Never log that request, because it carries the authorization code. Put your URL in the production Google client and in the redirect field of your production auth config in Composio, then test a connection. Only after that works, remove the Composio URL and take composio.dev off the domain list. We have not tried this route.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
@@ -249,7 +249,7 @@
    },
    {
     "title": "Record the demo video and write the justification",
-    "detail": "Record the whole flow: a user clicks connect, sees Google's consent screen, agrees, and the agent uses each permission you ask for. Keep the consent screen in English, and show the app name and, in the browser's address bar, the client ID. If you use several clients, show each one. Upload the video to YouTube as Unlisted. Then write one short paragraph per permission: what the agent does with it, and why a narrower one would not work. An agent can draft the text and the video script; you record and check.",
+    "detail": "Record the whole flow: a user clicks connect, sees Google's consent screen, agrees, and the agent uses each scope you ask for. Keep the consent screen in English, and show the app name and, in the browser's address bar, the client ID. If you use several clients, show each one. Upload the video to YouTube as Unlisted. Then write one short paragraph per scope: what the agent does with it, and why a narrower one would not work. An agent can draft the text and the video script; you record and check.",
     "stage": "launch",
     "who": "prepare",
     "link": "https://support.google.com/cloud/answer/13464321",
@@ -265,7 +265,7 @@
    },
    {
     "title": "Submit for verification",
-    "detail": "In Google Auth platform, go in this order. Open Audience and click Publish app. Open Branding and click Verify Branding. When it passes, click Publish branding within 7 days, or you must run the check again. Google does not accept the permission request until branding is published. Then open the Verification Center and send your Gmail permissions with the video and justification. The brand check usually takes minutes, or 2 to 3 business days if done by hand. The permission review is estimated at 10 business days for sending and 6 weeks for reading; neither is guaranteed. Watch your inbox and answer quickly, because the 6-week estimate depends on how fast you respond. If 'Publish app' is greyed out, finish the Branding page first. Until the brand check passes, Google does not show your app's name and logo on the consent screen.",
+    "detail": "In Google Auth platform, go in this order. Open Audience and click Publish app. Open Branding and click Verify Branding. When it passes, click Publish branding within 7 days, or you must run the check again. Google does not accept the scope request until branding is published. Then open the Verification Center and send your Gmail scopes with the video and justification. The brand check usually takes minutes, or 2 to 3 business days if done by hand. The scope review is estimated at 10 business days for sending and 6 weeks for reading; neither is guaranteed. Watch your inbox and answer quickly, because the 6-week estimate depends on how fast you respond. If 'Publish app' is greyed out, finish the Branding page first. Until the brand check passes, Google does not show your app's name and logo on the consent screen.",
     "stage": "launch",
     "who": "you",
     "link": "https://support.google.com/cloud/answer/13463817",
@@ -285,8 +285,8 @@
     ]
    },
    {
-    "title": "Pass the security assessment (any restricted permission)",
-    "detail": "This is separate from Google's review. An independent assessor that Google has authorized checks your app, and you agree the price with them directly. It applies when your app can access restricted data from or through a third-party server, which is likely with Composio in the path (our reading). Nango, an integration vendor, says this usually takes longer than Google's own review. Put a reminder in your calendar: the app must be verified and assessed again at least every 12 months. Skip this step only if you ask for no restricted permission, for example gmail.send alone.",
+    "title": "Pass the security assessment (any restricted scope)",
+    "detail": "This is separate from Google's review. An independent assessor that Google has authorized checks your app, and you agree the price with them directly. It applies when your app can access restricted data from or through a third-party server, which is likely with Composio in the path (our reading). Nango, an integration vendor, says this usually takes longer than Google's own review. Put a reminder in your calendar: the app must be verified and assessed again at least every 12 months. Skip this step only if you ask for no restricted scope, for example gmail.send alone.",
     "stage": "launch",
     "who": "you",
     "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
@@ -300,7 +300,7 @@
    }
   ],
   "approval_trigger": {
-   "text": "The permission decides. gmail.send is sensitive and needs a review. Reading mail is restricted and needs a longer review, plus a security assessment if the data can be accessed from or through a third-party server. Apps used only inside your own Google Workspace organization do not need to be submitted.",
+   "text": "The scope decides. gmail.send is sensitive and needs a review. Reading mail is restricted and needs a longer review, plus a security assessment if the data can be accessed from or through a third-party server. Apps used only inside your own Google Workspace organization do not need to be submitted.",
    "evidence": [
     "gmail-08",
     "gmail-10",
@@ -324,13 +324,13 @@
     ]
    },
    {
-    "text": "A demo video of the full flow, showing the Google consent step and how each permission is used.",
+    "text": "A demo video of the full flow, showing the Google consent step and how each scope is used.",
     "evidence": [
      "gmail-22"
     ]
    },
    {
-    "text": "A written reason why a narrower permission will not work.",
+    "text": "A written reason why a narrower scope will not work.",
     "evidence": [
      "gmail-23"
     ]
@@ -358,7 +358,7 @@
   ],
   "approval_rejections": [
    {
-    "text": "Your reason for not using a narrower permission is too weak. Google says this can get the request rejected.",
+    "text": "Your reason for not using a narrower scope is too weak. Google says this can get the request rejected.",
     "evidence": [
      "gmail-23"
     ]
@@ -407,7 +407,7 @@
    },
    {
     "see": "Google shows 'Error 400: invalid_scope'.",
-    "do": "A permission in your Composio setup is wrong or badly written. Compare each one with Google's list of Gmail permissions.",
+    "do": "A scope in your Composio setup is wrong or badly written. Compare each one with Google's list of Gmail scopes.",
     "contact": null,
     "evidence": [
      "gmail-71"
@@ -447,7 +447,7 @@
    },
    {
     "see": "Weeks pass and no email arrives about the security assessment.",
-    "do": "Check spam, then reply to the last email from Google's verification team and ask for the status. That is our suggestion: Google describes replying only for permission questions. One developer reported waiting over two months for this email.",
+    "do": "Check spam, then reply to the last email from Google's verification team and ask for the status. That is our suggestion: Google describes replying only for scope questions. One developer reported waiting over two months for this email.",
     "contact": "Reply to the verification team's last email",
     "evidence": [
      "gmail-16",
@@ -466,11 +466,11 @@
   "message": {
    "send_to": "Google's OAuth verification team: after you submit, reply to the first email they send about your project, before you pay an assessor (we found no direct address)",
    "subject": "Question about AI agent access and the security assessment for project [PROJECT ID]",
-   "body": "Hello,\n\nI am the developer of [APP NAME], Google Cloud project [PROJECT ID]. It is an AI agent that [ONE SENTENCE: WHAT IT DOES WITH A USER'S GMAIL]. We are requesting [GMAIL PERMISSION, FOR EXAMPLE gmail.readonly]. Users connect with our own OAuth client, and the Gmail API calls are made through a third-party platform, Composio.\n\nCould you please help with three questions?\n\n1. Your developer guide says that from 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. Does this apply to our setup? If so, what do we need to change?\n2. Do we need a security assessment? If so, does your 6-week estimate for restricted scopes include it?\n3. If we need one, when should we expect the instructions, and is there anything we should send you first?\n\nWe would like to get this right before we pay for an assessment. Thank you for your help.\n\nKind regards,\n[YOUR NAME]\n[COMPANY]\n[CONTACT EMAIL]"
+   "body": "Hello,\n\nI am the developer of [APP NAME], Google Cloud project [PROJECT ID]. It is an AI agent that [ONE SENTENCE: WHAT IT DOES WITH A USER'S GMAIL]. We are requesting [GMAIL SCOPE, FOR EXAMPLE gmail.readonly]. Users connect with our own OAuth client, and the Gmail API calls are made through a third-party platform, Composio.\n\nCould you please help with three questions?\n\n1. Your developer guide says that from 1 February 2027, external AI agents accessing Workspace data must use Google Workspace MCP servers or gwscli. Does this apply to our setup? If so, what do we need to change?\n2. Do we need a security assessment? If so, does your 6-week estimate for restricted scopes include it?\n3. If we need one, when should we expect the instructions, and is there anything we should send you first?\n\nWe would like to get this right before we pay for an assessment. Thank you for your help.\n\nKind regards,\n[YOUR NAME]\n[COMPANY]\n[CONTACT EMAIL]"
   },
-  "next_action": "List every Gmail action your agent needs. If it only sends mail, plan for the short review. If it must read mail, connect through Composio's managed app first and ask Composio how the 1 February 2027 rule affects it.",
+  "next_action": "List every Gmail action your agent needs. If it only sends mail, plan for the short review. If it must read mail, connect through Composio's managed app first and ask Composio how Google's 1 February 2027 rule for AI agents affects it (step 7 explains the rule).",
   "unknowns": [
-   "The managed Composio app's permissions, user limits and review status with Google. We did not check them.",
+   "The managed Composio app's scopes, user limits and review status with Google. We did not check them.",
    "How the 1 February 2027 rule for external AI agents applies to calls made through Composio.",
    "Whether an OAuth client marked for AI agents works with Composio's Gmail tools. We ticked the box but did not connect a mailbox.",
    "Whether Google's 6-week estimate for reading mail includes the security assessment.",
@@ -776,7 +776,7 @@
   {
    "id": "gmail-30",
    "topic": "contact",
-   "claim": "For help finding which unapproved permissions your app requests, Google says to reply to the verification team's last email.",
+   "claim": "For help finding which unapproved scopes your app requests, Google says to reply to the verification team's last email.",
    "label": "official",
    "url": "https://support.google.com/cloud/answer/13463817",
    "quote": "directly responding to the last email that the verification team sent you",
@@ -836,7 +836,7 @@
   {
    "id": "gmail-36",
    "topic": "step",
-   "claim": "The permission picker lists only APIs that are turned on. You can also paste a permission's full address.",
+   "claim": "The scope picker lists only APIs that are turned on. You can also paste a scope's full URL.",
    "label": "tested",
    "url": null,
    "quote": null,
@@ -896,7 +896,7 @@
   {
    "id": "gmail-42",
    "topic": "limit",
-   "claim": "Composio's default Gmail setup asks for the full mailbox permission, https://mail.google.com/, plus profile and contacts permissions.",
+   "claim": "Composio's default Gmail setup asks for the full mailbox scope, https://mail.google.com/, plus profile and contacts scopes.",
    "label": "official",
    "url": "https://docs.composio.dev/toolkits/gmail",
    "quote": "The default Gmail auth config requests https://mail.google.com/",
@@ -986,7 +986,7 @@
   {
    "id": "gmail-51",
    "topic": "step",
-   "claim": "In Data Access, after choosing permissions under Add or remove scopes, click Update.",
+   "claim": "In Data Access, after choosing scopes under Add or remove scopes, click Update.",
    "label": "official",
    "url": "https://support.google.com/cloud/answer/15549135",
    "quote": "button after selecting all scopes you want to add to your app",
@@ -996,7 +996,7 @@
   {
    "id": "gmail-52",
    "topic": "step",
-   "claim": "After choosing the permissions your app needs, click Save.",
+   "claim": "After choosing the scopes your app needs, click Save.",
    "label": "official",
    "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
    "quote": "After selecting the scopes required by your app, click Save",
@@ -1136,7 +1136,7 @@
   {
    "id": "gmail-66",
    "topic": "review_submission",
-   "claim": "Your branding must be published before you can ask Google to verify permissions.",
+   "claim": "Your branding must be published before you can ask Google to verify scopes.",
    "label": "official",
    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
    "quote": "must have a published branding status before you can request verification for data access",
@@ -1146,7 +1146,7 @@
   {
    "id": "gmail-67",
    "topic": "review_submission",
-   "claim": "The Verification Center shows the status of your permission request, and is where you give extra information such as a demo video.",
+   "claim": "The Verification Center shows the status of your scope request, and is where you give extra information such as a demo video.",
    "label": "official",
    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
    "quote": "navigate to the OAuth Verification Center to track your Data access status",
@@ -1186,7 +1186,7 @@
   {
    "id": "gmail-71",
    "topic": "blocker",
-   "claim": "'Error 400: invalid_scope' means a requested permission is not valid or is written wrongly.",
+   "claim": "'Error 400: invalid_scope' means a requested scope is not valid or is written wrongly.",
    "label": "official",
    "url": "https://docs.composio.dev/toolkits/gmail",
    "quote": "The requested scopes are invalid or incorrectly formatted in the authorization URL",
@@ -1234,12 +1234,12 @@
  "kind": "library",
  "checked": "2026-12-22",
  "order": 3,
- "challenge": "Review for sensitive permissions",
+ "challenge": "Review for sensitive scopes",
  "aliases": [
   "googlemail",
   "gmailcom",
   "googlemailcom"
  ],
  "model": "Claude Opus 5.6, in Claude Code",
- "attempt": "On 22 December 2026 an AI agent followed this guide in a real, personal Google account, with the owner's permission and agreement to Google's terms. It created a project, the consent screen, four Gmail permissions and an OAuth client, then opened the sign-in screen and was blocked, because the account was not a listed test user. It stopped there. We have not tested a mailbox connection, Composio, the command-line route or Google's review."
+ "attempt": "On 22 December 2026 an AI agent followed this guide in a real, personal Google account, with the owner's permission and agreement to Google's terms. It created a project, the consent screen, four Gmail scopes and an OAuth client, then opened the sign-in screen and was blocked, because the account was not a listed test user. It stopped there. We have not tested a mailbox connection, Composio, the command-line route or Google's review."
 }

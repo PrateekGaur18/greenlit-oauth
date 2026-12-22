@@ -39,3 +39,6 @@ button.plain,.tools button,.msg button{background:#fff;color:var(--ink);border:1
 .steps li{scroll-margin-top:16px}.steps li:target{background:var(--greenbg)}
 
 .tag.composio,.cite.composio{background:#e6ecff;color:#22367a}.todo+.none,.none{color:var(--soft);font-size:15px;margin:4px 0 0}
+
+details.fold{margin:10px 0 0}details.fold>summary{cursor:pointer;font-weight:600;color:var(--green);padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:8px;list-style-position:inside}details.fold>summary:hover{background:#eef3f0}details.fold[open]>summary{margin-bottom:10px}.verdict .headline{margin:10px 0 6px;font-size:19px}
+@media print{details.fold>summary{display:none}}

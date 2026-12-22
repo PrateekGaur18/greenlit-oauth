@@ -103,7 +103,7 @@ def test_top_section_says_who_what_and_how_long():
         for g in main.library():
             t = c.get(f"/g/{g['slug']}").text
             top = t.split('class="verdict"')[1].split('class="big"')[0]
-            for words in ("Stage 1: Try it yourself", "Stage 2: Let your customers use it", "What you do", "Your time", "Time you wait for approval"):
+            for words in ("Stage 1: Try it yourself", "Stage 2: Let your users connect", "What you do", "Your time", "Time you wait for approval"):
                 assert words in top
             assert "Unknown" not in top and "Provider doesn't say" not in top and "not published" not in top
             for n in range(1, len(g["guide"]["steps"]) + 1):  # every listed step opens the full step

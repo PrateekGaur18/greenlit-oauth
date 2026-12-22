@@ -1,5 +1,5 @@
 {
- "headline": "Start with Composio's Slack-approved app unless you need new-message triggers. Your own app works in your workspace, but reading messages is slow for customers until Marketplace approval. If users could pay for your product, you need an agreement with Slack.",
+ "headline": "Start with Composio's Slack-approved app unless you need new-message triggers. Your own app works in your workspace, but reading messages is slow for your users until Marketplace approval. If users could pay for your product, you need an agreement with Slack.",
  "biggest_blocker": "Your own test will hide the main limit. In your own workspace the app counts as internal and reads messages at normal speed. In every other workspace, until it is Marketplace-approved, a new app gets 1 request per minute and at most 15 messages per request on channel history and thread replies.",
  "biggest_blocker_evidence": [
   "slack-13",
@@ -7,13 +7,13 @@
   "slack-15",
   "slack-16"
  ],
- "own_app_advice": "Probably not at first. Composio says Slack has already approved its Standard managed app, so it skips the Marketplace review and gets higher rate limits. Its catch: it does not receive the four triggers for new messages. If your agent must react to new messages, Composio's Legacy app can, but Slack has not approved it and it gets lower limits. Make your own app when users must see your name on the consent screen, you need permissions the shared app lacks, or you need message triggers at full speed. A new app of your own starts with the reading limits on this page until it is Marketplace-approved.",
+ "own_app_advice": "Probably not at first. Composio says Slack has already approved its Standard managed app, so it skips the Marketplace review and gets higher rate limits. Its catch: it does not receive the four triggers for new messages. If your agent must react to new messages, Composio's Legacy app can, but Slack has not approved it and it gets lower limits. Make your own app when users must see your name on the consent screen, you need scopes the shared app lacks, or you need message triggers at full speed. A new app of your own starts with the reading limits on this page until it is Marketplace-approved.",
  "test": {
   "difficulty": "Easy",
   "rule": "Easy, because you can create an app and install it in its own workspace yourself, and Slack only reviews apps listed in the Marketplace.",
   "hands_on_min_minutes": 30,
   "hands_on_max_minutes": 60,
-  "hands_on_basis": "Our estimate: one app created from a manifest, one redirect URL, one set of permissions, two credentials copied into Composio, and one test connection.",
+  "hands_on_basis": "Our estimate: one app created from a manifest, one redirect URL, one set of scopes, two credentials copied into Composio, and one test connection.",
   "wait_min_days": null,
   "wait_max_days": null,
   "wait_text": "No Slack review",
@@ -31,7 +31,7 @@
   "rule": "Hard, because selling the app usually means passing Slack's Marketplace review. Without a listing there is no Slack review, but Slack limits how fast you can read message history, so that route suits pilots.",
   "hands_on_min_minutes": 480,
   "hands_on_max_minutes": 960,
-  "hands_on_basis": "Our estimate, on top of the test stage: one listing, a written reason for each permission, one demo video, one test account, and landing, support and privacy pages. It leaves out winning 10 workspaces and fixing what reviewers find.",
+  "hands_on_basis": "Our estimate, on top of the test stage: one listing, a written reason for each scope, one demo video, one test account, and landing, support and privacy pages. It leaves out winning 10 workspaces and fixing what reviewers find.",
   "wait_min_days": null,
   "wait_max_days": 84,
   "wait_text": "Marketplace review: up to 2 weeks, then up to 10 weeks",
@@ -59,7 +59,7 @@
   },
   {
    "item": "An HTTPS redirect URL",
-   "why": "Slack asks for HTTPS on OAuth redirect URLs. With Composio, copy the one shown in its dashboard. If you turn on PKCE, http://localhost counts as a desktop redirect, which cannot ask for bot permissions.",
+   "why": "Slack asks for HTTPS on OAuth redirect URLs. With Composio, copy the one shown in its dashboard. If you turn on PKCE, http://localhost counts as a desktop redirect, which cannot ask for bot scopes.",
    "needed_for": "test",
    "evidence": [
     "slack-08",
@@ -111,8 +111,8 @@
  ],
  "steps": [
   {
-   "title": "Own workspace: choose bot or user permissions",
-   "detail": "Composio has two Slack toolkits, so choose first. The Slack toolkit acts as the person who connects and needs user permissions. The Slackbot toolkit acts as a bot and needs bot permissions. On the authorize URL, bot permissions go in scope and user permissions go in user_scope. Slack returns Marketplace submissions that use user permissions unnecessarily, so choose the bot unless the agent must act as the person. Write down one reason for each permission now; you will need it later.",
+   "title": "Own workspace: choose bot or user scopes",
+   "detail": "Composio has two Slack toolkits, so choose first. The Slack toolkit acts as the person who connects and needs user scopes. The Slackbot toolkit acts as a bot and needs bot scopes. On the authorize URL, bot scopes go in scope and user scopes go in user_scope. Slack returns Marketplace submissions that use user scopes unnecessarily, so choose the bot unless the agent must act as the person. Write down one reason for each scope now; you will need it later.",
    "stage": "test",
    "who": "prepare",
    "link": "https://docs.slack.dev/authentication/tokens",
@@ -125,7 +125,7 @@
   },
   {
    "title": "Own workspace: write the app manifest",
-   "detail": "Have your coding agent write a manifest: a file with the app's name, features, permissions and redirect URL. Copy the redirect URL from the Composio dashboard, because Composio's own pages show more than one. It must start with https://. Ask for as few permissions as you can.",
+   "detail": "Have your coding agent write a manifest: a file with the app's name, features, scopes and redirect URL. Copy the redirect URL from the Composio dashboard, because Composio's own pages show more than one. It must start with https://. Ask for as few scopes as you can.",
    "stage": "test",
    "who": "agent",
    "link": "https://docs.slack.dev/app-manifests",
@@ -158,7 +158,7 @@
   },
   {
    "title": "Own workspace: connect it in Composio",
-   "detail": "In Composio, create an auth config for the toolkit you chose in step 1 using your own credentials. Paste in the client ID and client secret, and use the same permissions as in the manifest. If your agent must react to messages, also paste the Verification Token from Basic Information. Create the auth config and copy its ID. Keep the secret out of your code and chat logs.",
+   "detail": "In Composio, create an auth config for the toolkit you chose in step 1 using your own credentials. Paste in the client ID and client secret, and use the same scopes as in the manifest. If your agent must react to messages, also paste the Verification Token from Basic Information. Create the auth config and copy its ID. Keep the secret out of your code and chat logs.",
    "stage": "test",
    "who": "you",
    "link": null,
@@ -208,7 +208,7 @@
   },
   {
    "title": "Marketplace: prepare the submission",
-   "detail": "Have an agent draft the listing, a reason for each permission, the landing, support and privacy pages, and the AI disclosures: model, data retention, tenancy and residency. Record a video of installation, OAuth, setup, full use and uninstallation. Create a test account for reviewers, with paid access if your product needs it.",
+   "detail": "Have an agent draft the listing, a reason for each scope, the landing, support and privacy pages, and the AI disclosures: model, data retention, tenancy and residency. Record a video of installation, OAuth, setup, full use and uninstallation. Create a test account for reviewers, with paid access if your product needs it.",
    "stage": "launch",
    "who": "prepare",
    "link": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide#demo",
@@ -231,7 +231,7 @@
   },
   {
    "title": "Marketplace: answer each review round",
-   "detail": "Watch the submission page and your email. Fix everything raised before you resubmit: at the preliminary stage, each resubmission resets your place in the queue. Once a reviewer has it, you keep your place. After approval, publish the app yourself from its settings page. Settle your permissions before submitting. Once the app is published, new permissions need another review, which takes up to 6 weeks.",
+   "detail": "Watch the submission page and your email. Fix everything raised before you resubmit: at the preliminary stage, each resubmission resets your place in the queue. Once a reviewer has it, you keep your place. After approval, publish the app yourself from its settings page. Settle your scopes before submitting. Once the app is published, new scopes need another review, which takes up to 6 weeks.",
    "stage": "launch",
    "who": "prepare",
    "link": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide#functional",
@@ -245,7 +245,7 @@
   }
  ],
  "approval_trigger": {
-  "text": "Submitting to the Marketplace. Unlisted distribution is not reviewed. Asking for history, search or file permissions triggers an enhanced Marketplace review.",
+  "text": "Submitting to the Marketplace. Unlisted distribution is not reviewed. Asking for history, search or file scopes triggers an enhanced Marketplace review.",
   "evidence": [
    "slack-12",
    "slack-30"
@@ -253,7 +253,7 @@
  },
  "approval_submit": [
   {
-   "text": "A listing, and a reason for each permission.",
+   "text": "A listing, and a reason for each scope.",
    "evidence": [
     "slack-21"
    ]
@@ -292,13 +292,13 @@
    ]
   },
   {
-   "text": "User permissions that the app does not need.",
+   "text": "User scopes that the app does not need.",
    "evidence": [
     "slack-07"
    ]
   },
   {
-   "text": "Broad user permissions to read message history without a clear use case. Slack says these are unlikely to be approved.",
+   "text": "Broad user scopes to read message history without a clear use case. Slack says these are unlikely to be approved.",
    "evidence": [
     "slack-30"
    ]

@@ -230,7 +230,7 @@
   {
    "id": "linkedin-26",
    "topic": "blocker",
-   "claim": "Reading a member's own posts needs r_member_social, a closed permission not accepting requests.",
+   "claim": "Reading a member's own posts needs r_member_social, a closed scope not accepting requests.",
    "label": "official",
    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
    "quote": "r_member_social is a closed permission.",

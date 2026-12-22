@@ -71,7 +71,7 @@ def test_a_marketplace_review_is_not_shown_as_the_wait_for_customers():
     g = old("notion")
     assert g["launch"]["wait_text"] == "Provider doesn't say" and g["launch"]["wait_min_days"] is None
     assert "5-10" in g["customer_gate"]["listing_review"] and "Marketplace" in g["customer_gate"]["listing_review"]
-    assert g["customer_gate"]["review_before_customers"] == "not_found" and g["unknowns"][0].startswith("What a developer must pass")
+    assert g["customer_gate"]["review_before_customers"] == "not_found" and g["unknowns"][0].startswith("What you must pass")
 
 
 def test_a_number_the_agent_added_up_is_not_an_official_wait():
@@ -183,16 +183,16 @@ def test_pages_show_the_fixes(monkeypatch):
     with TestClient(main.app) as c:
         web, md, home = c.get("/g/calendly-old"), c.get("/g/calendly-old.md").text, c.get("/").text
         assert "No extra steps found for this stage" in web.text and '<ol class="todo"></ol>' not in web.text       # I-14
-        assert "written before our current checks" in web.text and "Written by the lighter model" in web.text       # I-05, and old guides say so
+        assert "written before our current checks" in web.text and "using a smaller model" in web.text       # I-05, and old guides say so
         assert "Not necessarily. Composio already provides an OAuth app for Calendly" in md                          # I-21
         assert "Your time (our estimate)" in md and main.REDIRECTS[0] in md and main.REDIRECTS[1] in web.text       # I-16
         assert "error code 7800" in web.text and "This app is blocked" in md                                        # I-11
-        assert "Before customers can connect" in web.text and "We could not establish" in web.text                  # I-01
+        assert "Before your users can connect" in web.text and "We could not establish" in web.text                  # I-01
         assert "Recently written by the agent" not in home                                                          # I-04
         for h in ("content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy"):        # I-18
             assert h in web.headers and h in home.lower() or h in web.headers
         lib = c.get("/g/gmail")
-        assert "Before customers can connect" in lib.text and "error code 7800" in lib.text
+        assert "Before your users can connect" in lib.text and "error code 7800" in lib.text
 
 
 def test_an_old_guide_is_not_offered_as_current(monkeypatch):
@@ -300,3 +300,27 @@ def test_an_unknown_blocker_is_not_tagged_as_our_estimate():
         md, web = c.get("/g/cal-ff0001.md").text, c.get("/g/cal-ff0001").text
     assert "We could not establish the biggest blocker.\n" in md and "biggest blocker. (our estimate)" not in md
     assert "We could not establish the biggest blocker.</p>" in web
+
+
+# Fit check, 23 December: the answer a developer needs first comes first, and long parts fold away
+def test_guide_opens_with_the_own_app_answer_and_folds_the_long_parts():
+    with TestClient(main.app) as c:
+        web, md = c.get("/g/gmail").text.split("<main>")[1], c.get("/g/gmail.md").text
+        checks, approach = c.get("/checks").text, c.get("/approach").text
+    assert web.index("Do you need your own app?") < web.index("what it takes, in two stages") < web.index("six weeks")
+    assert md.index("## Do you need your own app?") < md.index("what it takes, in two stages")
+    for words in ("Show the 6 steps for stage 2", '<details class="fold" id="evidence">', "When the managed app stops being enough (4 cases)", "more problems and fixes"):
+        assert words in web, words
+    assert "error code 7800" in web and "custom auth config" in web and "connected account" in web     # folded, not removed
+    assert "authorization code" in web and "sign-in code" not in web and "Let your users connect" in web
+    assert 'id="gmail-06"' in web                                                                       # sources stay on the page for links to reach
+    assert checks.count('<details class="fold">') == 2 and "Audit of the live agent" in checks and approach.count('<details class="fold">') == 1
+
+
+def test_an_open_gate_uses_plain_headings_and_says_could_not_establish_once():
+    with TestClient(main.app) as c:
+        gh = c.get("/g/github").text
+    assert "What to prepare" in gh and "What can still block you" in gh and "Why apps get rejected" not in gh
+    g = gated("not_found", [])
+    said = json.dumps(g)
+    assert said.count("could not establish") == 1 and "See Approval below" in g["launch"]["wait_note"]

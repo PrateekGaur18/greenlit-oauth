@@ -1,5 +1,5 @@
 {
- "headline": "Trying it yourself takes under an hour by our estimate. Once customers use it, the main delay is approval by organisation owners. It is needed only where an organisation restricts OAuth apps and your agent must reach its private resources or change its public ones.",
+ "headline": "Trying it yourself takes under an hour by our estimate. Once your users connect, the main delay is approval by organisation owners. It is needed only where an organisation restricts OAuth apps and your agent must reach its private resources or change its public ones.",
  "biggest_blocker": "Organisation owners. New GitHub organisations restrict OAuth apps by default. Until an owner approves yours, it can only reach that organisation's public resources, even after a member has connected.",
  "biggest_blocker_evidence": [
   "github-12",
@@ -14,7 +14,7 @@
   "hands_on_basis": "Our estimate: one short registration form, copying the redirect URL, client ID and secret between GitHub and Composio, and one test connection.",
   "wait_min_days": null,
   "wait_max_days": null,
-  "wait_text": "No wait that we found",
+  "wait_text": "No wait in our test",
   "wait_source": "no_review",
   "evidence": [
    "github-03",
@@ -22,7 +22,7 @@
    "github-11",
    "github-27"
   ],
-  "wait_note": "GitHub's steps end when you click Register application. It doesn't say outright that there is no review."
+  "wait_note": "Our test app worked as soon as we clicked Register application, with no review step. GitHub's docs describe none either."
  },
  "launch": {
   "difficulty": "Medium",
@@ -154,7 +154,7 @@
   },
   {
    "title": "Connect your own account",
-   "detail": "In Composio, open the auth config you created and click Connect Account. Enter a user ID, then click Authorize on GitHub's screen. Check that the account shows as Active. Then have your agent make one read call, such as listing your repositories. If you are testing your own sign-in code on your computer instead, register a callback on 127.0.0.1; the port you use can differ from the registered one.",
+   "detail": "In Composio, open the auth config you created and click Connect Account. Enter a user ID, then click Authorize on GitHub's screen. Check that the account shows as Active. Then have your agent make one read call, such as listing your repositories. If you are testing your own OAuth code on your computer instead, register a callback on 127.0.0.1; the port you use can differ from the registered one.",
    "stage": "test",
    "who": "you",
    "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",

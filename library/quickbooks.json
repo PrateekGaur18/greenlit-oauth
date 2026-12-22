@@ -12,7 +12,7 @@
   "own_app_advice": "Start with Composio's managed QuickBooks app if you want to prove your agent works or connect a few early users. It already exists, so you do not register an app with Intuit yourself. Set up your own app when you want your own name on the consent screen, control over scopes and keys, or a direct relationship with Intuit for a product you will sell. Your own app brings the app assessment and Intuit's usage limits with it. Read Intuit's AI data rules whichever way you go.",
   "test": {
    "difficulty": "Easy",
-   "rule": "Easy, because a sandbox company comes with a self-serve developer account and we found no review for development keys; this covers sandbox data only, not your own real company.",
+   "rule": "Easy, because a free developer account comes with a practice company (a sandbox). This stage uses sample data only, not a real company, not even your own.",
    "hands_on_min_minutes": 20,
    "hands_on_max_minutes": 45,
    "hands_on_basis": "Our estimate: one sign-up form, one app, one scope choice, one redirect URL, two keys to copy and one test connection. We did not run the setup.",
@@ -29,7 +29,7 @@
   },
   "launch": {
    "difficulty": "Hard",
-   "rule": "Hard, because every app that connects to a real QuickBooks company, even a private one, must have its app assessment approved before it gets production keys.",
+   "rule": "Hard, because every app that connects to a real QuickBooks company, even a private one, must pass Intuit's app assessment first.",
    "hands_on_min_minutes": 90,
    "hands_on_max_minutes": 240,
    "hands_on_basis": "Our estimate: Intuit says about 30 minutes for app details and about 40 minutes for the questionnaire once your data is ready. We added 20 to 170 minutes to gather answers and prepare the policy pages and URLs. Store listing is not included.",

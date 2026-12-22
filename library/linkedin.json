@@ -2,7 +2,7 @@
  "app": "LinkedIn",
  "website": "https://linkedin.com",
  "guide": {
-  "headline": "Sign-in and member posting are self-serve (launch: Medium). Company Page management and ads need approval. Settle LinkedIn's ban on automated posting before building.",
+  "headline": "Sign-in and member posting are self-serve (stage 2: Medium). Company Page management and ads need approval. Settle LinkedIn's ban on automated posting before building.",
   "biggest_blocker": "LinkedIn's API terms forbid using its APIs to automate posting. You can get the posting permission without approval, but that does not make an agent that posts by itself allowed. Get a written answer from LinkedIn or your lawyer before you build posting.",
   "biggest_blocker_evidence": [
    "linkedin-27",
@@ -29,7 +29,7 @@
   },
   "launch": {
    "difficulty": "Medium",
-   "rule": "Medium, for sign-in and member posting only: those are self-serve, but other permissions need review; if you need company Page management or ads, treat launch as Hard, because approval comes first.",
+   "rule": "Medium if you only need sign-in and posting as a member, because LinkedIn doesn't review those. Hard if you need company Pages or ads, because LinkedIn must approve those first.",
    "hands_on_min_minutes": 60,
    "hands_on_max_minutes": 180,
    "hands_on_basis": "Our estimate for sign-in and member posting: one question to LinkedIn, a reconnect flow for expired tokens, a post approval screen and one outside test user. A Page management or ads application is extra.",

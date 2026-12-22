@@ -1,7 +1,6 @@
 import asyncio
 import hashlib
 import json
-import math
 import os
 import re
 import secrets
@@ -106,24 +105,23 @@ def mins(a, b):
     return f(a).replace(" hours", "") + "–" + f(b)
 
 
-LO, HI = math.log10(10), math.log10(60 * 24 * 180)  # 10 minutes to 6 months, on a log scale
+STAGE = {"test": ("Stage 1: Try it yourself", "Only you use it. You connect one account of your own, or a test account, to check that your agent works."),
+         "launch": ("Stage 2: Let your customers use it", "People outside your team connect their own accounts through your app.")}
 
 
-def pos(minutes):
-    return round(100 * (min(max(math.log10(max(minutes, 10)), LO), HI) - LO) / (HI - LO), 1)
+def wait_words(f, app):
+    return "No published time" if f["wait_source"] == "not_stated" else f["wait_text"]
 
 
-def track(f):
-    """Positions for the time strip: your work, then the provider's wait."""
-    d = {"work": max(pos(f["hands_on_max_minutes"]), 3)}
-    if f["wait_max_days"]:
-        d["wait_min"] = max(pos((f["wait_min_days"] or 0) * 1440), d["work"])
-        d["wait_max"] = max(pos(f["wait_max_days"] * 1440), d["wait_min"] + 3)
-    return d
+def wait_why(f, app):
+    """One line on where the wait comes from. A missing time is said once, not three times."""
+    note = f.get("wait_note")
+    if f["wait_source"] == "not_stated":
+        return note or f"{app} doesn't say how long approval takes. Ask before you promise a date."
+    return f"{WAIT[f['wait_source']]}." + (f" {note}" if note else "")
 
 
-TICKS = [("1 hour", pos(60)), ("1 day", pos(1440)), ("1 week", pos(10080)), ("1 month", pos(43200)), ("6 months", 100)]
-T.env.globals.update(VS=VS, V=VERSION, LABELS=LABELS, WHO=WHO, WAIT=WAIT, mins=mins, track=track, TICKS=TICKS)
+T.env.globals.update(VS=VS, V=VERSION, LABELS=LABELS, WHO=WHO, STAGE=STAGE, mins=mins, wait_words=wait_words, wait_why=wait_why)
 T.env.filters["host"] = lambda u: re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0]
 T.env.filters["web"] = lambda u: u if u and re.match(r"https?://", u) else None
 
@@ -156,16 +154,16 @@ def md(g):
         return " " + "".join(f"[{i}]" for i in l) if l else " (our estimate)"
     o = [f"# {g['app']}: setting up your own OAuth app", "", G["headline"], "",
          f"Checked {g['checked']}. " + ("Library guide." if g["kind"] == "library" else "Agent-generated, not reviewed by a person." + (" Written by a lighter model because the stronger ones were busy." if g.get("light") else "")), "",
-         "## Verdict", "", "| | Difficulty | Your work | Provider's wait |", "|---|---|---|---|"]
-    for k, n in (("test", "Test with your own account"), ("launch", "Launch to real users")):
+         "## What it takes, in two stages", "", "| | Difficulty | Your time | Time you wait for approval |", "|---|---|---|---|"]
+    for k, (n, who) in STAGE.items():
         f = G[k]
-        o.append(f"| {n} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {f['wait_text']} ({WAIT[f['wait_source']]}){' ' + f['wait_note'] if f.get('wait_note') else ''} |")
+        o.append(f"| **{n}.** {who} | {f['difficulty']} | {mins(f['hands_on_min_minutes'], f['hands_on_max_minutes'])} | {wait_words(f, g['app'])}. {wait_why(f, g['app'])} |")
     o += ["", f"Biggest likely blocker: {G['biggest_blocker']}{ev(G['biggest_blocker_evidence'])}", "",
           "## Do you need your own app?", "", G["own_app_advice"], ""]
     if g["directory"]["status"] == "managed":
         o += ["Fastest route, with Composio's managed app: run the quickstart (" + QUICKSTART + "), ask your agent for one real task in this app, open the Connect Link it gives you and approve with a test account. Then check the permissions cover what you need. Our estimate: 15 to 30 minutes. No app to register and no review of your own. Composio says managed apps work in production, but provider rate limits are shared with its other customers, and users reconnect once if you move to your own app later. " + VS, ""]
     o += ["**The times and steps on this page are for setting up your own app.**", "", "## Before you start", ""]
-    o += [f"- {p['item']}: {p['why']} (needed to {p['needed_for']}){ev(p['evidence'])}" for p in G["prerequisites"]]
+    o += [f"- {p['item']}: {p['why']} (for stage {1 if p['needed_for'] == 'test' else 2}){ev(p['evidence'])}" for p in G["prerequisites"]]
     if g.get("attempt"):
         o += ["", "## What we tried ourselves", "", g["attempt"]]
     o += ["", "## Steps", ""]
@@ -174,7 +172,7 @@ def md(g):
               f"- In the Composio dashboard ({DASHBOARD}), open Auth Configs, click Create Auth Config, choose {g['directory']['name']} and use your own credentials.",
               "- Copy the redirect URL it shows into your provider app. Paste the provider's client ID and secret back into Composio, then create the auth config.",
               f"- Copy the auth config ID (like ac_1234abcd) and pass it whenever you create a session: `auth_configs={{\"{toolkit(g)}\": \"ac_...\"}}`. **Without the ID, you are testing Composio's app, not yours,** where it has one. {VS} To be sure, check that the sign-in screen shows your app's name.", ""]
-    o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; {s['stage']}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}" for n, s in enumerate(G["steps"], 1)]
+    o += [f"{n}. **{s['title']}** [{WHO[s['who']]}; stage {1 if s['stage'] == 'test' else 2}] {s['detail']}{' ' + s['link'] if s['link'] else ''}{ev(s['evidence'])}" for n, s in enumerate(G["steps"], 1)]
     o += ["", "## Approval", "", G["approval_trigger"]["text"] + ev(G["approval_trigger"]["evidence"]), "", "What to submit:", ""]
     o += [f"- {i['text']}{ev(i['evidence'])}" for i in G["approval_submit"]] or ["- Nothing found"]
     o += ["", "Common reasons for rejection:", ""]

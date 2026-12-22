@@ -1,11 +1,6 @@
-{% macro strip(f, name) %}{% set t = track(f) %}
-<div class="lane"><div class="lane-h"><h3>{{ name }}</h3><span class="diff {{ f.difficulty|lower }}">{{ f.difficulty }}</span></div>
-<div class="bar" role="img" aria-label="Your work: {{ mins(f.hands_on_min_minutes, f.hands_on_max_minutes) }}. Provider's wait: {{ f.wait_text }}.">
-{% for n, p in TICKS %}<span class="tick" style="left:{{ p }}%"></span>{% endfor %}
-<span class="work" style="width:{{ t.work }}%"></span>
-{% if t.wait_max %}<span class="wait" style="left:{{ t.work }}%;width:{{ t.wait_min - t.work }}%"></span><span class="wait maybe" style="left:{{ t.wait_min }}%;width:{{ t.wait_max - t.wait_min }}%"></span>
-{% elif f.wait_source != 'no_review' %}<span class="wait unknown" style="left:{{ t.work }}%;right:0"><b>{{ 'Wait not published' if f.wait_source == 'not_stated' else 'No upper limit published' }}</b></span>{% endif %}</div>
-<div class="ticks" aria-hidden="true">{% for n, p in TICKS %}<span style="left:{{ p }}%">{{ n }}</span>{% endfor %}</div>
-<dl><div><dt><i class="k work"></i>Your work</dt><dd><b>{{ mins(f.hands_on_min_minutes, f.hands_on_max_minutes) }}</b><small>{{ f.hands_on_basis }}</small></dd></div>
-<div><dt><i class="k wait"></i>Provider's wait</dt><dd><b>{{ f.wait_text }}</b><small>{{ WAIT[f.wait_source] }}{% if f.wait_note %}. {{ f.wait_note }}{% endif %}</small></dd></div></dl>
-<p class="rule">{{ f.rule }}</p></div>{% endmacro %}
+{% macro stage(g, k) %}{% set f = g.guide[k] %}
+<div class="lane"><h3>{{ STAGE[k][0] }}</h3><p class="who-for">{{ STAGE[k][1] }}</p>
+<div class="two"><div><b class="lab">What you do</b><ol class="todo">{% for s in g.guide.steps %}{% if s.stage == k %}<li value="{{ loop.index }}"><a href="#step-{{ loop.index }}">{{ s.title }}</a></li>{% endif %}{% endfor %}</ol></div>
+<dl><dt>Your time</dt><dd><b>{{ mins(f.hands_on_min_minutes, f.hands_on_max_minutes) }}</b><small>{{ f.hands_on_basis }}</small></dd>
+<dt>Time you wait for approval</dt><dd><b>{{ wait_words(f, g.app) }}</b><small>{{ wait_why(f, g.app) }}</small></dd>
+<dt>Difficulty</dt><dd><span class="diff {{ f.difficulty|lower }}">{{ f.difficulty }}</span><small>{{ f.rule }}</small></dd></dl></div></div>{% endmacro %}

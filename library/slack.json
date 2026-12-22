@@ -31,7 +31,7 @@
   },
   "launch": {
    "difficulty": "Hard",
-   "rule": "Hard, for the Marketplace route, because a commercial app needs a separate agreement with Slack and that usually means Marketplace review; the unlisted route has no Slack review and would be Medium, but it suits pilots and throttles history reads.",
+   "rule": "Hard, because selling the app usually means passing Slack's Marketplace review. Without a listing there is no Slack review, but Slack limits how fast you can read message history, so that route suits pilots.",
    "hands_on_min_minutes": 480,
    "hands_on_max_minutes": 960,
    "hands_on_basis": "Our estimate, on top of the test stage: one listing, a written reason for each permission, one demo video, one test account, and landing, support and privacy pages. It leaves out winning 10 workspaces and fixing what reviewers find.",

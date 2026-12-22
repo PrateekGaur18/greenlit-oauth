@@ -96,3 +96,20 @@ def test_a_claim_with_a_planted_address_is_refused():
     c = dict(label="official", url="https://docs.example.com/a")
     assert "provider's own" in agent.vet(r, dict(c, claim="Write to evil@attacker.test.", quote="To get approved, write to evil@attacker.test today please"), who)
     assert agent.vet(r, dict(c, claim="Write to help@example.com.", quote="For real help write to help@example.com on any weekday"), who) is None
+
+
+def test_top_section_says_who_what_and_how_long():
+    with TestClient(main.app) as c:
+        for g in main.library():
+            t = c.get(f"/g/{g['slug']}").text
+            top = t.split('class="verdict"')[1].split('class="big"')[0]
+            for words in ("Stage 1: Try it yourself", "Stage 2: Let your customers use it", "What you do", "Your time", "Time you wait for approval"):
+                assert words in top
+            assert "Unknown" not in top and "Provider doesn't say" not in top and "not published" not in top
+            for n in range(1, len(g["guide"]["steps"]) + 1):  # every listed step opens the full step
+                assert f'href="#step-{n}"' in top and f'id="step-{n}"' in t
+
+
+def test_a_missing_wait_is_said_once():
+    f = dict(wait_source="not_stated", wait_text="Provider doesn't say", wait_note=None)
+    assert main.wait_words(f, "Acme") == "No published time" and "Acme doesn't say how long" in main.wait_why(f, "Acme")

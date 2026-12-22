@@ -4,7 +4,7 @@
 {% include "_search.html" %}<p class="hint">Not in the library? An agent reads the provider's docs and writes the guide while you watch. It usually takes about two minutes.</p></section>
 <section id="library"><h2>Library</h2><div class="list">
 {% for g in guides %}<a class="row" href="/g/{{ g.slug }}"><span class="name">{{ g.app }}<small>{{ g.challenge }}</small></span>
-<span class="cell"><small>To launch</small><span class="diff {{ g.guide.launch.difficulty|lower }}">{{ g.guide.launch.difficulty }}</span></span>
-<span class="cell"><small>Your work</small>{{ mins(g.guide.launch.hands_on_min_minutes, g.guide.launch.hands_on_max_minutes) }}</span>
-<span class="cell wide"><small>Provider's wait</small>{{ g.guide.launch.wait_text }}</span></a>{% endfor %}</div></section>
+<span class="cell"><small>For customers</small><span class="diff {{ g.guide.launch.difficulty|lower }}">{{ g.guide.launch.difficulty }}</span></span>
+<span class="cell"><small>Your time</small>{{ mins(g.guide.launch.hands_on_min_minutes, g.guide.launch.hands_on_max_minutes) }}</span>
+<span class="cell wide"><small>Wait for approval</small>{{ wait_words(g.guide.launch, g.app) }}</span></a>{% endfor %}</div></section>
 {% if recent %}<section><h2>Recently written by the agent</h2><p class="chips">{% for r in recent %}<a href="/g/{{ r.slug }}">{{ r.app }}</a>{% endfor %}</p></section>{% endif %}{% endblock %}

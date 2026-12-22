@@ -1,5 +1,5 @@
 {
- "headline": "Testing takes under an hour by our estimate. At launch, the main delay is organisation owners approving your GitHub OAuth app.",
+ "headline": "Trying it yourself takes under an hour by our estimate. Once customers use it, the main delay is the owners of their organisations approving your app.",
  "biggest_blocker": "Organisation owners. New GitHub organisations restrict OAuth apps by default. Until an owner approves yours, it can only reach that organisation's public resources, even after a member has connected.",
  "biggest_blocker_evidence": [
   "github-12",
@@ -8,24 +8,25 @@
  "own_app_advice": "Start with Composio's managed GitHub app: it is a shared OAuth app that already exists, so you can test your agent without registering anything. Register your own when you launch to customers and want your own name on the consent screen, control over the scopes you ask for, or organisation owners to approve your app and not a shared one. Your own app does not remove the owner approval step. Moving later means users must connect again, so decide before you invite many of them.",
  "test": {
   "difficulty": "Easy",
-  "rule": "Easy, because you register the app yourself in GitHub's settings and the documented steps end when you click Register application; we found no review requirement, though GitHub does not state outright that there is none.",
+  "rule": "Easy, because you register the app yourself in GitHub's settings.",
   "hands_on_min_minutes": 20,
   "hands_on_max_minutes": 45,
   "hands_on_basis": "Our estimate: one short registration form, copying the redirect URL, client ID and secret between GitHub and Composio, and one test connection.",
   "wait_min_days": null,
   "wait_max_days": null,
-  "wait_text": "Provider doesn't say",
-  "wait_source": "not_stated",
+  "wait_text": "No wait that we found",
+  "wait_source": "no_review",
   "evidence": [
    "github-03",
    "github-04",
    "github-11",
    "github-27"
-  ]
+  ],
+  "wait_note": "GitHub's steps end when you click Register application. It doesn't say outright that there is no review."
  },
  "launch": {
   "difficulty": "Medium",
-  "rule": "Medium, because organisations that restrict OAuth apps must approve yours before it can reach their private resources; no review requirement by GitHub itself was found in its docs.",
+  "rule": "Medium, because some organisations must approve your app before it can reach their private resources.",
   "hands_on_min_minutes": 120,
   "hands_on_max_minutes": 360,
   "hands_on_basis": "Our estimate: 1 to 3 hours for rate-limit handling and a reconnect prompt, plus 1 to 3 hours to test a restricted organisation and write the approval instructions.",
@@ -38,7 +39,8 @@
    "github-11",
    "github-12",
    "github-13"
-  ]
+  ],
+  "wait_note": "The wait is for your customers, not GitHub: the owners of some organisations must approve your app. We found no published time for that, and no review by GitHub itself."
  },
  "prerequisites": [
   {
@@ -170,7 +172,7 @@
    ]
   },
   {
-   "title": "Handle GitHub's limits",
+   "title": "Stay within GitHub's request limits",
    "detail": "Have your coding agent slow down and retry when GitHub reports a rate limit. API calls count against each user's own 5,000 requests an hour, shared with their other apps and personal tokens. That rises to 15,000 for members of a GitHub Enterprise Cloud organisation that owns or approved your app. Your app can make 2,000 access token requests an hour. Reuse stored tokens: beyond ten for the same user, app and scopes, creating another revokes an existing one.",
    "stage": "launch",
    "who": "agent",
@@ -182,7 +184,7 @@
    ]
   },
   {
-   "title": "Test against a restricted organisation",
+   "title": "Test with an organisation that restricts apps",
    "detail": "Create a new GitHub organisation, where OAuth app restrictions are on by default, and add a private repository. Don't let that organisation own your app, or it is approved automatically. Use a second GitHub account that is a member but not an owner. Connect it with the 'repo' scope and check that your agent cannot see that repository. Then request approval, approve it as an owner, and check that it can. Save screenshots for your user instructions.",
    "stage": "launch",
    "who": "you",
@@ -193,7 +195,7 @@
    ]
   },
   {
-   "title": "Write the approval instructions",
+   "title": "Write approval instructions for your customers",
    "detail": "Have an agent draft two short texts for you to check. For users: connect your account first, then request approval from your organisation's owners. For owners: the app's name, what it does, each scope and why it is needed, and a contact. Show the user text inside your product whenever an organisation's private repositories are missing.",
    "stage": "launch",
    "who": "prepare",

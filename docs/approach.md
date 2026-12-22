@@ -35,7 +35,7 @@ So a guide should not count as finished until someone has tried it.
 
 **Five guides, chosen for different obstacles.** Five similar apps would only prove we can fill in a template. These five test whether one format can handle owner approval, marketplace review, a security assessment, a terms conflict and a production gate.
 
-**Two finish lines on every guide.** "Test with your own account" and "launch to real users" each get their own difficulty, your work and the provider's wait. One combined number would hide the thing that delays launches.
+**Two finish lines on every guide.** "Try it yourself" and "let your customers use it" each get their own steps, your time, the wait for approval and a difficulty. One combined number would hide the thing that delays launches.
 
 **"Provider doesn't say" is an answer.** When there is no published wait, the guide says so. An estimate is always labelled as ours.
 

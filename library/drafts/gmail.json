@@ -1,5 +1,5 @@
 {
- "headline": "Testing on your own Gmail is quick. Launching an agent that reads mail is hard: about six weeks or more of Google review, plus a yearly security assessment.",
+ "headline": "Trying it on your own Gmail is quick. Letting customers use an agent that reads mail is hard: about six weeks or more of Google review, plus a yearly security assessment.",
  "biggest_blocker": "Reading mail uses a restricted permission. Before launch, Google must verify the app. If mail data can be accessed from or through a third-party server, the app must also pass an independent security assessment, repeated at least every 12 months. Google makes exceptions, for example for personal, testing or internal use. An agent that only sends mail avoids the assessment.",
  "biggest_blocker_evidence": [
   "gmail-10",
@@ -11,7 +11,7 @@
  "own_app_advice": "Start with Composio's managed app. Composio lists Gmail as having one, so you can build and try your agent without registering anything with Google. Make your own app when you want your own name on Google's consent screen, need permissions the managed app does not offer, or want your own limits and control over the Google relationship. For an agent that reads mail, that means taking on the review and the yearly assessment yourself, so do it once people are using the agent. We did not check the managed app's permissions, user limits or review status: confirm them in Composio before you launch on it.",
  "test": {
   "difficulty": "Easy",
-  "rule": "Easy: you set it up yourself and connect listed test users without a review; the catch is that Gmail connections expire after seven days.",
+  "rule": "Easy, because you set it up yourself and Google doesn't review apps while they are in Testing. The catch: test connections expire after seven days.",
   "hands_on_min_minutes": 30,
   "hands_on_max_minutes": 60,
   "hands_on_basis": "Our estimate: one Google Cloud project, one short consent-screen form, one OAuth client, one Composio setup and one test connection.",
@@ -29,7 +29,7 @@
  },
  "launch": {
   "difficulty": "Hard",
-  "rule": "Hard: an agent that reads mail needs Google's restricted-permission review, and usually a security assessment, before a real launch (the 100 new users allowed on an unverified app is a lifetime limit, not a launch path); an agent that only sends mail still needs a review, but a shorter one with no assessment.",
+  "rule": "Hard, because Google must review any app that reads mail, and usually also wants a security check by an outside firm. An app that only sends mail gets a shorter review.",
   "hands_on_min_minutes": 720,
   "hands_on_max_minutes": 2400,
   "hands_on_basis": "Our estimate, 12 to 40 hours for an agent that reads mail: homepage and privacy policy, domain checks, callback on your domain, demo video, written justification, then assessor questions and fixes. Sending only: roughly 4 to 10 hours.",

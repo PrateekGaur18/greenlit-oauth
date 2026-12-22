@@ -16,13 +16,13 @@ class Unavailable(Exception):
     def __init__(self, kind, detail=""):
         super().__init__(f"{kind}: {detail}")
         self.kind = kind
+        self.today = kind == "limit" and bool(re.search(r"per.?day", detail, re.I))  # nothing left until tomorrow
 
 
 def _post(url, headers, body, timeout, tries=3):
     err = Unavailable("down")
-    waited = False
     for n in range(tries):
-        if n and not waited:
+        if n:
             time.sleep(2 ** (n + 1) + random.random())
         try:
             r = httpx.post(url, headers=headers, json=body, timeout=timeout)
@@ -35,19 +35,12 @@ def _post(url, headers, body, timeout, tries=3):
         kind = ("limit" if r.status_code in (429, 432, 433) else "down" if r.status_code in (408, 500, 502, 503, 504)
                 else "auth" if r.status_code in (401, 403) else "bad")
         err = Unavailable(kind, f"{r.status_code} {r.text[:600]}")
-        if kind == "limit" and url == GEMINI:
-            if re.search(r"per.?day", r.text, re.I) or waited:
-                break  # today's allowance is gone: let the next model try
-            m = re.search(r"retry(?:Delay\W+| in )(\d+)", r.text)
-            waited = True
-            time.sleep(min(int(m[1]) + 1 if m else 20, 45))  # only this minute's allowance is gone
-            continue
         if kind in ("auth", "bad") or r.status_code in (432, 433):
             break
     raise err
 
 
-def gemini(model, system, history, tools=None, schema=None, thinking="low", timeout=150):
+def gemini(model, system, history, tools=None, schema=None, thinking="low", timeout=90):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise Unavailable("auth", "no Gemini key")
@@ -57,7 +50,7 @@ def gemini(model, system, history, tools=None, schema=None, thinking="low", time
         body["tools"] = tools
     if schema:
         body["response_format"] = {"type": "text", "mime_type": "application/json", "schema": schema}
-    return _post(GEMINI, {"x-goog-api-key": key}, body, timeout)
+    return _post(GEMINI, {"x-goog-api-key": key}, body, timeout, tries=1)  # Run.ask does the retrying, across models
 
 
 def text_of(reply):

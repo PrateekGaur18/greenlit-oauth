@@ -130,3 +130,22 @@ def test_no_oauth_needs_the_providers_own_page(go):
     no = call("identify", **{**OK, "status": "no_oauth", "source_url": "https://blog.other.com/x"})
     r, res, seen = go("noauth", [[no], [call("read_page", url="https://docs.example.com/a")], [no]])
     assert r["status"] == "no_oauth" and res["source_url"] == "https://docs.example.com/a" and len(seen) == 3
+
+
+def test_busy_models_are_tried_again_and_spent_ones_dropped(monkeypatch):
+    from app import agent, llm
+    asked = []
+
+    def fake(m, *a, **k):
+        asked.append(m)
+        if m == "spent":
+            raise llm.Unavailable("limit", "429 GenerateRequestsPerDayPerProject")
+        if len(asked) < 4:
+            raise llm.Unavailable("down", "503 busy")
+        return {"usage": {"total_tokens": 5}}
+    monkeypatch.setattr(llm, "gemini", fake)
+    monkeypatch.setattr(agent, "WAITS", (0, 0, 0))
+    monkeypatch.setattr(agent.db, "x", lambda *a: None)
+    monkeypatch.setattr(agent.db, "event", lambda *a, **k: None)
+    assert agent.Run("r").ask(["spent", "busy"], "", [])[1] == "busy"
+    assert asked == ["spent", "busy", "busy", "busy"]

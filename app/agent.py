@@ -20,7 +20,7 @@ from .schema import Claim, Guide
 # Free limits are counted per model and per day. Finding pages takes many short calls, so it uses the light models
 # (500 calls a day each). Reading and writing take one call each, so they use the stronger ones (20 a day each).
 READERS = os.environ.get("READER_MODELS", "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",")
-WRITERS = os.environ.get("WRITER_MODELS", "gemini-helium,gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite").split(",")
+WRITERS = os.environ.get("WRITER_MODELS", "gemini-helium,gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash").split(",")
 WRAP_UP_AFTER = float(os.environ.get("WRAP_UP_AFTER", 80))  # seconds of looking for pages
 MAX_TURNS, MAX_SEARCHES, MAX_PAGES, PAGE_CHARS = 7, 9, 14, 9000
 
@@ -85,20 +85,33 @@ class Run:
         self.calls = self.tokens = self.searches = self.reads = 0
         self.pages, self.links, self.hits = {}, {}, {}
 
-    def ask(self, models, system, history, **kw):
-        """Tries each model in turn when a free limit is hit or a model is down. Returns the reply and the model used."""
-        for m in models:
-            try:
-                r = llm.gemini(m, system, history, **kw)
-            except llm.Unavailable as e:
-                last = e
-                if e.kind in ("limit", "down"):
+    def ask(self, models, system, history, spare=(), **kw):
+        """Free models are often busy. Goes through them in order, then waits and tries again, leaving out any that are
+        used up for today. `spare` models join from the second round. Returns the reply and the model used."""
+        left, last = list(models), None
+        for n, wait in enumerate(WAITS):
+            if n == 1:
+                left += [m for m in spare if m not in left]
+            if wait:
+                db.event(self.run, kind="note", text=f"Google's free models are busy. Trying again in {wait} seconds.")
+                time.sleep(wait)
+            for m in list(left):
+                try:
+                    r = llm.gemini(m, system, history, **kw)
+                except llm.Unavailable as e:
+                    print("model", m, str(e)[:160].replace("\n", " "), flush=True)
+                    last = e
+                    if e.kind == "auth":
+                        raise
+                    if e.today or e.kind == "bad":
+                        left.remove(m)
                     continue
-                raise
-            self.calls += 1
-            self.tokens += (r.get("usage") or {}).get("total_tokens", 0)
-            db.x("UPDATE runs SET tokens=?, calls=? WHERE id=?", self.tokens, self.calls, self.run)
-            return r, m
+                self.calls += 1
+                self.tokens += (r.get("usage") or {}).get("total_tokens", 0)
+                db.x("UPDATE runs SET tokens=?, calls=? WHERE id=?", self.tokens, self.calls, self.run)
+                return r, m
+            if not left and not (n == 0 and spare):
+                break
         raise last
 
 
@@ -195,6 +208,7 @@ def said(text):
 OPENERS = ["{} developer docs create OAuth app client ID redirect URI", "{} OAuth app review verification approval production access requirements",
            "{} app review how long does approval take rejected", "{} API rate limits OAuth access token expiry refresh token"]
 MIN_PAGES, WANT_PAGES = 4, 7
+WAITS = (0, 8, 25)  # seconds before each round of asking the models
 
 
 def openers(r, query):
@@ -305,7 +319,7 @@ def extract(r, who):
                                      "Try the address of its developer docs.")
     note = ""
     for attempt in range(2):
-        reply, r.writer = r.ask(WRITERS, EXTRACT, [said(json.dumps({"app": who["name"], "website": who["website"], "today": str(date.today())})
+        reply, r.writer = r.ask(WRITERS, EXTRACT, spare=READERS, history=[said(json.dumps({"app": who["name"], "website": who["website"], "today": str(date.today())})
                                                         + note + "\n\n" + "\n\n".join(ask))], schema=CLAIMS)
         wrong = []
         try:
@@ -340,7 +354,7 @@ def compose(r, who, claims):
     ask = [said(json.dumps({"app": who["name"], "website": who["website"], "today": str(date.today()),
                             "composio_directory": listing, "claims": claims}, ensure_ascii=False))]
     for attempt in range(2):
-        reply, r.writer = r.ask(WRITERS, COMPOSE, ask, schema=flat(Guide.model_json_schema()))
+        reply, r.writer = r.ask(WRITERS, COMPOSE, ask, spare=READERS, schema=flat(Guide.model_json_schema()))
         try:
             return tidy(Guide.model_validate_json(llm.text_of(reply)).model_dump(), claims), listing
         except ValidationError as e:

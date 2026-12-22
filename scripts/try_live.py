@@ -18,16 +18,24 @@ def go(site, app):
         run = re.search(r"/run/([\w-]+)", r.headers.get("location", ""))
         if not run:
             return {"app": app, "error": f"{r.status_code} {r.headers.get('location') or r.text[:200]}"}
-        with c.stream("GET", f"/run/{run[1]}/events") as s:
-            for line in s.iter_lines():
-                if line.startswith("data:"):
-                    first = first or time.time() - t0
-                    e = json.loads(line[5:])
-                    events.append(e)
-                    if "status" in e:
-                        end = e
-                        break
-    return {"app": app, "run": run[1], "first_progress_s": round(first or -1, 1), "total_s": round(time.time() - t0, 1), "end": end, "events": events}
+        seen, drops = "0", 0
+        while not end and drops < 20:  # reconnect after a dropped connection, as a browser does
+            try:
+                with c.stream("GET", f"/run/{run[1]}/events", headers={"Last-Event-ID": seen}) as s:
+                    for line in s.iter_lines():
+                        if line.startswith("id:"):
+                            seen = line[3:].strip()
+                        if line.startswith("data:"):
+                            first = first or time.time() - t0
+                            e = json.loads(line[5:])
+                            events.append(e)
+                            if "status" in e:
+                                end = e
+                                break
+            except httpx.HTTPError:
+                drops += 1
+                time.sleep(2)
+    return {"app": app, "run": run[1], "drops": drops, "first_progress_s": round(first or -1, 1), "total_s": round(time.time() - t0, 1), "end": end, "events": events}
 
 
 if __name__ == "__main__":
